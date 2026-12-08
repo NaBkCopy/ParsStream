@@ -226,7 +226,11 @@ export function downloadPageSource(site) {
             if (site.skipLink) links = links.filter((l) => !site.skipLink(l.url))
             if (site.rewriteLink) links = links.map((l) => ({...l, url: site.rewriteLink(l.url, env)}))
             const files = pickFiles(links, want)
-            if (files.length) return files.slice(0, site.maxStreams || 12).map((f) => fileStream(site, f, site.hints || {}))
+            if (files.length) return files.slice(0, site.maxStreams || 12).map((f) => fileStream(site, f, {
+                ...(site.hints || {}),
+                // Hosts that refuse a player without the site's Referer (played through Stremio's local server).
+                ...(site.fileReferer ? {proxyHeaders: {request: {Referer: `${base}/`, 'User-Agent': BROWSER_UA}}} : {}),
+            }))
         }
         return []
     }

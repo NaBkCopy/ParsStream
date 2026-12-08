@@ -120,3 +120,13 @@ test('player buttons with a base64 file are read as direct files (Cinamatic)', (
     const files = pickFiles(videoLinks(html, 'https://cinamatic.top/2025/10/29/inception-2010/'), {type: 'movie'})
     assert.deepEqual(files.map((f) => [f.url, f.quality, f.audioType]), [[file, '1080p', 'dubbed']])
 })
+
+test('search cards from the live sites (Dec 2026 markup) rank the right post first', () => {
+    const want = {type: 'movie', title: 'Inception', year: 2010, imdbId: 'tt1375666'}
+    const ava = '<div class="item-movie "><a href="https://avamovie.shop/inception-2010/" title="دانلود فیلم Inception 2010"><div class="bottom"><div class="year"> (2010) </div><div class="title_en">Inception</div></div></a></div>'
+    assert.equal(rankResults(pageLinks(ava, 'https://avamovie.shop/'), 'https://avamovie.shop/', want)[0], 'https://avamovie.shop/inception-2010/')
+    const digi = '<div class="item_def_loop"><a title="دانلود فیلم Oppenheimer 2023" href="https://digimoviez.com/oppenheimer-2023/">x</a></div><div class="item_def_loop"><a title="دانلود فیلم Inception 2010" href="https://digimoviez.com/inception-2010/">x</a><a href="https://www.imdb.com/title/tt1375666">i</a></div>'
+    assert.deepEqual(rankResults(pageLinks(digi, 'https://digimoviez.com/'), 'https://digimoviez.com/', want), ['https://digimoviez.com/inception-2010/'])
+    const asl = '<article class="film_cat acard" data-link="https://aslmoviez.com/tt16358384-tulsa-king" data-title="Tulsa King" data-year="2022"><a class="tk" href="https://aslmoviez.com/tt16358384-tulsa-king" aria-label="دانلود سریال Tulsa King">x</a></article>'
+    assert.equal(rankResults(pageLinks(asl, 'https://aslmoviez.com/'), 'https://aslmoviez.com/', {type: 'series', title: 'Tulsa King', year: 2022, imdbId: 'tt16358384'})[0], 'https://aslmoviez.com/tt16358384-tulsa-king')
+})

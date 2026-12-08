@@ -34,6 +34,7 @@ export const SITES = [
         about: 'Movies and series with direct links', aboutFa: 'فیلم و سریال با لینک مستقیم',
         switchKey: 'ENABLE_ASLMOVIEZ', baseKey: 'ASLMOVIEZ_BASEURL', defaultBase: 'https://aslmoviez.com',
         search: 'html',
+        fileReferer: true, // asldl.site answered 403 to a plain player request (Dec 2026)
     }),
     downloadPageSource({
         id: 'serialblog', name: 'SerialBlog', nameFa: 'سریال بلاگ',
