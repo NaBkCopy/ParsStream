@@ -251,6 +251,50 @@
         }
       ],
       "serverDefault": false
+    },
+    {
+      "id": "peepboxtv",
+      "name": "PeepBoxTV",
+      "nameFa": "پیپ باکس",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "VIP: movies and series from the PeepBoxTV app (your account ids)",
+      "aboutFa": "VIP: فیلم و سریال از اپ پیپ باکس (شناسه‌های حساب شما)",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "userId",
+          "label": "PeepBoxTV user id",
+          "labelFa": "شناسهٔ کاربری پیپ باکس",
+          "secret": true
+        },
+        {
+          "name": "androidId",
+          "label": "PeepBoxTV device id",
+          "labelFa": "شناسهٔ دستگاه پیپ باکس",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
+      "id": "f2turkish",
+      "name": "F2Media Turkish",
+      "nameFa": "سریال ترکی فیلم۲مدیا",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "series"
+      ],
+      "about": "Turkish series from F2Media, as a catalog",
+      "aboutFa": "سریال‌های ترکی فیلم۲مدیا، با کاتالوگ",
+      "catalogs": true,
+      "fields": [],
+      "serverDefault": false
     }
   ]
 }

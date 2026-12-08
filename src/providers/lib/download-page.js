@@ -124,7 +124,19 @@ export function videoLinks(html, base) {
         if (!/^https?:/i.test(url) || !VIDEO_HREF.test(url) || found.has(url)) return
         found.set(url, {url, label, sectionAudio: sectionAudio(at)})
     }
-    for (const m of text.matchAll(/<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) add(m[1], m.index, stripTags(m[2]))
+    for (const m of text.matchAll(/<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+        add(m[1], m.index, stripTags(m[2]))
+        // Player buttons that carry the file base64-encoded: /player?pid=1&file=<base64 url>
+        const packed = decodeEntities(m[1]).match(/[?&](?:file|src|url|link)=([A-Za-z0-9+/_-]{16,}={0,2})(?:&|$)/)?.[1]
+        if (packed) {
+            try {
+                const b64 = packed.replace(/-/g, '+').replace(/_/g, '/')
+                const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))
+                const url = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+                if (/^https?:\/\//i.test(url)) add(url, m.index, stripTags(m[2]))
+            } catch { /* not base64 */ }
+        }
+    }
     for (const m of text.matchAll(/["'](https?:\/\/[^"'\s<>]+?\.(?:mkv|mp4)(?:\?[^"'\s<>]*)?)["']/gi)) add(m[1], m.index)
     return [...found.values()]
 }

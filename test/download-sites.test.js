@@ -113,3 +113,10 @@ test('cards with data-link, Farsi.Sub files and short trailers', () => {
     assert.deepEqual(files.map((f) => f.audioType), ['subtitled'])
     assert.deepEqual(pickFiles([{url: 'https://d/Avatar.2009.t.mp4'}], {type: 'movie'}), [])
 })
+
+test('player buttons with a base64 file are read as direct files (Cinamatic)', () => {
+    const file = 'https://dl21.cinamadownload.top/movies/Inception.2010.1080p.Dubbed.ZarFilm.mp4?md5=x&expires=9'
+    const html = `<div class="boxHead">دوبله فارسی</div><a class="play" href="/player?pid=19062&amp;file=${btoa(file)}">پخش آنلاین</a><a class="download" href="/panel/sign-in/">دانلود</a>`
+    const files = pickFiles(videoLinks(html, 'https://cinamatic.top/2025/10/29/inception-2010/'), {type: 'movie'})
+    assert.deepEqual(files.map((f) => [f.url, f.quality, f.audioType]), [[file, '1080p', 'dubbed']])
+})

@@ -29,6 +29,9 @@ import {NAMAKADE_PREFIX, namakadeCatalogs, namakadeCatalog, namakadeMeta, namaka
 import {namakadeStreamsForTitle} from './namakade-match.js'
 import {routeNamakadeStreams} from '../relay/namakade-media.js'
 import {SITES} from './sites.js'
+import {isAnimexEnabled, animexStreams} from './animex.js'
+import {isPeepboxEnabled, peepboxStreams} from './peepboxtv.js'
+import {F2TURKISH_PREFIX, isF2TurkishEnabled, f2turkishCatalogs, f2turkishCatalog, f2turkishMeta, f2turkishStreams} from './f2turkish.js'
 import {FARSIPLEX_PREFIX, isFarsiplexEnabled, farsiplexCatalogs, farsiplexCatalog, farsiplexMeta, farsiplexStreams} from './farsiplex.js'
 
 const both = ['movie', 'series']
@@ -139,6 +142,46 @@ export const PROVIDERS = [
         ownStreams: (type, id, ctx) => farsiplexStreams(type, id, ctx),
     }),
     ...SITES.map(source),
+    source({
+        id: 'animex',
+        name: 'Animex',
+        nameFa: 'انیمکس',
+        about: 'Anime, dubbed and subtitled',
+        aboutFa: 'انیمه، دوبله و زیرنویس',
+        switchKey: 'ENABLE_ANIMEX',
+        enabled: (env) => isAnimexEnabled(env),
+        streams: (t, ctx) => animexStreams(t, ctx),
+    }),
+    source({
+        id: 'peepboxtv',
+        name: 'PeepBoxTV',
+        nameFa: 'پیپ باکس',
+        vip: true,
+        about: 'VIP: movies and series from the PeepBoxTV app (your account ids)',
+        aboutFa: 'VIP: فیلم و سریال از اپ پیپ باکس (شناسه‌های حساب شما)',
+        switchKey: 'ENABLE_PEEPBOXTV',
+        fields: [
+            {name: 'userId', env: 'PEEPBOXTV_USER_ID', label: 'PeepBoxTV user id', labelFa: 'شناسهٔ کاربری پیپ باکس', secret: true},
+            {name: 'androidId', env: 'PEEPBOXTV_ANDROID_ID', label: 'PeepBoxTV device id', labelFa: 'شناسهٔ دستگاه پیپ باکس', secret: true},
+        ],
+        enabled: (env) => isPeepboxEnabled(env),
+        streams: (t, ctx) => peepboxStreams(t, ctx),
+    }),
+    source({
+        id: 'f2turkish',
+        name: 'F2Media Turkish',
+        nameFa: 'سریال ترکی فیلم۲مدیا',
+        about: 'Turkish series from F2Media, as a catalog',
+        aboutFa: 'سریال‌های ترکی فیلم۲مدیا، با کاتالوگ',
+        kinds: ['series'],
+        switchKey: 'ENABLE_F2TURKISH',
+        idPrefixes: [F2TURKISH_PREFIX],
+        enabled: (env) => isF2TurkishEnabled(env),
+        catalogs: (env, lang) => f2turkishCatalogs(env, lang),
+        catalog: (type, id, extra, ctx) => f2turkishCatalog(type, id, extra, ctx),
+        meta: (type, id, ctx) => f2turkishMeta(type, id, ctx),
+        ownStreams: (type, id, ctx) => f2turkishStreams(type, id, ctx),
+    }),
 ]
 
 /** Public description of the sources, for the website's config builder (no functions). */
