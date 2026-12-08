@@ -1,0 +1,3 @@
+# Empty placeholder in .env.example that the generic-api-key rule read across a line break
+# (the value it saw was the next setting's name). Fixed in the following commit.
+5ce0e2e5ff66ff35454cc934bbdaae9f8a74ed33:.env.example:generic-api-key:56
