@@ -19,5 +19,5 @@ jobs:
       - name: Secret scan (own rules)
         run: node scripts/secret-scan.js
       - name: Secret scan (gitleaks, full history)
-        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --redact --no-banner
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --redact --no-banner --verbose
       - run: npm test
