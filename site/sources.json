@@ -1,0 +1,256 @@
+{
+  "sources": [
+    {
+      "id": "mobomovies",
+      "name": "MoboMovies",
+      "nameFa": "موبو مووی",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "1080p MKV, Persian dub + Persian subtitles, direct links",
+      "aboutFa": "فایل MKV با کیفیت 1080p، دوبله و زیرنویس فارسی، لینک مستقیم",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "token",
+          "label": "MoboMovies sign-in token",
+          "labelFa": "توکن ورود موبو مووی",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
+      "id": "film2movie",
+      "name": "Film2Movie",
+      "nameFa": "فیلم۲مووی",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Large Persian-dub library, no login",
+      "aboutFa": "آرشیو بزرگ دوبله فارسی، بدون ورود",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "cartoonflix",
+      "name": "CartoonFlix",
+      "nameFa": "کارتون فلیکس",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Dubbed cartoons, animation and anime, with its own catalogs",
+      "aboutFa": "کارتون، انیمیشن و انیمه دوبله، با کاتالوگ",
+      "catalogs": true,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "persianhive",
+      "name": "PersianHive",
+      "nameFa": "پرشین هایو",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Iranian series and films, built-in index",
+      "aboutFa": "سریال و فیلم ایرانی، فهرست داخلی",
+      "catalogs": true,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "nameFa": "ربات‌های تلگرام",
+      "vip": false,
+      "serverOnly": true,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Persian-dub files found through Telegram bots (self-hosted servers only)",
+      "aboutFa": "فایل‌های دوبله از ربات‌های تلگرام (فقط سرور شخصی)",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": false
+    },
+    {
+      "id": "namakade",
+      "name": "Namakade",
+      "nameFa": "نماکده",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Iranian, Turkish and dubbed films and series, with catalogs",
+      "aboutFa": "فیلم و سریال ایرانی، ترکی و دوبله، با کاتالوگ",
+      "catalogs": true,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "farsiplex",
+      "name": "FarsiPlex",
+      "nameFa": "فارسی‌پلکس",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Iranian films and series, with catalogs",
+      "aboutFa": "فیلم و سریال ایرانی، با کاتالوگ",
+      "catalogs": true,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "f2media",
+      "name": "F2Media",
+      "nameFa": "فیلم۲مدیا",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Movies and series, dubbed and subtitled",
+      "aboutFa": "فیلم و سریال، دوبله و زیرنویس",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "aslmoviez",
+      "name": "AslMoviez",
+      "nameFa": "اصل موویز",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Movies and series with direct links",
+      "aboutFa": "فیلم و سریال با لینک مستقیم",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "serialblog",
+      "name": "SerialBlog",
+      "nameFa": "سریال بلاگ",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Series and movies (DonyayeSerial files)",
+      "aboutFa": "سریال و فیلم (فایل‌های دنیای سریال)",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "donyayeserial",
+      "name": "DonyayeSerial",
+      "nameFa": "دنیای سریال",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Series and movies",
+      "aboutFa": "سریال و فیلم",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": true
+    },
+    {
+      "id": "cinamatic",
+      "name": "Cinamatic",
+      "nameFa": "سینماتیک",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Movies and series; some files need a signed-in account",
+      "aboutFa": "فیلم و سریال؛ برخی فایل‌ها حساب کاربری می‌خواهند",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "cookie",
+          "label": "Cinamatic cookie (optional)",
+          "labelFa": "کوکی سینماتیک (اختیاری)",
+          "secret": true
+        }
+      ],
+      "serverDefault": true
+    },
+    {
+      "id": "digimovie",
+      "name": "DigiMovie",
+      "nameFa": "دیجی مووی",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "VIP: high-quality movies and series",
+      "aboutFa": "VIP: فیلم و سریال با کیفیت بالا",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "cookie",
+          "label": "DigiMovie cookie (from a signed-in VIP browser)",
+          "labelFa": "کوکی دیجی مووی (از مرورگری که با حساب VIP وارد شده)",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
+      "id": "avamovie",
+      "name": "AvaMovie",
+      "nameFa": "آوا مووی",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "VIP: movies and series",
+      "aboutFa": "VIP: فیلم و سریال",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "cookie",
+          "label": "AvaMovie cookie (from a signed-in VIP browser)",
+          "labelFa": "کوکی آوا مووی (از مرورگری که با حساب VIP وارد شده)",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    }
+  ]
+}

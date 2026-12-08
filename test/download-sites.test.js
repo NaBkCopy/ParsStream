@@ -105,3 +105,11 @@ test('SerialBlog mirror swap can be turned off', () => {
     assert.equal(serialblogMirror(u, {SERIALBLOG_DL_HOST: 'off'}), u)
     assert.equal(serialblogMirror('https://other.top/x.mkv'), 'https://other.top/x.mkv')
 })
+
+test('cards with data-link, Farsi.Sub files and short trailers', () => {
+    const html = '<article class="film_cat" data-link="https://aslmoviez.com/tt16358384-tulsa-king/" data-title="Tulsa King" data-year="2022"><a aria-label="سریال Tulsa King" href="#">x</a></article>'
+    assert.deepEqual(rankResults(pageLinks(html, 'https://aslmoviez.com'), 'https://aslmoviez.com', {type: 'series', title: 'Tulsa King', imdbId: 'tt16358384'}), ['https://aslmoviez.com/tt16358384-tulsa-king/'])
+    const files = pickFiles([{url: 'https://d/Tulsa.King.S01E02.1080p.Farsi.Sub.mkv'}, {url: 'https://d/Avatar.2009.t.mp4'}], {type: 'series', season: 1, episode: 2})
+    assert.deepEqual(files.map((f) => f.audioType), ['subtitled'])
+    assert.deepEqual(pickFiles([{url: 'https://d/Avatar.2009.t.mp4'}], {type: 'movie'}), [])
+})

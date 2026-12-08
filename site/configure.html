@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="brand/favicon.ico"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js"></script>
+<title>ساخت لینک نصب · ParsStream</title>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="brand/icon-192.png" alt=""><span>Pars<b>Stream</b></span></a>
+  <nav class="nav">
+    <a href="./" class=""><span lang="fa">خانه</span><span lang="en">Home</span></a>
+    <a href="configure.html" class="on"><span lang="fa">ساخت لینک نصب</span><span lang="en">Install link</span></a>
+    <a href="guide.html" class=""><span lang="fa">راه‌اندازی سرور</span><span lang="en">Self-hosting</span></a>
+    <a href="https://github.com/NaBkCopy/ParsStream">GitHub</a>
+  </nav>
+  <button class="lang" data-toggle-lang><span lang="fa">English</span><span lang="en">فارسی</span></button>
+</div></header>
+<main class="wrap">
+  <section>
+    <h1><span lang="fa">ساخت لینک نصب</span><span lang="en">Make your install link</span></h1>
+    <p class="status"><span lang="fa">همه‌چیز در همین مرورگر ساخته می‌شود. هیچ اطلاعاتی به سرور ما یا جای دیگری فرستاده نمی‌شود.</span><span lang="en">Everything is built in this browser. Nothing you enter is sent to us or stored anywhere.</span></p>
+  </section>
+  <div class="builder">
+    <div>
+      <div class="card">
+        <div class="field">
+          <label for="server"><span lang="fa">آدرس سرور پارس‌استریم</span><span lang="en">ParsStream server address</span></label>
+          <div class="row">
+            <input id="server" type="url" placeholder="https://parsstream.example.org" autocomplete="url" spellcheck="false" dir="ltr">
+            <button class="btn ghost" id="load" type="button"><span lang="fa">بارگذاری</span><span lang="en">Load</span></button>
+          </div>
+          <small><span lang="fa">آدرس سرور خودتان یا سروری که به شما داده‌اند (بدون manifest.json).</span><span lang="en">Your own server, or one you were given (without /manifest.json).</span></small>
+          <div class="status" id="server-status" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label><span lang="fa">زبان کاتالوگ‌ها</span><span lang="en">Catalog language</span></label>
+          <div class="seg">
+            <label><input type="radio" name="catlang" value="fa" checked><span>فارسی</span></label>
+            <label><input type="radio" name="catlang" value="en"><span>English</span></label>
+          </div>
+        </div>
+      </div>
+      <h2 style="margin-top:22px"><span lang="fa">منابع</span><span lang="en">Sources</span></h2>
+      <p class="note"><span lang="fa">منابع <span class="badge vip">VIP</span> به حساب پولی خودتان نیاز دارند. اطلاعات ورود فقط داخل لینک شما قرار می‌گیرد؛ لینک را با کسی به اشتراک نگذارید.</span><span lang="en"><span class="badge vip">VIP</span> sources need your own paid account. Your login only goes inside your link, so don't share the link.</span></p>
+      <div class="sources" id="sources"></div>
+    </div>
+    <aside class="result card">
+      <h3><span lang="fa">لینک شما</span><span lang="en">Your link</span></h3>
+      <textarea id="link" readonly aria-label="Install link"></textarea>
+      <div class="status" id="link-status" aria-live="polite"></div>
+      <div class="actions" style="margin-top:10px">
+        <a class="btn" id="install" href="#"><span lang="fa">نصب در Stremio</span><span lang="en">Install in Stremio</span></a>
+        <button class="btn ghost" id="copy" type="button"><span lang="fa">کپی لینک</span><span lang="en">Copy link</span></button>
+        <a class="btn ghost" id="web" href="#" target="_blank" rel="noopener"><span lang="fa">Stremio وب</span><span lang="en">Stremio Web</span></a>
+      </div>
+      <p class="note" style="margin-top:12px"><span lang="fa"><b>Nuvio:</b> لینک را کپی کنید، در Nuvio به Settings › Addons بروید و آن را اضافه کنید.</span><span lang="en"><b>Nuvio:</b> copy the link, then in Nuvio open Settings › Addons and add it.</span></p>
+      <p class="warn" id="secret-warn" hidden><span lang="fa">این لینک اطلاعات ورود شما را دارد. آن را خصوصی نگه دارید.</span><span lang="en">This link holds your login. Keep it private.</span></p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap"><span>ParsStream · MIT © NaBkCopy</span><span><span lang="fa">ParsStream فایلی میزبانی نمی‌کند؛ فقط لینک‌های منابع عمومی را پیدا می‌کند.</span><span lang="en">ParsStream hosts no files; it only finds links that sources publish.</span></span></div></footer>
+<script src="assets/configure.js"></script>
+</body>
+</html>

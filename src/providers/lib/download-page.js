@@ -51,6 +51,14 @@ export function pageLinks(html, base) {
         const title = attrs.match(/\b(?:title|aria-label)\s*=\s*["']([^"']*)["']/i)?.[1] || ''
         out.push({href, text: stripTags(`${m[2]} ${title}`)})
     }
+    // Some themes put the post address on the card itself: <article data-link="..." data-title="...">
+    for (const m of String(html || '').matchAll(/<[a-z]+\b[^>]*\bdata-(?:link|href|url)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+        let href
+        try { href = new URL(decodeEntities(m[1]), base).toString() } catch { continue }
+        const title = m[0].match(/\bdata-title\s*=\s*["']([^"']*)["']/i)?.[1] || ''
+        const year = m[0].match(/\bdata-year\s*=\s*["']([^"']*)["']/i)?.[1] || ''
+        out.push({href, text: stripTags(`${title} ${year}`)})
+    }
     return out
 }
 
@@ -126,9 +134,11 @@ export function pickFiles(links, {type, season, episode}) {
     return links
         .map((l) => {
             const info = parseVideoFileName(l.url)
-            return {...l, ...info, audioType: info.audioType || l.sectionAudio || null}
+            // "Farsi.Sub" / "PerSub" in a name means original audio with Persian subtitles.
+            const subByName = /farsi[._ -]?sub|persian[._ -]?sub|persub|\.sub\./i.test(decodeURIComponent(l.url))
+            return {...l, ...info, audioType: info.audioType || (subByName ? 'subtitled' : null) || l.sectionAudio || null}
         })
-        .filter((f) => !/trailer|teaser|sample/i.test(f.url))
+        .filter((f) => !/trailer|teaser|sample|[._-]t\.(?:mp4|mkv)$/i.test(f.url.split('?')[0]))
         .filter((f) => (type === 'series'
             ? f.season === Number(season) && f.episode === Number(episode)
             : f.episode == null))
@@ -191,8 +201,10 @@ export function downloadPageSource(site) {
         if (!base || !want?.title) return []
         const headers = headersFor(env, base)
         const candidates = (await searchUrls(env, http, base, want)).slice(0, site.maxPages || 3)
-        for (const pageUrl of candidates) {
-            const html = await fetchText(http, pageUrl, headers, PAGE_TTL, site.cookieKey ? `${pageUrl}|${headers.Cookie ? 'vip' : 'free'}` : pageUrl).catch(() => '')
+        // Open the best pages at once (each can take seconds), then use them in rank order.
+        const htmls = await Promise.all(candidates.map((pageUrl) => fetchText(http, pageUrl, headers, PAGE_TTL, site.cookieKey ? `${pageUrl}|${headers.Cookie ? 'vip' : 'free'}` : pageUrl).catch(() => '')))
+        for (const [i, pageUrl] of candidates.entries()) {
+            const html = htmls[i]
             if (!html) continue
             const ids = imdbIdsOf(html)
             // A page about another title (it names a different IMDb id, and not ours) is skipped.
