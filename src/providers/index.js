@@ -25,6 +25,7 @@ import {
     persianhiveGetMeta, persianhiveGetStreams,
 } from './persianhive.js'
 import {isNamakadeEnabled} from './namakade.js'
+import {NAMAKADE_PREFIX, namakadeCatalogs, namakadeCatalog, namakadeMeta, namakadeOwnStreams} from './namakade-catalog.js'
 import {namakadeStreamsForTitle} from './namakade-match.js'
 import {routeNamakadeStreams} from '../relay/namakade-media.js'
 import {SITES} from './sites.js'
@@ -112,10 +113,15 @@ export const PROVIDERS = [
         id: 'namakade',
         name: 'Namakade',
         nameFa: 'نماکده',
-        about: 'Iranian and dubbed films and series, matched by file name',
-        aboutFa: 'فیلم و سریال ایرانی و دوبله',
+        about: 'Iranian, Turkish and dubbed films and series, with catalogs',
+        aboutFa: 'فیلم و سریال ایرانی، ترکی و دوبله، با کاتالوگ',
         switchKey: 'ENABLE_NAMAKADE',
+        idPrefixes: [NAMAKADE_PREFIX],
         enabled: (env) => isNamakadeEnabled(env),
+        catalogs: (env, lang) => namakadeCatalogs(env, lang),
+        catalog: (type, id, extra, ctx) => namakadeCatalog(type, id, extra, ctx),
+        meta: (type, id, ctx) => namakadeMeta(type, id, ctx),
+        ownStreams: (type, id, ctx) => namakadeOwnStreams(type, id, ctx),
         streams: async (t, ctx) => routeNamakadeStreams(await namakadeStreamsForTitle(t.title, t.type, t.season, t.episode, ctx.env, ctx.http), ctx.origin),
     }),
     source({

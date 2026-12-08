@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="brand/favicon.ico"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js"></script>
+<title>ParsStream · پارس‌استریم</title>
+<meta name="description" content="Stremio and Nuvio addon for Persian-dubbed movies, series and anime.">
+<meta property="og:image" content="brand/logo-with-name.png">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="brand/icon-192.png" alt=""><span>Pars<b>Stream</b></span></a>
+  <nav class="nav">
+    <a href="./" class="on"><span lang="fa">خانه</span><span lang="en">Home</span></a>
+    <a href="configure.html" class=""><span lang="fa">ساخت لینک نصب</span><span lang="en">Install link</span></a>
+    <a href="guide.html" class=""><span lang="fa">راه‌اندازی سرور</span><span lang="en">Self-hosting</span></a>
+    <a href="https://github.com/NaBkCopy/ParsStream">GitHub</a>
+  </nav>
+  <button class="lang" data-toggle-lang><span lang="fa">English</span><span lang="en">فارسی</span></button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1><span lang="fa">فیلم و سریال با <em>دوبله فارسی</em>، در Stremio و Nuvio</span><span lang="en">Movies and series <em>dubbed in Persian</em>, in Stremio and Nuvio</span></h1>
+      <p><span lang="fa">پارس‌استریم هر فیلم، سریال یا انیمه را هم‌زمان در چند منبع ایرانی جست‌وجو می‌کند و نسخه‌های دوبله را اول نشان می‌دهد. لینک‌های خراب پیش از نمایش کنار گذاشته می‌شوند.</span><span lang="en">ParsStream looks up each movie, series or anime on several Iranian sources at once and lists the Persian-dubbed files first. Dead links are filtered out before you see them.</span></p>
+      <div class="actions">
+        <a class="btn" href="configure.html"><span lang="fa">ساخت لینک نصب</span><span lang="en">Make my install link</span></a>
+        <a class="btn ghost" href="guide.html"><span lang="fa">سرور خودم را راه بیندازم</span><span lang="en">Host my own</span></a>
+      </div>
+    </div>
+    <img class="logo" src="brand/icon-512.png" alt="ParsStream">
+  </div>
+
+  <section>
+    <h2><span lang="fa">چطور نصب کنم؟</span><span lang="en">How to install</span></h2>
+    <ol class="steps">
+      <li><span lang="fa">در صفحهٔ «ساخت لینک نصب» آدرس سرور را وارد کنید و منابع دلخواه را انتخاب کنید.</span><span lang="en">On the "Install link" page, enter the server address and pick your sources.</span></li>
+      <li><span lang="fa">اگر حساب VIP دارید (مثلاً موبو مووی یا دیجی مووی)، اطلاعات ورود خودتان را وارد کنید. این اطلاعات فقط در لینک شما قرار می‌گیرد و جایی ذخیره نمی‌شود.</span><span lang="en">If you have a VIP account (MoboMovies, DigiMovie...), enter your own login. It goes into your link only and is never stored.</span></li>
+      <li><span lang="fa">روی «نصب در Stremio» بزنید، یا لینک را کپی کنید و در Nuvio در بخش Addons اضافه کنید.</span><span lang="en">Press "Install in Stremio", or copy the link and add it under Addons in Nuvio.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span lang="fa">منابع</span><span lang="en">Sources</span></h2>
+    <div class="grid" id="source-cards"></div>
+  </section>
+
+  <section>
+    <h2><span lang="fa">چرا پارس‌استریم؟</span><span lang="en">Why ParsStream</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span lang="fa">دوبله اول</span><span lang="en">Dub first</span></h3><p><span lang="fa">فایل‌های دوبله فارسی بالای فهرست، بعد زیرنویس‌دار؛ هر کدام با کیفیت و حجم.</span><span lang="en">Persian dub on top, then subtitled copies, each with quality and size.</span></p></div>
+      <div class="card"><h3><span lang="fa">لینک مستقیم</span><span lang="en">Direct links</span></h3><p><span lang="fa">ویدیو مستقیم از سرور منبع پخش می‌شود و از سرور افزونه عبور نمی‌کند.</span><span lang="en">Video plays straight from the source's server, not through the addon.</span></p></div>
+      <div class="card"><h3><span lang="fa">حریم خصوصی</span><span lang="en">Private by design</span></h3><p><span lang="fa">لینک نصب در مرورگر خودتان ساخته می‌شود. سرور هیچ اطلاعات ورودی را نگه نمی‌دارد.</span><span lang="en">Your link is built in your browser. Servers keep no logins.</span></p></div>
+      <div class="card"><h3><span lang="fa">متن‌باز</span><span lang="en">Open source</span></h3><p><span lang="fa">کد کامل در گیت‌هاب؛ روی Cloudflare، Vercel یا سرور رایگان Oracle قابل اجراست.</span><span lang="en">Full code on GitHub; runs on Cloudflare, Vercel or a free Oracle server.</span></p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>ParsStream · MIT © NaBkCopy</span><span><span lang="fa">ParsStream فایلی میزبانی نمی‌کند؛ فقط لینک‌های منابع عمومی را پیدا می‌کند.</span><span lang="en">ParsStream hosts no files; it only finds links that sources publish.</span></span></div></footer>
+<script>
+fetch('sources.json').then((r) => r.json()).then(({sources}) => {
+  const box = document.getElementById('source-cards')
+  for (const s of sources) {
+    const el = document.createElement('div')
+    el.className = 'card'
+    const badge = s.vip ? '<span class="badge vip">VIP</span>' : s.serverOnly ? '<span class="badge self"><span lang="fa">سرور شخصی</span><span lang="en">self-host</span></span>' : '<span class="badge free"><span lang="fa">رایگان</span><span lang="en">free</span></span>'
+    el.innerHTML = '<h3><span lang="fa"></span><span lang="en"></span> ' + badge + '</h3><p><span lang="fa"></span><span lang="en"></span></p>'
+    const [nf, ne] = el.querySelectorAll('h3 > span'), [af, ae] = el.querySelectorAll('p > span')
+    nf.textContent = s.nameFa; ne.textContent = s.name; af.textContent = s.aboutFa || ''; ae.textContent = s.about || ''
+    box.append(el)
+  }
+}).catch(() => {})
+</script>
+</body>
+</html>

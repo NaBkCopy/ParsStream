@@ -57,3 +57,27 @@ test('Namakade search results with the picture link first (2026 markup)', async 
         {path: '/best-1-movies/drama/dear-you', name: 'Azizam', type: 'movie'},
     ])
 })
+
+test('Namakade catalogs: list cards, season episodes, own streams through the passthrough', async () => {
+    const {parseListCards, parseEpisodeLinks, namakadeCatalog, namakadeMeta, namakadeOwnStreams} = await import('../src/providers/namakade-catalog.js')
+    const list = '<a href="https://namakade.com:443/series/shahrzad"><img src="/img/shahrzad.jpg" alt="Shahrzad"></a><a href="/series/shahrzad/episodes/x">ep</a><a href="/series/gando"><div>Gando</div></a>'
+    assert.deepEqual(parseListCards(list, /\/series\/[^"'?#]+/, 'https://namakade.com').map((c) => [c.path, c.name, c.poster]), [
+        ['/series/shahrzad', 'Shahrzad', 'https://namakade.com/img/shahrzad.jpg'], ['/series/gando', 'Gando', null]])
+    const eps = parseEpisodeLinks('<a href="/series/s/episodes/a"><img src="https://m/S_S02_E05_thumb.jpg"></a><a href="/series/s/episodes/b"><img src="https://m/x.jpg"></a>', 3)
+    assert.deepEqual(eps.map((e) => [e.season, e.episode]), [[2, 5], [3, 1]])
+
+    const http = {
+        get: async (url) => ({data: url.endsWith('/best-serial') ? list
+            : url.endsWith('/series/shahrzad') ? '<meta property="og:title" content="Shahrzad - Namakade"><a seasonno="1" seriesid="A">1</a><a seasonno="2" seriesid="A">2</a>'
+            : url.includes('/episodes/') ? '<source src="https://media.negahestan.com/ipnx/media/series/episodes/Shahrzad_S02_E01.mp4">' : ''}),
+        post: async (url) => ({data: url.includes('/season/2/') ? '<a href="/series/shahrzad/episodes/s2e1"><img src="https://m/Shahrzad_S02_E01_thumb.jpg"></a>' : '<a href="/series/shahrzad/episodes/s1e1"><img src="https://m/Shahrzad_S01_E01_thumb.jpg"></a>'}),
+    }
+    const ctx = {env: {ENABLE_NAMAKADE: '1'}, http, origin: 'https://ps.test'}
+    const {metas} = await namakadeCatalog('series', 'namakade_series', {}, ctx)
+    assert.equal(metas.length, 2)
+    const {meta} = await namakadeMeta('series', metas[0].id, ctx)
+    assert.equal(meta.name, 'Shahrzad')
+    assert.deepEqual(meta.videos.map((v) => `${v.season}x${v.episode}`), ['1x1', '2x1'])
+    const streams = await namakadeOwnStreams('series', meta.videos[1].id, ctx)
+    assert.match(streams[0].url, /^https:\/\/ps\.test\/nk\//)
+})
