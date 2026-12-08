@@ -174,7 +174,7 @@ export const PROVIDERS = [
         about: 'Turkish series from F2Media, as a catalog',
         aboutFa: 'سریال‌های ترکی فیلم۲مدیا، با کاتالوگ',
         kinds: ['series'],
-        switchKey: 'ENABLE_F2TURKISH',
+        switchKey: 'ENABLE_F2TURKISH', // gitleaks:allow (a setting name, not a secret)
         idPrefixes: [F2TURKISH_PREFIX],
         enabled: (env) => isF2TurkishEnabled(env),
         catalogs: (env, lang) => f2turkishCatalogs(env, lang),

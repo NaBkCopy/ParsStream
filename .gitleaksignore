@@ -1,0 +1,4 @@
+# False positives in earlier commits, checked by hand: neither is a secret.
+# A setting name (switchKey) and an empty placeholder in .env.example.
+5ce0e2e5ff66ff35454cc934bbdaae9f8a74ed33:src/providers/index.js:generic-api-key:177
+956026d38e0c531bd1abb0294fd00cbfa8284a1d:.env.example:generic-api-key:58
