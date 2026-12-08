@@ -1,0 +1,11 @@
+name = "parsstream"
+main = "src/entries/worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Public settings. Logins and keys go in secrets: `npx wrangler secret put TMDB_API_KEY`
+[vars]
+ENABLE_FILM2MOVIE = "1"
+ENABLE_CARTOONFLIX = "1"
+ENABLE_PERSIANHIVE = "1"
+ENABLE_NAMAKADE = "1"

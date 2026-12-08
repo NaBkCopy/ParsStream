@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+.wrangler/
+.vercel/
+dist/
+
+# Secrets: never commit these (use .env.example as the template)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.session
+session.txt
+tg-login*.txt
+secrets/
+*.pem
+*.key
+
+# Runtime data (Telegram index, file-probe cache, logs)
+data/
+*.log
+
+# Local machine files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json

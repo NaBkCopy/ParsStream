@@ -1,0 +1,35 @@
+# MoboMovies source
+
+Persian-dub movies and series from the MoboMovies app API. The server only asks the API which
+files exist; Nuvio/Stremio plays the file straight from MoboMovies' download host, so no video
+passes through the server.
+
+## What it shows
+- Only **1080p MKV** files of type **Dubbed** (Persian dub audio + Persian subtitles inside the MKV).
+- Titles are matched by IMDb id, so there are no wrong matches by name.
+- Links are checked by the server's dead-link filter before they are listed.
+- When a title has a working MoboMovies link, the Telegram results are left out. Telegram fills in
+  when MoboMovies has nothing (or the account stops working).
+
+## Settings (`/etc/parsstream.env` on the server, never in git)
+| Setting | Meaning |
+| --- | --- |
+| `ENABLE_MOBOMOVIES=1` | Turn the source on |
+| `MOBOMOVIES_TOKEN=...` | The app's sign-in token (`flutter.remember_token` in `%APPDATA%\co.mobomocies\mobopc\shared_preferences.json`). Several accounts: separate with commas; a refused one is skipped and the next is used |
+| `MOBOMOVIES_DEVICE_ID=...` | Optional, `flutter.stable_install_device_id` from the same file (same order as the tokens) |
+| `MOBOMOVIES_RESOLUTIONS` | Default `1080p` |
+| `MOBOMOVIES_FILE_TYPES` | Default `Dubbed`; `Dubbed,SoftSub` also lists subtitled-only files |
+| `MOBOMOVIES_REPLACES_TELEGRAM` | Default on: when a MoboMovies link works, Telegram is not waited for. `0` lists Telegram results next to MoboMovies |
+| `MOBOMOVIES_PROBE_WAIT_MS` | Default 5000: how long the first list waits for the audio/subtitle tracks of MoboMovies files |
+
+To switch accounts: sign in to the MoboMovies app with the other account, copy the two values into
+the settings file, then `sudo systemctl restart parsstream`.
+
+The account needs an active VIP subscription; without it the file list is refused and the source
+stays empty (Telegram takes over).
+
+## Personal tokens (config link)
+Each viewer can also bring their own token: on the website's config builder, tick MoboMovies
+(marked VIP) and paste the token. It is put in that person's install link only, never stored on
+the server, and used instead of the server's token. A server's own token is used for personal
+links only when its owner sets `SHARE_SERVER_LOGINS=1`.

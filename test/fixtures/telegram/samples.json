@@ -1,0 +1,111 @@
+{
+  "_note": "Sample bot replies in the engine's snapshot format, written to look like real Persian download bots. Replace or extend with real ones saved by `npm run tg:test -- ... --dump`.",
+  "searchResults": {
+    "id": 501, "text": "🔎 نتایج جستجو برای «Dune»:\nروی عنوان مورد نظر بزنید 👇",
+    "buttons": [
+      [{"text": "🎬 Dune: Part Two (۲۰۲۴) دوبله فارسی", "kind": "callback", "data": "dDE="}],
+      [{"text": "🎬 Dune (۲۰۲۱) دوبله فارسی", "kind": "callback", "data": "dDI="}],
+      [{"text": "🎬 Dune (۲۰۲۱) زیرنویس فارسی", "kind": "callback", "data": "dDM="}],
+      [{"text": "🎬 Dune (۱۹۸۴)", "kind": "callback", "data": "dDQ="}],
+      [{"text": "بعدی ⬅️", "kind": "callback", "data": "bmV4dA=="}]
+    ]
+  },
+  "searchResultsPage1NoMatch": {
+    "id": 502, "text": "🔎 نتایج:",
+    "buttons": [
+      [{"text": "Shrek (۲۰۰۱)", "kind": "callback", "data": "MQ=="}],
+      [{"text": "Shrek 2 (۲۰۰۴)", "kind": "callback", "data": "Mg=="}],
+      [{"text": "صفحه بعد ⬅️", "kind": "callback", "data": "bg=="}, {"text": "➡️ قبلی", "kind": "callback", "data": "cA=="}]
+    ]
+  },
+  "notFound": {"id": 503, "text": "❌ متاسفانه نتیجه‌ای یافت نشد. لطفا نام انگلیسی را بفرستید.", "buttons": []},
+  "seasons": {
+    "id": 504, "text": "📺 سریال Breaking Bad\nفصل مورد نظر را انتخاب کنید:",
+    "buttons": [
+      [{"text": "فصل اول", "kind": "callback", "data": "czE="}, {"text": "فصل دوم", "kind": "callback", "data": "czI="}],
+      [{"text": "فصل سوم", "kind": "callback", "data": "czM="}, {"text": "فصل ۴", "kind": "callback", "data": "czQ="}],
+      [{"text": "🔙 بازگشت", "kind": "callback", "data": "Yg=="}]
+    ]
+  },
+  "episodesBareNumbers": {
+    "id": 505, "text": "فصل ۲ - قسمت را انتخاب کنید:",
+    "buttons": [
+      [{"text": "۱", "kind": "callback", "data": "ZTE="}, {"text": "۲", "kind": "callback", "data": "ZTI="}, {"text": "۳", "kind": "callback", "data": "ZTM="}],
+      [{"text": "۴", "kind": "callback", "data": "ZTQ="}, {"text": "۵", "kind": "callback", "data": "ZTU="}, {"text": "۶", "kind": "callback", "data": "ZTY="}],
+      [{"text": "صفحه بعد ⬅️", "kind": "callback", "data": "bmV4dA=="}]
+    ]
+  },
+  "episodesLabelled": {
+    "id": 506, "text": "قسمت ها:",
+    "buttons": [
+      [{"text": "قسمت ۱۱", "kind": "callback", "data": "MTE="}, {"text": "قسمت ۱۲", "kind": "callback", "data": "MTI="}],
+      [{"text": "قسمت ۱۳ (پایانی)", "kind": "callback", "data": "MTM="}]
+    ]
+  },
+  "episodeRanges": {
+    "id": 507, "text": "این فصل ۴۰ قسمت دارد. بازه را انتخاب کنید:",
+    "buttons": [
+      [{"text": "قسمت ۱ تا ۲۰", "kind": "callback", "data": "cjE="}, {"text": "قسمت ۲۱ تا ۴۰", "kind": "callback", "data": "cjI="}]
+    ]
+  },
+  "quality": {
+    "id": 508, "text": "کیفیت مورد نظر:",
+    "buttons": [
+      [{"text": "480p - 350MB", "kind": "callback", "data": "cTQ="}],
+      [{"text": "720p x265 - 600MB", "kind": "callback", "data": "cTc="}],
+      [{"text": "1080p WEB-DL - 1.6GB", "kind": "callback", "data": "cTE="}]
+    ]
+  },
+  "dubOrSub": {
+    "id": 509, "text": "نسخه مورد نظر را انتخاب کنید:",
+    "buttons": [
+      [{"text": "📝 زیرنویس چسبیده", "kind": "callback", "data": "c3Vi"}, {"text": "🎙 دوبله فارسی", "kind": "callback", "data": "ZHVi"}]
+    ]
+  },
+  "dubOrSubEnglish": {
+    "id": 510, "text": "Choose version:",
+    "buttons": [[{"text": "Subbed", "kind": "callback", "data": "cw=="}, {"text": "Dubbed", "kind": "callback", "data": "ZA=="}]]
+  },
+  "subOnly": {
+    "id": 511, "text": "نسخه موجود:",
+    "buttons": [[{"text": "زیرنویس فارسی", "kind": "callback", "data": "cw=="}], [{"text": "🔙 بازگشت", "kind": "callback", "data": "Yg=="}]]
+  },
+  "dubPerQuality": {
+    "id": 512, "text": "لینک ها:",
+    "buttons": [
+      [{"text": "720p زیرنویس", "kind": "callback", "data": "MQ=="}, {"text": "720p دوبله", "kind": "callback", "data": "Mg=="}],
+      [{"text": "1080p زیرنویس", "kind": "callback", "data": "Mw=="}, {"text": "1080p دوبله", "kind": "callback", "data": "NA=="}]
+    ]
+  },
+  "handoffUrlButton": {
+    "id": 513, "text": "✅ فایل آماده است. برای دریافت روی دکمه زیر بزنید:",
+    "buttons": [[{"text": "📥 دریافت فایل", "kind": "url", "url": "https://t.me/UploaderFileBot?start=BQADBAAD_xyz-123"}]]
+  },
+  "handoffInText": {
+    "id": 514, "text": "دریافت از ربات: https://t.me/UploaderFileBot?start=ZmlsZV85OTk", "buttons": [],
+    "links": ["https://t.me/UploaderFileBot?start=ZmlsZV85OTk"]
+  },
+  "joinGate": {
+    "id": 515, "text": "⚠️ برای استفاده از ربات ابتدا در کانال‌های زیر عضو شوید:",
+    "buttons": [
+      [{"text": "📢 کانال ۱", "kind": "url", "url": "https://t.me/SomeMovieChannel"}],
+      [{"text": "📢 کانال ۲", "kind": "url", "url": "https://t.me/+AbCdEfGhIjKl"}],
+      [{"text": "✅ عضو شدم", "kind": "callback", "data": "am9pbmVk"}]
+    ]
+  },
+  "finalFile": {
+    "id": 516, "text": "🎬 Breaking.Bad.S02E05.1080p.Farsi.Dubbed\n🎙 دوبله فارسی\n⏳ این فایل پس از ۱۰ دقیقه حذف می‌شود",
+    "buttons": [],
+    "media": {"fileName": "Breaking.Bad.S02E05.1080p.Farsi.Dubbed.mkv", "size": 1717986918, "mimeType": "video/x-matroska", "video": true}
+  },
+  "finalFileWrongEpisode": {
+    "id": 517, "text": "Breaking.Bad.S02E06.1080p",
+    "buttons": [],
+    "media": {"fileName": "Breaking.Bad.S02E06.1080p.Dubbed.mkv", "size": 1000, "mimeType": "video/x-matroska", "video": true}
+  },
+  "finalLinks": {
+    "id": 518, "text": "لینک های مستقیم دوبله فارسی:\n720p: https://dl.example.ir/Dune.2021.720p.Dubbed.mkv\n1080p: https://dl.example.ir/Dune.2021.1080p.Dubbed.mkv?token=abc",
+    "buttons": [], "links": ["https://dl.example.ir/Dune.2021.720p.Dubbed.mkv", "https://dl.example.ir/Dune.2021.1080p.Dubbed.mkv?token=abc"]
+  },
+  "pleaseWait": {"id": 519, "text": "⏳ لطفا صبر کنید...", "buttons": []}
+}

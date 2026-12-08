@@ -1,0 +1,12 @@
+# docker compose up -d   (settings in .env next to this file; see .env.example)
+services:
+  parsstream:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "7100:7100"
+    volumes:
+      - parsstream-data:/app/data
+volumes:
+  parsstream-data:

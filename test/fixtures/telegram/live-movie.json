@@ -1,0 +1,329 @@
+{
+  "query": {
+    "type": "movie",
+    "title": "Inception",
+    "year": 2010,
+    "season": null,
+    "episode": null
+  },
+  "recipes": [
+    "testbot"
+  ],
+  "messages": [
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21356,
+        "out": false,
+        "date": 1796238818,
+        "editDate": 0,
+        "text": "🎬 Taxi 5\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 BluRay - 720p ( 1.02 GB )",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_26827"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21355,
+        "out": false,
+        "date": 1796238815,
+        "editDate": 0,
+        "text": "🎬 Taxi 5\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🖥 نسخه زیرنویس چسبیده",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfMjM2Ml8yMDI="
+            }
+          ],
+          [
+            {
+              "text": "🗣 نسخه دوبله فارسی",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfMjM2Ml80"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21354,
+        "out": false,
+        "date": 1796238789,
+        "editDate": 0,
+        "text": "🎥  Taxi 5\n\n\n📅 سال ساخت: 2018\n⭐️ امیتاز 4.6 از 10\n\n💬 خلاصه داستان:\nیک افسر پلیس که به تازگی به پلیس مارسی منتقل شده، در پی از بین بردن یک گروه از سارقان ایتالیایی می باشد که نوه بزرگ دنیل با یک فراری وحشتناک در آن تیم است.\n\n\n⁠",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "➕ افزودن به ...",
+              "kind": "callback",
+              "data": "X3NhdmVfMjM2Mg=="
+            },
+            {
+              "text": "2 🤍",
+              "kind": "callback",
+              "data": "X2xpa2VfMjM2Mg=="
+            },
+            {
+              "text": "🔕 دنبال کردن ",
+              "kind": "callback",
+              "data": "X2ZlZWR0b2dnbGVfMjM2Ml90dDcyMzgzOTI="
+            }
+          ],
+          [
+            {
+              "text": "⭐️ 4.6",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            },
+            {
+              "text": "📅 2018",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🌎 🇫🇷 فرانسه , 🇲🇦 مراکش",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🎭 کمدی , اکشن , جنایی",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "callback",
+              "data": "X2Rvd25sb2FkXzIzNjI="
+            }
+          ]
+        ],
+        "links": [
+          "https://api.mobomovies.net/storage/images/post_thumbnail/taxi-5-2018-thumbnail-5sHXwnO7.webp"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21353,
+        "out": true,
+        "date": 1796238788,
+        "editDate": 0,
+        "text": "https://t.me/MoboMoviesBot?start=tt7238392\n\nTaxi 5\n⭐️ امتیاز: 4.6 از 10",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "url",
+              "url": "https://t.me/MoboMoviesBot?start=tt7238392"
+            }
+          ]
+        ],
+        "links": [
+          "https://t.me/MoboMoviesBot?start=tt7238392",
+          "https://t.me/MoboMoviesBot?start=tt7238392"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21352,
+        "out": false,
+        "date": 1796238744,
+        "editDate": 0,
+        "text": "برای جستجوی فیلم یا سریال مورد نظرت، روی دکمه ی «وارد کردن نام فیلم / سریال» کلیک کن و بعدش اسم فیلم یا سریال مورد نظرتو به انگلیسی وارد کن.\n❗️ تاکید میکنم اسم فیلم یا سریال رو به انگلیسی باید بنویسی. لازم هم نیست کامل بنویسی. قسمتی از اسم هم بنویسی من پیداش میکنم برات.",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "وارد کردن اسم فیلم/سریال",
+              "kind": "other"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21351,
+        "out": true,
+        "date": 1796238744,
+        "editDate": 0,
+        "text": "🔍 جستجو",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21350,
+        "out": false,
+        "date": 1796238735,
+        "editDate": 0,
+        "text": "🎥  Taxi\n\n\n📅 سال ساخت: 2004\n⭐️ امیتاز 4.6 از 10\n\n💬 خلاصه داستان:\nافسر پلیسی به نام «واشبرن» (فالن)، برای دستگیری عده ای سارق بانک برزیل از کمک های یک راننده تاکسی سیاهپوست بهره می برد.\n\n\n⁠",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "➕ افزودن به ...",
+              "kind": "callback",
+              "data": "X3NhdmVfMjk2MQ=="
+            },
+            {
+              "text": "3 🤍",
+              "kind": "callback",
+              "data": "X2xpa2VfMjk2MQ=="
+            },
+            {
+              "text": "🔕 دنبال کردن ",
+              "kind": "callback",
+              "data": "X2ZlZWR0b2dnbGVfMjk2MV90dDAzMTY3MzI="
+            }
+          ],
+          [
+            {
+              "text": "⭐️ 4.6",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            },
+            {
+              "text": "📅 2004",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🌎 🇺🇸 ایالات متحده آمریکا , 🇫🇷 فرانسه",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🎭 کمدی , هیجان‌انگیز , اکشن , جنایی",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "callback",
+              "data": "X2Rvd25sb2FkXzI5NjE="
+            }
+          ]
+        ],
+        "links": [
+          "https://api.mobomovies.net/storage/images/post_thumbnail/taxi-2004-thumbnail-qQaVE7oo.webp"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:58.772Z",
+      "snapshot": {
+        "id": 21349,
+        "out": true,
+        "date": 1796238735,
+        "editDate": 0,
+        "text": "https://t.me/MoboMoviesBot?start=tt0316732\n\nTaxi\n⭐️ امتیاز: 4.6 از 10",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "url",
+              "url": "https://t.me/MoboMoviesBot?start=tt0316732"
+            }
+          ]
+        ],
+        "links": [
+          "https://t.me/MoboMoviesBot?start=tt0316732",
+          "https://t.me/MoboMoviesBot?start=tt0316732"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:59.247Z",
+      "snapshot": {
+        "id": 21366,
+        "out": false,
+        "date": 1796265238,
+        "editDate": 0,
+        "text": "نتایج جست و جو :",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔍 جستجو",
+              "kind": "other"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:33:59.247Z",
+      "snapshot": {
+        "id": 21365,
+        "out": true,
+        "date": 1796265238,
+        "editDate": 0,
+        "text": "Inception",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    }
+  ]
+}

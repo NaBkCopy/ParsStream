@@ -1,0 +1,8 @@
+[
+  {
+    "name": "mobo",
+    "label": "MoboMovies",
+    "bot": "@mobomoviesbot",
+    "imdbStart": "/start {imdb}"
+  }
+]

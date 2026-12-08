@@ -1,0 +1,5 @@
+{DOMAIN} {
+	reverse_proxy 127.0.0.1:7100 {
+		flush_interval -1
+	}
+}

@@ -1,0 +1,153 @@
+{
+ "_note": "Real replies from @mobomoviesbot (Dec 2026), saved by npm run test-bot --dump.",
+ "searchReply": {
+  "id": 21366,
+  "out": false,
+  "date": 1796265238,
+  "editDate": 0,
+  "text": "نتایج جست و جو :",
+  "keyboard": "inline",
+  "buttons": [
+   [
+    {
+     "text": "🔍 جستجو",
+     "kind": "inline",
+     "query": ""
+    }
+   ]
+  ],
+  "links": [],
+  "media": null
+ },
+ "infoCard": {
+  "id": 21354,
+  "out": false,
+  "date": 1796238789,
+  "editDate": 0,
+  "text": "🎥  Taxi 5\n\n\n📅 سال ساخت: 2018\n⭐️ امیتاز 4.6 از 10\n\n💬 خلاصه داستان:\nیک افسر پلیس که به تازگی به پلیس مارسی منتقل شده، در پی از بین بردن یک گروه از سارقان ایتالیایی می باشد که نوه بزرگ دنیل با یک فراری وحشتناک در آن تیم است.\n\n\n⁠",
+  "keyboard": "inline",
+  "buttons": [
+   [
+    {
+     "text": "➕ افزودن به ...",
+     "kind": "callback",
+     "data": "X3NhdmVfMjM2Mg=="
+    },
+    {
+     "text": "2 🤍",
+     "kind": "callback",
+     "data": "X2xpa2VfMjM2Mg=="
+    },
+    {
+     "text": "🔕 دنبال کردن ",
+     "kind": "callback",
+     "data": "X2ZlZWR0b2dnbGVfMjM2Ml90dDcyMzgzOTI="
+    }
+   ],
+   [
+    {
+     "text": "⭐️ 4.6",
+     "kind": "callback",
+     "data": "X25vdGhpbmdf"
+    },
+    {
+     "text": "📅 2018",
+     "kind": "callback",
+     "data": "X25vdGhpbmdf"
+    }
+   ],
+   [
+    {
+     "text": "🌎 🇫🇷 فرانسه , 🇲🇦 مراکش",
+     "kind": "callback",
+     "data": "X25vdGhpbmdf"
+    }
+   ],
+   [
+    {
+     "text": "🎭 کمدی , اکشن , جنایی",
+     "kind": "callback",
+     "data": "X25vdGhpbmdf"
+    }
+   ],
+   [
+    {
+     "text": "🔗 دانلود",
+     "kind": "callback",
+     "data": "X2Rvd25sb2FkXzIzNjI="
+    }
+   ]
+  ],
+  "links": [
+   "https://api.mobomovies.net/storage/images/post_thumbnail/taxi-5-2018-thumbnail-5sHXwnO7.webp"
+  ],
+  "media": null
+ },
+ "dubOrSub": {
+  "id": 21355,
+  "out": false,
+  "date": 1796238815,
+  "editDate": 0,
+  "text": "🎬 Taxi 5\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+  "keyboard": "inline",
+  "buttons": [
+   [
+    {
+     "text": "🖥 نسخه زیرنویس چسبیده",
+     "kind": "callback",
+     "data": "bWRsc3RlcDJfMjM2Ml8yMDI="
+    }
+   ],
+   [
+    {
+     "text": "🗣 نسخه دوبله فارسی",
+     "kind": "callback",
+     "data": "bWRsc3RlcDJfMjM2Ml80"
+    }
+   ]
+  ],
+  "links": [],
+  "media": null
+ },
+ "qualityHandoff": {
+  "id": 21356,
+  "out": false,
+  "date": 1796238818,
+  "editDate": 0,
+  "text": "🎬 Taxi 5\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+  "keyboard": "inline",
+  "buttons": [
+   [
+    {
+     "text": "🔗 BluRay - 720p ( 1.02 GB )",
+     "kind": "url",
+     "url": "https://t.me/Dl1mobobot?start=fileid_26827"
+    }
+   ]
+  ],
+  "links": [],
+  "media": null
+ },
+ "inlineResultMessage": {
+  "id": 21353,
+  "out": true,
+  "date": 1796238788,
+  "editDate": 0,
+  "text": "https://t.me/MoboMoviesBot?start=tt7238392\n\nTaxi 5\n⭐️ امتیاز: 4.6 از 10",
+  "keyboard": "inline",
+  "buttons": [
+   [
+    {
+     "text": "🔗 دانلود",
+     "kind": "url",
+     "url": "https://t.me/MoboMoviesBot?start=tt7238392"
+    }
+   ]
+  ],
+  "links": [
+   "https://t.me/MoboMoviesBot?start=tt7238392",
+   "https://t.me/MoboMoviesBot?start=tt7238392"
+  ],
+  "media": null
+ }
+}

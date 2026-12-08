@@ -1,0 +1,6 @@
+[Unit]
+Description=Update ParsStream from GitHub
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/parsstream-update

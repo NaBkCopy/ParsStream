@@ -1,0 +1,20 @@
+[Unit]
+Description=ParsStream Stremio/Nuvio addon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=parsstream
+WorkingDirectory=/opt/parsstream
+EnvironmentFile=/etc/parsstream.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node src/node/server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

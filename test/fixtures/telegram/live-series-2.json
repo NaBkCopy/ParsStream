@@ -1,0 +1,664 @@
+{
+  "query": {
+    "type": "series",
+    "title": "Breaking Bad",
+    "year": 2008,
+    "imdbId": "tt0903747",
+    "season": 1,
+    "episode": 1
+  },
+  "recipes": [
+    "mobo"
+  ],
+  "messages": [
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21372,
+        "out": false,
+        "date": 1796265567,
+        "editDate": 0,
+        "text": "🎬 Inception\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 BluRay - 1080p ( 2.21 GB )",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_39741"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21371,
+        "out": false,
+        "date": 1796265565,
+        "editDate": 0,
+        "text": "🎬 Inception\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🖥 نسخه زیرنویس چسبیده",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfNTMwXzIwMg=="
+            }
+          ],
+          [
+            {
+              "text": "🗣 نسخه دوبله فارسی",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfNTMwXzQ="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21370,
+        "out": false,
+        "date": 1796265563,
+        "editDate": 0,
+        "text": "🎥  Inception\n\n\n📅 سال ساخت: 2010\n⭐️ امیتاز 8.8 از 10\n\n💬 خلاصه داستان:\nکاب، دزد ماهری که با نفوذ به ضمیر ناخودآگاه اهدافش دست به جاسوسی صنعتی می‌زند، فرصتی برای بازپس‌گیری زندگی سابقش به دست می‌آورد. بهای این فرصت، انجام مأموریتی است که غیرممکن پنداشته می‌شود: «تلقین»، یعنی کاشتن ایده‌ی یک شخص در ناخودآگاه فردی دیگر.\n\n\n⁠",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "➕ افزودن به ...",
+              "kind": "callback",
+              "data": "X3NhdmVfNTMw"
+            },
+            {
+              "text": "105 🤍",
+              "kind": "callback",
+              "data": "X2xpa2VfNTMw"
+            },
+            {
+              "text": "🔕 دنبال کردن ",
+              "kind": "callback",
+              "data": "X2ZlZWR0b2dnbGVfNTMwX3R0MTM3NTY2Ng=="
+            }
+          ],
+          [
+            {
+              "text": "⭐️ 8.8",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            },
+            {
+              "text": "📅 2010",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🌎 🇺🇸 ایالات متحده آمریکا , 🇬🇧 بریتانیا",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🎭 هیجان‌انگیز , ماجراجویی , علمی تخیلی",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "callback",
+              "data": "X2Rvd25sb2FkXzUzMA=="
+            }
+          ]
+        ],
+        "links": [
+          "https://api.mobomovies.net/storage/images/post_thumbnail/inception-2010-thumbnail-o9GKoWXA.webp"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21369,
+        "out": true,
+        "date": 1796265563,
+        "editDate": 0,
+        "text": "/start tt1375666",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21368,
+        "out": false,
+        "date": 1796265244,
+        "editDate": 0,
+        "text": "نتایج جست و جو :",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔍 جستجو",
+              "kind": "inline",
+              "query": "Breaking Bad"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21367,
+        "out": true,
+        "date": 1796265244,
+        "editDate": 0,
+        "text": "Breaking Bad",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21366,
+        "out": false,
+        "date": 1796265238,
+        "editDate": 0,
+        "text": "نتایج جست و جو :",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔍 جستجو",
+              "kind": "inline",
+              "query": "Inception"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.656Z",
+      "snapshot": {
+        "id": 21365,
+        "out": true,
+        "date": 1796265238,
+        "editDate": 0,
+        "text": "Inception",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.944Z",
+      "snapshot": {
+        "id": 21376,
+        "out": false,
+        "date": 1796265577,
+        "editDate": 0,
+        "text": "🎥  Breaking Bad\n\n\n📅 سال ساخت: 2008\n⭐️ امیتاز 9.5 از 10\n\n💬 خلاصه داستان:\nوالتر وایت، یک معلم شیمی در نیومکزیکو، متوجه می‌شود که به سرطان پیشرفته مرحله ۳ مبتلا است و تنها دو سال دیگر برای زندگی فرصت دارد. این موضوع باعث می‌شود که او با حسی از بی‌باکی و تمایلی سیری‌ناپذیر، برای تأمین آینده مالی خانواده‌اش به هر قیمتی، وارد دنیای خطرناک مواد مخدر و جرم و جنایت شود.\n\n\n⁠",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "➕ افزودن به ...",
+              "kind": "callback",
+              "data": "X3NhdmVfMzE0"
+            },
+            {
+              "text": "706 🤍",
+              "kind": "callback",
+              "data": "X2xpa2VfMzE0"
+            },
+            {
+              "text": "🔕 دنبال کردن ",
+              "kind": "callback",
+              "data": "X2ZlZWR0b2dnbGVfMzE0X3R0MDkwMzc0Nw=="
+            }
+          ],
+          [
+            {
+              "text": "⭐️ 9.5",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            },
+            {
+              "text": "📅 2008",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🌎 🇺🇸 ایالات متحده آمریکا",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🎭 درام , هیجان‌انگیز , جنایی",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "callback",
+              "data": "X2Rvd25sb2FkXzMxNA=="
+            }
+          ]
+        ],
+        "links": [
+          "https://api.mobomovies.net/storage/images/post_thumbnail/breaking-bad-thumbnail-uFW2T7o1.webp"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:37.944Z",
+      "snapshot": {
+        "id": 21375,
+        "out": true,
+        "date": 1796265576,
+        "editDate": 0,
+        "text": "/start tt0903747",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:41.180Z",
+      "snapshot": {
+        "id": 21377,
+        "out": false,
+        "date": 1796265578,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\nلطفا فصل مورد نطر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "📁 فصل 2",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0Xzg="
+            },
+            {
+              "text": "📁 فصل 1",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzE="
+            }
+          ],
+          [
+            {
+              "text": "📁 فصل 4",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzEw"
+            },
+            {
+              "text": "📁 فصل 3",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0Xzk="
+            }
+          ],
+          [
+            {
+              "text": "📁 فصل 5",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzEx"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:43.798Z",
+      "snapshot": {
+        "id": 21378,
+        "out": false,
+        "date": 1796265581,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🖥 نسخه زیرنویس چسبیده",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDNfMzE0XzFfMjAy"
+            }
+          ],
+          [
+            {
+              "text": "🗣 نسخه دوبله فارسی",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDNfMzE0XzFfNA=="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:46.606Z",
+      "snapshot": {
+        "id": 21379,
+        "out": false,
+        "date": 1796265584,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🏞 BluRay - 480p ( 275.24 MB )",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDRfMzE0XzFfNF81XzMzXzM0XzE="
+            }
+          ],
+          [
+            {
+              "text": "🏞 BluRay - 720p[x265] ( 403.71 MB )",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDRfMzE0XzFfNF81XzMyXzM1XzE="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:47.729Z",
+      "snapshot": {
+        "id": 21380,
+        "out": false,
+        "date": 1796265586,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\n🗣 نسخه دوبله فارسی \n🏞 کیفیت BluRay - 720p x265\nلطفا قسمت مورد نظر را انتخاب کنید\n🔴 پس از انتقال به ربات دانلود روی دکمه /start بزنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 قسمت 2",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65602"
+            },
+            {
+              "text": "🔗 قسمت 1",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65610"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 4",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65604"
+            },
+            {
+              "text": "🔗 قسمت 3",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65603"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 6",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65606"
+            },
+            {
+              "text": "🔗 قسمت 5",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65605"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 7",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65613"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:48.584Z",
+      "snapshot": {
+        "id": 21374,
+        "out": false,
+        "date": 1796265569,
+        "editDate": 0,
+        "text": "🎬 تلقین\n🗣 نسخه دوبله فارسی\n🔗 کیفیت BluRay - 1080p\n🔰 @MoboMoviesBot",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "📢 کانال موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/mobomovies_ir"
+            },
+            {
+              "text": "🤖 ربات موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/MoboMoviesBot"
+            }
+          ],
+          [
+            {
+              "text": "🔗 لینک دانلود مستقیم 🔗",
+              "kind": "url",
+              "url": "https://dl1.mobomovies-super-fast-dl-1fd583af617cb0000.ir/v2/movie/Unknown/tt1375666/dubbed/Inception.1080p.BluRay.x264.8-Bit.Dubbed-FA(MoboMovies).mkv"
+            }
+          ]
+        ],
+        "links": [
+          "https://t.me/MoboMoviesBot?start=tt1375666"
+        ],
+        "media": {
+          "fileName": "@MoboMoviesBot-Inception.1080p.BluRay.x264.8-Bit.Dubbed-FA.mkv",
+          "size": 2514076508,
+          "mimeType": "video/x-matroska",
+          "duration": null,
+          "video": true
+        }
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:48.584Z",
+      "snapshot": {
+        "id": 21373,
+        "out": true,
+        "date": 1796265569,
+        "editDate": 0,
+        "text": "/start fileid_39741",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:48.584Z",
+      "snapshot": {
+        "id": 21346,
+        "out": false,
+        "date": 1796238247,
+        "editDate": 0,
+        "text": "📺 پادشاه تالسا\n📁 فصل 1\n🔗 قسمت 1\n🗣 نسخه دوبله فارسی\n🏞 کیفیت Web-Dl - 480p\n🔰 @MoboMoviesBot",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "📢 کانال موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/mobomovies_ir"
+            },
+            {
+              "text": "🤖 ربات موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/MoboMoviesBot"
+            }
+          ],
+          [
+            {
+              "text": "🔗 لینک دانلود مستقیم 🔗",
+              "kind": "url",
+              "url": "https://dl1.mobomovies-super-fast-dl-1fd583af617cb0000.ir/v3/tv-show/2022/tt16358384/Season-01/dubbed/Tulsa.King.S01E01.480p.Web-Dl.x264.8-Bit.Dubbed(MoboMovies).r137201.mkv"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 2",
+              "kind": "callback",
+              "data": "L3N0YXJ0IGZpbGVpZF8xNzY3NjA="
+            }
+          ]
+        ],
+        "links": [
+          "https://t.me/MoboMoviesBot?start=tt16358384"
+        ],
+        "media": {
+          "fileName": "@MoboMoviesBot_Tulsa_King_S01E01_480p_Web_Dl_x264_8_Bit_Dubbed_r137201.mkv",
+          "size": 238388528,
+          "mimeType": "video/x-matroska",
+          "duration": null,
+          "video": true
+        }
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:48.584Z",
+      "snapshot": {
+        "id": 21345,
+        "out": true,
+        "date": 1796238246,
+        "editDate": 0,
+        "text": "/start",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:49.359Z",
+      "snapshot": {
+        "id": 21382,
+        "out": false,
+        "date": 1796265588,
+        "editDate": 0,
+        "text": "📺 بریکینگ بد\n📁 فصل 1\n🔗 قسمت 1\n🗣 نسخه دوبله فارسی\n🏞 کیفیت BluRay - 720p [x265]\n🔰 @MoboMoviesBot",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "📢 کانال موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/mobomovies_ir"
+            },
+            {
+              "text": "🤖 ربات موبو مووی",
+              "kind": "url",
+              "url": "https://t.me/MoboMoviesBot"
+            }
+          ],
+          [
+            {
+              "text": "🔗 لینک دانلود مستقیم 🔗",
+              "kind": "url",
+              "url": "https://dl1.mobomovies-super-fast-dl-1fd583af617cb0000.ir/v2/series/2008/tt0903747/Season-01/dubbed/Breaking.Bad.S01.E01.720p.BluRay.x265.8-Bit.Dubbed-FA(MoboMovies).mkv"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 2",
+              "kind": "callback",
+              "data": "L3N0YXJ0IGZpbGVpZF82NTYwMg=="
+            }
+          ]
+        ],
+        "links": [
+          "https://t.me/MoboMoviesBot?start=tt0903747"
+        ],
+        "media": {
+          "fileName": "@MoboMoviesBot_Breaking_Bad_S01_E01_720p_BluRay_x265_8_Bit_Dubbed.mkv",
+          "size": 423325008,
+          "mimeType": "video/x-matroska",
+          "duration": null,
+          "video": true
+        }
+      }
+    },
+    {
+      "bot": "Dl1mobobot",
+      "at": "2026-12-03T02:39:49.359Z",
+      "snapshot": {
+        "id": 21381,
+        "out": true,
+        "date": 1796265588,
+        "editDate": 0,
+        "text": "/start fileid_65610",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    }
+  ]
+}

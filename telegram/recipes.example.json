@@ -1,0 +1,18 @@
+[
+  {
+    "name": "example",
+    "label": "ExampleBot",
+    "bot": "@ExampleSearchBot",
+    "enabled": true,
+    "types": ["movie", "series"],
+    "search": "{title}",
+    "numberButtons": "auto",
+    "qualityOrder": [1080, 720, 2160, 480],
+    "requireDub": true,
+    "patterns": {
+      "get": "ارسال|send"
+    },
+    "timeouts": {"stepMs": 20000, "flowMs": 90000},
+    "health": {"command": "/start"}
+  }
+]

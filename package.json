@@ -1,0 +1,29 @@
+{
+  "name": "parsstream",
+  "version": "0.1.0",
+  "description": "Stremio and Nuvio addon for Persian-dubbed movies, series and anime",
+  "type": "module",
+  "main": "src/node/server.js",
+  "license": "MIT",
+  "author": "NaBkCopy",
+  "homepage": "https://nabkcopy.github.io/ParsStream",
+  "repository": {"type": "git", "url": "https://github.com/NaBkCopy/ParsStream.git"},
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/node/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/node/server.js",
+    "test": "node --test",
+    "check": "node scripts/secret-scan.js && node --check src/node/server.js && node --check src/entries/worker.js",
+    "sources": "node scripts/build-sources.js",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy",
+    "tg:login": "node --env-file-if-exists=.env scripts/tg-login.js",
+    "tg:test-bot": "node --env-file-if-exists=.env scripts/tg-test-bot.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  },
+  "optionalDependencies": {
+    "teleproto": "^1.234.0"
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "query": {
+    "type": "movie",
+    "title": "Inception",
+    "year": 2010,
+    "imdbId": null,
+    "season": null,
+    "episode": null
+  },
+  "recipes": [
+    "mobo"
+  ],
+  "messages": [
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21380,
+        "out": false,
+        "date": 1796265586,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\n🗣 نسخه دوبله فارسی \n🏞 کیفیت BluRay - 720p x265\nلطفا قسمت مورد نظر را انتخاب کنید\n🔴 پس از انتقال به ربات دانلود روی دکمه /start بزنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 قسمت 2",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65602"
+            },
+            {
+              "text": "🔗 قسمت 1",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65610"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 4",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65604"
+            },
+            {
+              "text": "🔗 قسمت 3",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65603"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 6",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65606"
+            },
+            {
+              "text": "🔗 قسمت 5",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65605"
+            }
+          ],
+          [
+            {
+              "text": "🔗 قسمت 7",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_65613"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21379,
+        "out": false,
+        "date": 1796265584,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🏞 BluRay - 480p ( 275.24 MB )",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDRfMzE0XzFfNF81XzMzXzM0XzE="
+            }
+          ],
+          [
+            {
+              "text": "🏞 BluRay - 720p[x265] ( 403.71 MB )",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDRfMzE0XzFfNF81XzMyXzM1XzE="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21378,
+        "out": false,
+        "date": 1796265581,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\n📁 فصل 1\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🖥 نسخه زیرنویس چسبیده",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDNfMzE0XzFfMjAy"
+            }
+          ],
+          [
+            {
+              "text": "🗣 نسخه دوبله فارسی",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDNfMzE0XzFfNA=="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21377,
+        "out": false,
+        "date": 1796265578,
+        "editDate": 0,
+        "text": "📺 Breaking Bad\nلطفا فصل مورد نطر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "📁 فصل 2",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0Xzg="
+            },
+            {
+              "text": "📁 فصل 1",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzE="
+            }
+          ],
+          [
+            {
+              "text": "📁 فصل 4",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzEw"
+            },
+            {
+              "text": "📁 فصل 3",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0Xzk="
+            }
+          ],
+          [
+            {
+              "text": "📁 فصل 5",
+              "kind": "callback",
+              "data": "c2Rsc3RlcDJfMzE0XzEx"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21376,
+        "out": false,
+        "date": 1796265577,
+        "editDate": 0,
+        "text": "🎥  Breaking Bad\n\n\n📅 سال ساخت: 2008\n⭐️ امیتاز 9.5 از 10\n\n💬 خلاصه داستان:\nوالتر وایت، یک معلم شیمی در نیومکزیکو، متوجه می‌شود که به سرطان پیشرفته مرحله ۳ مبتلا است و تنها دو سال دیگر برای زندگی فرصت دارد. این موضوع باعث می‌شود که او با حسی از بی‌باکی و تمایلی سیری‌ناپذیر، برای تأمین آینده مالی خانواده‌اش به هر قیمتی، وارد دنیای خطرناک مواد مخدر و جرم و جنایت شود.\n\n\n⁠",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "➕ افزودن به ...",
+              "kind": "callback",
+              "data": "X3NhdmVfMzE0"
+            },
+            {
+              "text": "706 🤍",
+              "kind": "callback",
+              "data": "X2xpa2VfMzE0"
+            },
+            {
+              "text": "🔕 دنبال کردن ",
+              "kind": "callback",
+              "data": "X2ZlZWR0b2dnbGVfMzE0X3R0MDkwMzc0Nw=="
+            }
+          ],
+          [
+            {
+              "text": "⭐️ 9.5",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            },
+            {
+              "text": "📅 2008",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🌎 🇺🇸 ایالات متحده آمریکا",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🎭 درام , هیجان‌انگیز , جنایی",
+              "kind": "callback",
+              "data": "X25vdGhpbmdf"
+            }
+          ],
+          [
+            {
+              "text": "🔗 دانلود",
+              "kind": "callback",
+              "data": "X2Rvd25sb2FkXzMxNA=="
+            }
+          ]
+        ],
+        "links": [
+          "https://api.mobomovies.net/storage/images/post_thumbnail/breaking-bad-thumbnail-uFW2T7o1.webp"
+        ],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21375,
+        "out": true,
+        "date": 1796265576,
+        "editDate": 0,
+        "text": "/start tt0903747",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21372,
+        "out": false,
+        "date": 1796265567,
+        "editDate": 0,
+        "text": "🎬 Inception\n🗣 نسخه دوبله فارسی\nلطفا کیفیت مورد نظر را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔗 BluRay - 1080p ( 2.21 GB )",
+              "kind": "url",
+              "url": "https://t.me/Dl1mobobot?start=fileid_39741"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:57.624Z",
+      "snapshot": {
+        "id": 21371,
+        "out": false,
+        "date": 1796265565,
+        "editDate": 0,
+        "text": "🎬 Inception\nلطفا نوع زیرنویس یا دوبله را انتخاب کنید",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🖥 نسخه زیرنویس چسبیده",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfNTMwXzIwMg=="
+            }
+          ],
+          [
+            {
+              "text": "🗣 نسخه دوبله فارسی",
+              "kind": "callback",
+              "data": "bWRsc3RlcDJfNTMwXzQ="
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:58.095Z",
+      "snapshot": {
+        "id": 21384,
+        "out": false,
+        "date": 1796265597,
+        "editDate": 0,
+        "text": "نتایج جست و جو :",
+        "keyboard": "inline",
+        "buttons": [
+          [
+            {
+              "text": "🔍 جستجو",
+              "kind": "inline",
+              "query": "Inception"
+            }
+          ]
+        ],
+        "links": [],
+        "media": null
+      }
+    },
+    {
+      "bot": "mobomoviesbot",
+      "at": "2026-12-03T02:39:58.095Z",
+      "snapshot": {
+        "id": 21383,
+        "out": true,
+        "date": 1796265596,
+        "editDate": 0,
+        "text": "Inception",
+        "keyboard": null,
+        "buttons": [],
+        "links": [],
+        "media": null
+      }
+    }
+  ]
+}
