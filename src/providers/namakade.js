@@ -25,15 +25,22 @@ const pathOf = (href) => {
 }
 const kindOf = (path) => (/^\/(series|shows?)\//i.test(path) ? 'series' : 'movie')
 
-/** Results of the site's live search box: [{path, name, type}]. */
+/**
+ * Results of the site's live search box: [{path, name, type}]. Each result is a
+ * "searchResultHold" block with a link (around the picture or the text) and a "searchTxtHold"
+ * name; blocks are read one by one so the markup order inside them doesn't matter.
+ */
 export function parseSearchResults(html) {
     const out = []
-    const re = /<a\s+href="([^"]+)"[^>]*>\s*<div class="searchTxtHold">([\s\S]*?)<\/div>/gi
-    let m
-    while ((m = re.exec(String(html || '')))) {
-        const path = pathOf(m[1])
-        if (!path || path === '/') continue
-        out.push({path, name: cleanText(m[2].replace(/<[^>]+>/g, '')), type: kindOf(path)})
+    const seen = new Set()
+    const blocks = String(html || '').split(/class=["'][^"']*searchResultHold[^"']*["']/i).slice(1)
+    for (const block of blocks) {
+        const href = block.match(/<a\s[^>]*href=["']([^"']+)["']/i)?.[1]
+        const name = block.match(/class=["']searchTxtHold["'][^>]*>([\s\S]*?)<\/div>/i)?.[1]
+        const path = href ? pathOf(href) : ''
+        if (!path || path === '/' || seen.has(path)) continue
+        seen.add(path)
+        out.push({path, name: cleanText(String(name || '').replace(/<[^>]+>/g, ' ')), type: kindOf(path)})
     }
     return out
 }

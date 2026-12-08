@@ -10,7 +10,7 @@ const RULES = [
     ['Telegram string session', /\b1[A-Za-z0-9_-]{2}[A-Za-z0-9+/=_-]{300,}/],
     ['Telegram bot token', /\b\d{8,10}:AA[A-Za-z0-9_-]{30,}/],
     ['Cloudflare API token', /\b(?:CF|CLOUDFLARE)_API_TOKEN\s*=\s*[A-Za-z0-9_-]{30,}/],
-    ['filled secret setting', /^\s*(?:TMDB_API_KEY|MOBOMOVIES_TOKEN|TG_API_HASH|TG_SESSION|TG_API_ID|DIGIMOVIE_COOKIE|AVAMOVIE_COOKIE|RELAY_KEY|F2MEDIA_RELAY_KEY|TG_ADMIN_KEY|ADMIN_PASSWORD)\s*=\s*\S{6,}/m],
+    ['filled secret setting', /^\s*(?:TMDB_API_KEY|MOBOMOVIES_TOKEN|TG_API_HASH|TG_SESSION|TG_API_ID|DIGIMOVIE_COOKIE|AVAMOVIE_COOKIE|RELAY_KEY|F2MEDIA_RELAY_KEY|TG_ADMIN_KEY|ADMIN_PASSWORD)[ \t]*=[ \t]*\S{6,}/m],
     ['TMDB key in a URL', /api_key=[0-9a-f]{32}\b/],
 ]
 const SKIP = /(^|\/)(node_modules|test\/fixtures\/media)\/|\.(png|ico|jpg|jpeg|webp|mp4|mkv|woff2?)$|\.svg$|persianhive-index\.js$|package-lock\.json$/

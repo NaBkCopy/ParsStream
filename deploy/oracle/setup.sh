@@ -53,7 +53,7 @@ if [ ! -f /etc/parsstream.env ]; then
   # (this repo on Vercel, /api/f2relay). Videos always play directly.
   {
     printf 'PORT=%s\nHOST=127.0.0.1\nPUBLIC_BASE_URL=https://%s\n' "$PORT" "$DOMAIN"
-    printf 'ENABLE_FILM2MOVIE=1\nENABLE_CARTOONFLIX=1\nENABLE_PERSIANHIVE=1\nENABLE_NAMAKADE=1\n'
+    printf 'ENABLE_CARTOONFLIX=1\nENABLE_PERSIANHIVE=1\nENABLE_NAMAKADE=1\nENABLE_FARSIPLEX=1\nENABLE_F2MEDIA=1\nENABLE_ASLMOVIEZ=1\nENABLE_SERIALBLOG=1\n'
     printf 'TG_DB_PATH=/var/lib/parsstream/telegram-index.json\nMEDIA_PROBE_DIR=/var/lib/parsstream/media\n'
     if [ -n "${RELAY_URL:-}" ]; then printf 'F2MEDIA_RELAY_URL=%s\nSITE_RELAY_HOSTS=cartoonflix.ir\n' "$RELAY_URL"; fi
   } | sudo tee /etc/parsstream.env >/dev/null

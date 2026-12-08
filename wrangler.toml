@@ -5,7 +5,10 @@ compatibility_flags = ["nodejs_compat"]
 
 # Public settings. Logins and keys go in secrets: `npx wrangler secret put TMDB_API_KEY`
 [vars]
-ENABLE_FILM2MOVIE = "1"
+ENABLE_F2MEDIA = "1"
+ENABLE_ASLMOVIEZ = "1"
+ENABLE_SERIALBLOG = "1"
+ENABLE_FARSIPLEX = "1"
 ENABLE_CARTOONFLIX = "1"
 ENABLE_PERSIANHIVE = "1"
 ENABLE_NAMAKADE = "1"

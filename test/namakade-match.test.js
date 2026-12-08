@@ -47,3 +47,13 @@ test('Namakade movie confirmed by its MP4 file name, not fuzzy names', async () 
     assert.deepEqual(await namakadeStreamsForTitle('Dear Them', 'movie', null, null, {ENABLE_NAMAKADE: '1'}, http), [])
     assert.deepEqual(await namakadeStreamsForTitle('Dear You', 'movie', null, null, {}, http), [])
 })
+
+test('Namakade search results with the picture link first (2026 markup)', async () => {
+    const {parseSearchResults} = await import('../src/providers/namakade.js')
+    const html = '<div class="SearchTitr">TV SERIES</div><div class="searchResultHold"><div class="searchPicHold"><a href="https://namakade.com:443/series/breaking-bad"><img src="x.jpg"></a></div> <div class="searchTxtHold">Breaking Bad</div></div>'
+        + '<div class="searchResultHold"><a href="/best-1-movies/drama/dear-you"><div class="searchTxtHold">Azizam</div></a></div>'
+    assert.deepEqual(parseSearchResults(html), [
+        {path: '/series/breaking-bad', name: 'Breaking Bad', type: 'series'},
+        {path: '/best-1-movies/drama/dear-you', name: 'Azizam', type: 'movie'},
+    ])
+})

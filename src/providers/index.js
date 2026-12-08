@@ -27,6 +27,8 @@ import {
 import {isNamakadeEnabled} from './namakade.js'
 import {namakadeStreamsForTitle} from './namakade-match.js'
 import {routeNamakadeStreams} from '../relay/namakade-media.js'
+import {SITES} from './sites.js'
+import {FARSIPLEX_PREFIX, isFarsiplexEnabled, farsiplexCatalogs, farsiplexCatalog, farsiplexMeta, farsiplexStreams} from './farsiplex.js'
 
 const both = ['movie', 'series']
 
@@ -116,6 +118,21 @@ export const PROVIDERS = [
         enabled: (env) => isNamakadeEnabled(env),
         streams: async (t, ctx) => routeNamakadeStreams(await namakadeStreamsForTitle(t.title, t.type, t.season, t.episode, ctx.env, ctx.http), ctx.origin),
     }),
+    source({
+        id: 'farsiplex',
+        name: 'FarsiPlex',
+        nameFa: 'فارسی‌پلکس',
+        about: 'Iranian films and series, with catalogs',
+        aboutFa: 'فیلم و سریال ایرانی، با کاتالوگ',
+        switchKey: 'ENABLE_FARSIPLEX',
+        idPrefixes: [FARSIPLEX_PREFIX],
+        enabled: (env) => isFarsiplexEnabled(env),
+        catalogs: (env, lang) => farsiplexCatalogs(env, lang),
+        catalog: (type, id, extra, ctx) => farsiplexCatalog(type, id, extra, ctx),
+        meta: (type, id, ctx) => farsiplexMeta(type, id, ctx),
+        ownStreams: (type, id, ctx) => farsiplexStreams(type, id, ctx),
+    }),
+    ...SITES.map(source),
 ]
 
 /** Public description of the sources, for the website's config builder (no functions). */
