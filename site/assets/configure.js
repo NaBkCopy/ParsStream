@@ -31,7 +31,7 @@
       card.dataset.id = s.id
       const offered = s.offered !== false
       if (!offered) card.classList.add('unavailable')
-      const chosen = saved.sources ? saved.sources.includes(s.id) : s.serverDefault !== false && !s.vip
+      const chosen = saved.sources ? saved.sources.includes(s.id) : Boolean(s.serverDefault)
       const box1 = document.createElement('input')
       box1.type = 'checkbox'
       box1.checked = offered && chosen
@@ -59,7 +59,9 @@
           input.dir = 'ltr'
           input.dataset.source = s.id
           input.dataset.field = f.name
-          vip.append(input)
+          const label = document.createElement('small')
+          label.textContent = t(f.labelFa || f.label, f.label)
+          vip.append(label, input)
         }
         body.append(vip)
       }

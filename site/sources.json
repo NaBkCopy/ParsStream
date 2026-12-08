@@ -37,7 +37,7 @@
       "aboutFa": "آرشیو بزرگ دوبله فارسی، بدون ورود",
       "catalogs": false,
       "fields": [],
-      "serverDefault": true
+      "serverDefault": false
     },
     {
       "id": "cartoonflix",
@@ -181,7 +181,7 @@
       "aboutFa": "سریال و فیلم",
       "catalogs": false,
       "fields": [],
-      "serverDefault": true
+      "serverDefault": false
     },
     {
       "id": "cinamatic",
@@ -204,7 +204,7 @@
           "secret": true
         }
       ],
-      "serverDefault": true
+      "serverDefault": false
     },
     {
       "id": "digimovie",

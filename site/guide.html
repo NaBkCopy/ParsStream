@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="brand/favicon.ico"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js"></script>
+<title>راه‌اندازی سرور · ParsStream</title>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="brand/icon-192.png" alt=""><span>Pars<b>Stream</b></span></a>
+  <nav class="nav">
+    <a href="./" class=""><span lang="fa">خانه</span><span lang="en">Home</span></a>
+    <a href="configure.html" class=""><span lang="fa">ساخت لینک نصب</span><span lang="en">Install link</span></a>
+    <a href="guide.html" class="on"><span lang="fa">راه‌اندازی سرور</span><span lang="en">Self-hosting</span></a>
+    <a href="https://github.com/NaBkCopy/ParsStream">GitHub</a>
+  </nav>
+  <button class="lang" data-toggle-lang><span lang="fa">English</span><span lang="en">فارسی</span></button>
+</div></header>
+<main class="wrap">
+  <section>
+    <h1><span lang="fa">راه‌اندازی پارس‌استریم روی سرور خودتان</span><span lang="en">Hosting ParsStream yourself</span></h1>
+    <p><span lang="fa">پارس‌استریم روی چهار نوع میزبان اجرا می‌شود. کد یکی است؛ فرق در امکانات و نگهداری است.</span><span lang="en">ParsStream runs on four kinds of host. The code is the same; they differ in features and upkeep.</span></p>
+    <div class="toc">
+      <a href="#compare"><span lang="fa">مقایسه</span><span lang="en">Comparison</span></a>
+      <a href="#best"><span lang="fa">بهترین چیدمان</span><span lang="en">Best setup</span></a>
+      <a href="#oracle">Oracle</a><a href="#docker">Docker</a><a href="#cloudflare">Cloudflare</a><a href="#vercel">Vercel</a>
+      <a href="#settings"><span lang="fa">تنظیمات</span><span lang="en">Settings</span></a>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2><span lang="fa">رتبه‌بندی گزینه‌ها</span><span lang="en">The options, ranked</span></h2>
+    <table>
+      <thead><tr><th>#</th><th><span lang="fa">میزبان</span><span lang="en">Host</span></th><th><span lang="fa">هزینه</span><span lang="en">Cost</span></th><th><span lang="fa">امکانات</span><span lang="en">Features</span></th><th><span lang="fa">نکته‌ها</span><span lang="en">Notes</span></th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><b>Oracle Cloud Always Free</b></td><td><span lang="fa">رایگان</span><span lang="en">free</span></td>
+          <td><span lang="fa">همه: ربات‌های تلگرام، حذف لینک خراب، اطلاعات صدا و زیرنویس فایل، زیرنویس هماهنگ با دوبله</span><span lang="en">Everything: Telegram bots, dead-link filter, audio/subtitle file info, dub-matched subtitles</span></td>
+          <td><span lang="fa">سرور Arm با ۲ هسته و ۱۲ گیگ رم و ۱۰ ترابایت ترافیک خروجی در ماه. ثبت‌نام کارت بانکی می‌خواهد.</span><span lang="en">Arm server with 2 cores, 12 GB RAM and 10 TB outbound traffic a month. Sign-up needs a card.</span></td></tr>
+        <tr><td class="rank">2</td><td><b>VPS + Docker</b></td><td><span lang="fa">حدود ۳ تا ۵ یورو در ماه</span><span lang="en">about €3–5 a month</span></td>
+          <td><span lang="fa">همهٔ امکانات گزینهٔ ۱</span><span lang="en">Same as option 1</span></td>
+          <td><span lang="fa">ساده‌ترین نگهداری؛ هر سروری که Docker دارد.</span><span lang="en">Easiest upkeep; any server with Docker.</span></td></tr>
+        <tr><td class="rank">3</td><td><b>Cloudflare Workers</b></td><td><span lang="fa">رایگان</span><span lang="en">free</span></td>
+          <td><span lang="fa">همهٔ منابع سایتی و کاتالوگ‌ها؛ بدون تلگرام، بدون حذف لینک خراب و اطلاعات فایل</span><span lang="en">All site sources and catalogs; no Telegram, link filter or file info</span></td>
+          <td><span lang="fa">۱۰۰ هزار درخواست در روز، ۱۰ میلی‌ثانیه CPU و ۵۰ درخواست فرعی برای هر درخواست. بیش از ۸ منبع را با هم روشن نکنید.</span><span lang="en">100,000 requests a day, 10 ms CPU and 50 subrequests per request. Don't turn on more than about 8 sources together.</span></td></tr>
+        <tr><td class="rank">4</td><td><b>Vercel</b></td><td><span lang="fa">رایگان (Hobby)</span><span lang="en">free (Hobby)</span></td>
+          <td><span lang="fa">مثل Cloudflare، به‌علاوهٔ رلهٔ صفحه (<code>/api/f2relay</code>)</span><span lang="en">Like Cloudflare, plus the page relay (<code>/api/f2relay</code>)</span></td>
+          <td><span lang="fa">۱ میلیون اجرا و ۴ ساعت CPU فعال در ماه؛ هر اجرا تا ۵ دقیقه.</span><span lang="en">1M invocations and 4 active CPU-hours a month; up to 5 minutes per call.</span></td></tr>
+      </tbody>
+    </table>
+    <p class="status"><span lang="fa">ارقام از صفحه‌های رسمی Oracle، Cloudflare و Vercel در دسامبر ۲۰۲۶.</span><span lang="en">Figures from the official Oracle, Cloudflare and Vercel pages, December 2026.</span></p>
+  </section>
+
+  <section id="best">
+    <h2><span lang="fa">بهترین و کم‌هزینه‌ترین چیدمان</span><span lang="en">The best, most efficient setup</span></h2>
+    <div class="card">
+      <ol class="steps">
+        <li><span lang="fa"><b>یک سرور رایگان Oracle</b> (Ampere، Ubuntu) با یک نام رایگان DuckDNS. پارس‌استریم با اسکریپت <code>deploy/oracle/setup.sh</code> نصب می‌شود و Caddy گواهی HTTPS را خودکار می‌گیرد.</span><span lang="en"><b>One free Oracle server</b> (Ampere, Ubuntu) with a free DuckDNS name. <code>deploy/oracle/setup.sh</code> installs ParsStream and Caddy gets the HTTPS certificate by itself.</span></li>
+        <li><span lang="fa"><b>منابع رایگان روشن</b>، موبو مووی با توکن خودتان، و ربات‌های تلگرام با یک حساب تلگرام اضافه. ویدیوها مستقیم از منبع پخش می‌شوند؛ پس ترافیک سرور تقریباً صفر است.</span><span lang="en"><b>Free sources on</b>, MoboMovies with your own token, and Telegram bots with a spare Telegram account. Video plays straight from the sources, so the server's traffic stays near zero.</span></li>
+        <li><span lang="fa"><b>اختیاری:</b> همین مخزن روی Vercel فقط به‌عنوان رلهٔ صفحه، برای سایت‌هایی که سرورهای Oracle را کند می‌کنند (<code>F2MEDIA_RELAY_URL</code>).</span><span lang="en"><b>Optional:</b> the same repo on Vercel as a page relay only, for sites that throttle Oracle addresses (<code>F2MEDIA_RELAY_URL</code>).</span></li>
+        <li><span lang="fa">برای دوستان، به‌جای اشتراک‌گذاری حساب‌ها، لینک همین سرور را بدهید تا هر کس با صفحهٔ «ساخت لینک نصب» حساب VIP خودش را وارد کند.</span><span lang="en">For friends, share the server address instead of your accounts: each person makes their own link with their own VIP login.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="oracle">
+    <h2>Oracle Cloud (Always Free)</h2>
+    <details open><summary><span lang="fa">گام‌ها</span><span lang="en">Steps</span></summary>
+      <ol class="steps">
+        <li><span lang="fa">در Oracle Cloud یک VM از نوع <code>VM.Standard.A1.Flex</code> با Ubuntu 24.04 بسازید و در Security List درگاه‌های 80 و 443 را باز کنید.</span><span lang="en">Create a <code>VM.Standard.A1.Flex</code> instance with Ubuntu 24.04 and open ports 80 and 443 in its Security List.</span></li>
+        <li><span lang="fa">در duckdns.org یک نام بسازید و آن را به IP عمومی سرور وصل کنید.</span><span lang="en">Make a name at duckdns.org and point it at the server's public IP.</span></li>
+        <li><span lang="fa">با SSH وارد شوید و اجرا کنید:</span><span lang="en">SSH in and run:</span>
+<pre>git clone https://github.com/NaBkCopy/ParsStream.git
+DOMAIN=yourname.duckdns.org bash ParsStream/deploy/oracle/setup.sh</pre></li>
+        <li><span lang="fa">کلیدها را فقط در <code>/etc/parsstream.env</code> بگذارید (مثلاً <code>TMDB_API_KEY</code>، <code>MOBOMOVIES_TOKEN</code>) و <code>sudo systemctl restart parsstream</code>.</span><span lang="en">Put keys only in <code>/etc/parsstream.env</code> (for example <code>TMDB_API_KEY</code>, <code>MOBOMOVIES_TOKEN</code>), then <code>sudo systemctl restart parsstream</code>.</span></li>
+        <li><span lang="fa">آدرس نصب: <code>https://yourname.duckdns.org/manifest.json</code>. به‌روزرسانی هر ۱۰ دقیقه خودکار از گیت‌هاب انجام می‌شود.</span><span lang="en">Install address: <code>https://yourname.duckdns.org/manifest.json</code>. It updates itself from GitHub every 10 minutes.</span></li>
+      </ol>
+      <p class="note"><span lang="fa">پارس‌استریم روی درگاه 7100 اجرا می‌شود و فایل Caddy خودش را دارد، پس کنار یک افزونهٔ دیگر روی همان سرور هم کار می‌کند.</span><span lang="en">ParsStream listens on port 7100 with its own Caddy site file, so it can share a server with another addon.</span></p>
+    </details>
+  </section>
+
+  <section id="docker">
+    <h2>Docker</h2>
+<pre>git clone https://github.com/NaBkCopy/ParsStream.git &amp;&amp; cd ParsStream
+cp .env.example .env     # <span lang="fa">ویرایش کنید</span><span lang="en">edit it</span>
+docker compose up -d     # http://SERVER:7100/manifest.json</pre>
+    <p><span lang="fa">برای HTTPS یک Caddy یا nginx جلوی آن بگذارید و <code>PUBLIC_BASE_URL</code> را تنظیم کنید. داده‌های تلگرام و اطلاعات فایل در volume <code>parsstream-data</code> می‌مانند.</span><span lang="en">Put Caddy or nginx in front for HTTPS and set <code>PUBLIC_BASE_URL</code>. Telegram and file-info data live in the <code>parsstream-data</code> volume.</span></p>
+  </section>
+
+  <section id="cloudflare">
+    <h2>Cloudflare Workers</h2>
+<pre>git clone https://github.com/NaBkCopy/ParsStream.git &amp;&amp; cd ParsStream
+npm ci
+npx wrangler login
+npx wrangler secret put TMDB_API_KEY      # <span lang="fa">اختیاری</span><span lang="en">optional</span>
+npx wrangler deploy</pre>
+    <p><span lang="fa">منابع در <code>wrangler.toml</code> بخش <code>[vars]</code> روشن یا خاموش می‌شوند. F2Media به Workers پاسخ نمی‌دهد؛ برای آن رلهٔ Vercel را بسازید و <code>F2MEDIA_RELAY_URL</code> را تنظیم کنید.</span><span lang="en">Turn sources on or off in <code>wrangler.toml</code> under <code>[vars]</code>. F2Media refuses Workers; deploy the Vercel relay and set <code>F2MEDIA_RELAY_URL</code> for it.</span></p>
+  </section>
+
+  <section id="vercel">
+    <h2>Vercel</h2>
+    <p><span lang="fa">مخزن را در Vercel وارد کنید (Import Project). تنظیمات را در Settings › Environment Variables بگذارید. آدرس نصب: <code>https://PROJECT.vercel.app/manifest.json</code>. رلهٔ صفحه هم در <code>/api/f2relay</code> فعال است؛ با <code>RELAY_KEY</code> آن را قفل کنید.</span><span lang="en">Import the repo in Vercel. Add settings under Settings › Environment Variables. Install address: <code>https://PROJECT.vercel.app/manifest.json</code>. The page relay is at <code>/api/f2relay</code>; lock it with <code>RELAY_KEY</code>.</span></p>
+  </section>
+
+  <section id="settings">
+    <h2><span lang="fa">تنظیمات مهم</span><span lang="en">Key settings</span></h2>
+    <table>
+      <thead><tr><th><span lang="fa">تنظیم</span><span lang="en">Setting</span></th><th><span lang="fa">کاربرد</span><span lang="en">What it does</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>ENABLE_&lt;SOURCE&gt;=1</code></td><td><span lang="fa">روشن کردن یک منبع (مثلاً <code>ENABLE_F2MEDIA</code>)</span><span lang="en">Turns a source on (e.g. <code>ENABLE_F2MEDIA</code>)</span></td></tr>
+        <tr><td><code>SOURCES</code></td><td><span lang="fa">فهرست منابعی که این سرور اصلاً ارائه می‌دهد</span><span lang="en">Which sources this server offers at all</span></td></tr>
+        <tr><td><code>TMDB_API_KEY</code></td><td><span lang="fa">نام فارسی فیلم‌ها و پشتیبانی از شناسه‌های tmdb</span><span lang="en">Persian titles and tmdb: ids</span></td></tr>
+        <tr><td><code>MOBOMOVIES_TOKEN</code></td><td><span lang="fa">توکن موبو مووی (چند حساب با کاما)</span><span lang="en">MoboMovies token (several accounts: comma-separated)</span></td></tr>
+        <tr><td><code>SHARE_SERVER_LOGINS</code></td><td><span lang="fa">اگر 1 باشد، لینک‌های شخصی بدون حساب از حساب سرور استفاده می‌کنند (پیش‌فرض: خیر)</span><span lang="en">1 lets personal links without their own login use the server's (default: no)</span></td></tr>
+        <tr><td><code>RATE_LIMIT_PER_MIN</code></td><td><span lang="fa">حداکثر درخواست هر کاربر در دقیقه (پیش‌فرض ۹۰)</span><span lang="en">Requests per user per minute (default 90)</span></td></tr>
+        <tr><td><code>TG_API_ID</code>, <code>TG_API_HASH</code>, <code>TG_SESSION</code></td><td><span lang="fa">ربات‌های تلگرام؛ با <code>npm run tg:login</code> بسازید</span><span lang="en">Telegram bots; make them with <code>npm run tg:login</code></span></td></tr>
+      </tbody>
+    </table>
+    <p class="warn"><span lang="fa">کلیدها، توکن‌ها، کوکی‌ها و نشست تلگرام را هرگز در گیت‌هاب نگذارید. فقط در <code>.env</code> یا بخش Secrets میزبان.</span><span lang="en">Never put keys, tokens, cookies or the Telegram session on GitHub. Only in <code>.env</code> or the host's secret store.</span></p>
+    <p><span lang="fa">فهرست کامل: </span><span lang="en">Full list: </span><a href="https://github.com/NaBkCopy/ParsStream/blob/main/.env.example">.env.example</a></p>
+  </section>
+</main>
+<footer><div class="wrap"><span>ParsStream · MIT © NaBkCopy</span><span><span lang="fa">ParsStream فایلی میزبانی نمی‌کند؛ فقط لینک‌های منابع عمومی را پیدا می‌کند.</span><span lang="en">ParsStream hosts no files; it only finds links that sources publish.</span></span></div></footer>
+</body>
+</html>
