@@ -81,6 +81,8 @@ test('MoboMovies matches by IMDb id and returns direct links', async () => {
     assert.match(streams[0].title, /دوبله فارسی/)
     assert.equal(streams[0].behaviorHints.videoSize, 2_200_000_000)
     assert.ok(streams.every(isMobomoviesStream))
+    // Flagged like the other direct MKV sources, so Nuvio lists the file's audio/subtitle tracks.
+    assert.ok(streams.every((s) => s.behaviorHints.notWebReady === true))
     // Search goes without the token; only the file list uses it.
     assert.equal(calls.find((c) => c.url.includes('/posts?')).auth, null)
     assert.equal(calls.find((c) => c.url.includes('/files')).auth, 'Bearer tok')
