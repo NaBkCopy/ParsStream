@@ -20,6 +20,9 @@ test('a match must be the only candidate with the same name (and a fitting year)
     const c = {id: 'c', titles: ['Shahrzad Returns'], year: 2015, persian: true}
     // two with the same name, the hint decides
     assert.equal(pickCandidate({names: ['Shahrzad'], hint: 'iranian'}, [a, b, c]).id, 'a')
+    // an Iranian row never takes a foreign title, a dubbed row never a Persian one
+    assert.equal(pickCandidate({names: ['Shahrzad'], year: 1990, hint: 'iranian'}, [a, b]), null)
+    assert.equal(pickCandidate({names: ['Shahrzad'], hint: 'foreign'}, [a, b]).id, 'b')
     // two with the same name, no hint and no year: no match rather than a guess
     assert.equal(pickCandidate({names: ['Shahrzad']}, [a, b]), null)
     // the year decides
@@ -52,6 +55,18 @@ test('matchTitle: TMDB by Persian name, then the IMDb id', async () => {
     assert.match(calls[0], /language=fa-IR/)
 })
 
+test('matchTitle: an Iranian row never takes a foreign show with the same English name', async () => {
+    const fetcher = async (url) => {
+        const u = String(url)
+        if (u.includes('/search/tv')) return Response.json({results: [{id: 7, name: 'Black Rabbit', original_name: 'Black Rabbit', first_air_date: '2025-09-18', original_language: 'en'}]})
+        if (u.includes('cinemeta')) return Response.json({metas: [{imdb_id: 'tt23055142', name: 'Black Rabbit', releaseInfo: '2025'}]})
+        return new Response('no', {status: 404})
+    }
+    assert.equal(await matchTitle({type: 'series', names: ['Black Rabbit'], hint: 'iranian'}, {TMDB_API_KEY: 'k'}, fetcher), null)
+    assert.equal(await matchTitle({type: 'series', names: ['Black Rabbit'], hint: 'iranian'}, {}, fetcher), null)
+    assert.equal((await matchTitle({type: 'series', names: ['Black Rabbit'], hint: 'foreign'}, {}, fetcher)).imdbId, 'tt23055142')
+})
+
 test('matchTitle: Cinemeta when there is no TMDB key, latin names only', async () => {
     const fetcher = async (url) => String(url).includes('cinemeta')
         ? Response.json({metas: [{imdb_id: 'tt0111161', name: 'The Shawshank Redemption', releaseInfo: '1994'}]})
@@ -61,12 +76,14 @@ test('matchTitle: Cinemeta when there is no TMDB key, latin names only', async (
 })
 
 test('id list: own ids to real ids and back', () => {
-    setIdMap({v: 1, items: {'a:1': ['tt1', '10'], 'b:x': [null, '10'], 'c:z': [null, null]}})
+    setIdMap({v: 2, items: {'a:1': ['tt1', '10'], 'b:x': [null, '10'], 'c:z': [null, null]}})
     assert.equal(stremioIdOf('a:1'), 'tt1')
     assert.equal(stremioIdOf('b:x'), 'tmdb:10')
     assert.equal(stremioIdOf('c:z'), 'c:z')
     assert.deepEqual(ownIdsFor({imdbId: 'tt1', tmdbId: '10'}).sort(), ['a:1', 'b:x'])
-    assert.equal(indexIdMap({items: {'c:z': [null, null]}}).items.size, 0)
+    assert.equal(indexIdMap({v: 2, items: {'c:z': [null, null]}}).items.size, 0)
+    // lists from the first, looser rules are ignored
+    assert.equal(indexIdMap({v: 1, items: {'a:1': ['tt1', null]}}).items.size, 0)
     resetIdMap()
 })
 
@@ -91,7 +108,7 @@ function catalogSource(id, items, {episodes = {}, streams = {}} = {}) {
 
 test('merged catalogs: one row per kind, real ids, one entry per title', async () => {
     resetIdMap(); clearMergedCache(); clearTitleCache()
-    setIdMap({v: 1, items: {'namakade:s1': ['tt5191018', '65942'], 'persianhive:series:shahrzad': ['tt5191018', '65942']}})
+    setIdMap({v: 2, items: {'namakade:s1': ['tt5191018', '65942'], 'persianhive:series:shahrzad': ['tt5191018', '65942']}})
     const namakade = catalogSource('namakade', [
         {catalog: 'namakade_series', type: 'series', id: 'namakade:s1', name: 'Shahrzad', poster: 'https://nk/p.jpg'},
         {catalog: 'namakade_series', type: 'series', id: 'namakade:s2', name: 'Unknown Show'},
