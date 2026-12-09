@@ -51,10 +51,10 @@ export function pickCandidate(item, candidates) {
     if (!wanted.size) return null
     let hits = candidates.filter((c) => (c.titles || []).some((t) => wanted.has(titleNorm(t))))
     if (item.year) hits = hits.filter((c) => !c.year || Math.abs(c.year - item.year) <= 1)
-    if (hits.length > 1 && item.hint) {
-        const fit = hits.filter((c) => (item.hint === 'iranian') === Boolean(c.persian))
-        if (fit.length) hits = fit
-    }
+    // An Iranian row only takes Persian-language titles, a dubbed row only foreign ones, so an
+    // Iranian show is never sent to a foreign title with the same English name (or the reverse).
+    // Candidates whose language is unknown (persian: undefined) are left to the caller.
+    if (item.hint) hits = hits.filter((c) => c.persian === undefined || (item.hint === 'iranian') === c.persian)
     if (hits.length > 1 && item.year) {
         const exact = hits.filter((c) => c.year === item.year)
         if (exact.length) hits = exact
@@ -93,13 +93,14 @@ async function viaTmdb(item, key, fetcher, searches) {
 }
 
 async function viaCinemeta(item, fetcher) {
+    if (item.hint === 'iranian') return null // no language on Cinemeta: an English name could be anything
     const name = item.names.find((n) => !hasPersian(n))
     if (!name) return null
     const data = await getJson(fetcher, `${CINEMETA}/catalog/${item.type}/top/search=${encodeURIComponent(cleanText(name))}.json`)
     const candidates = (data?.metas || [])
         .filter((m) => /^tt\d+$/.test(m.imdb_id || m.id || ''))
         .map((m) => ({imdbId: m.imdb_id || m.id, titles: [m.name], year: yearOf(m.releaseInfo || m.year)}))
-    const found = pickCandidate({...item, hint: undefined}, candidates)
+    const found = pickCandidate(item, candidates)
     return found ? {imdbId: found.imdbId, tmdbId: null, via: 'cinemeta'} : null
 }
 

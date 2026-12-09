@@ -14,6 +14,7 @@ import {MERGED} from '../src/core/merged.js'
 import {matchTitle, yearOf} from '../src/core/title-match.js'
 import {createHttp} from '../src/core/http.js'
 import {PROVIDERS} from '../src/providers/index.js'
+import {ID_MAP_VERSION} from '../src/core/id-map.js'
 
 const root = new URL('../', import.meta.url)
 const MAP_FILE = new URL('site/id-map.json', root)
@@ -105,7 +106,7 @@ export function assemble(items, results, overrides, built) {
             lines.push('')
         }
     }
-    return {map: {v: 1, built, items: sorted}, report: lines.join('\n') + '\n'}
+    return {map: {v: ID_MAP_VERSION, built, items: sorted}, report: lines.join('\n') + '\n'}
 }
 
 async function main() {
@@ -115,8 +116,11 @@ async function main() {
     const maxPerList = Number(env.ID_MAP_MAX_PER_LIST) || 3000
     if (!env.TMDB_API_KEY) console.warn('No TMDB_API_KEY: matching through Cinemeta only (latin names, no Persian titles).')
 
-    const previous = readJson(MAP_FILE, {items: {}})
-    const tried = readJson(new URL('id-map/tried.json', root), {})
+    // A list from older, looser rules is rebuilt from scratch.
+    const stored = readJson(MAP_FILE, {items: {}})
+    const fresh = !(Number(stored.v) >= ID_MAP_VERSION)
+    const previous = fresh ? {items: {}} : stored
+    const tried = fresh ? {} : readJson(new URL('id-map/tried.json', root), {})
     const overrides = readJson(OVERRIDES_FILE, {})
     const items = await collectItems(env, ctx, maxPerList)
     const results = {...previous.items}

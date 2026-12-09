@@ -6,7 +6,7 @@
 // free. Items the list does not know yet are matched live, a few per catalog page, and kept in
 // memory until the next build has them.
 //
-//   file      {v: 1, built, items: {"<own id>": ["tt…" | null, "<tmdb id>" | null]}}
+//   file      {v: 2, built, items: {"<own id>": ["tt…" | null, "<tmdb id>" | null]}}
 //   ID_MAP_URL   where to fetch it (default <SITE_URL>/id-map.json); "off" turns it off
 //   ID_MAP_HOURS how long a fetched copy is kept (default 6)
 
@@ -30,8 +30,12 @@ function addTo(target, ownId, imdbId, tmdbId) {
 }
 
 /** Build the lookup tables from the published file's content. */
+// Lists older than this were built with looser rules and are ignored.
+export const ID_MAP_VERSION = 2
+
 export function indexIdMap(data) {
     const out = {items: new Map(), byImdb: new Map(), byTmdb: new Map()}
+    if (!(Number(data?.v) >= ID_MAP_VERSION)) return out
     for (const [ownId, pair] of Object.entries(data?.items || {})) {
         if (!Array.isArray(pair)) continue
         const [imdbId, tmdbId] = pair
