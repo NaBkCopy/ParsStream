@@ -1,0 +1,4 @@
+{
+  "_help": "Pin a catalog item to its title: \"<own id from id-map/report.md>\": \"tt1234567\" or \"tmdb:12345\". null stops a wrong match. Saving this file rebuilds the id list.",
+  "_example": "namakade:series:L3Nlcmllcy9zaGFocnphZA: tt5191018"
+}

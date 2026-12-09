@@ -25,6 +25,20 @@ It looks a title up on several Iranian sources at once and lists the dubbed file
 | Namakade | free | Iranian and dubbed titles, matched by file name |
 | Telegram | self-host | Persian-dub files through Telegram bots (see [docs/TELEGRAM.md](docs/TELEGRAM.md)) |
 
+### Catalogs and title pages
+
+Sources with their own lists (Namakade, PersianHive, FarsiPlex, CartoonFlix, F2Media Turkish) are
+gathered into four rows: **Iranian Series**, **Iranian Movies**, **Dubbed Series & Cartoons** and
+**Dubbed Movies & Animation**. Each item is matched to its IMDb/TMDB title, so tapping it opens the
+normal title page, where every source adds its streams; the same title from several sources shows
+once. Items with no IMDb/TMDB entry keep their own page.
+
+The matching runs once a day on GitHub (workflow *Id list*, `scripts/build-id-map.js`) and is
+published as `site/id-map.json`; servers only look it up. Add the repository secret
+`TMDB_API_KEY` for Persian-title matching. Items without a match are listed in
+[id-map/report.md](id-map/report.md); pin one by hand in
+[id-map/overrides.json](id-map/overrides.json).
+
 ## Self-hosting
 
 | Option | Cost | Good for |

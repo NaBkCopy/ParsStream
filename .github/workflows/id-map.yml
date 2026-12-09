@@ -1,0 +1,43 @@
+name: Id list
+# Matches every catalog item to its IMDb/TMDB title once a day and publishes the result on the
+# website (site/id-map.json), where servers pick it up. See scripts/build-id-map.js.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['id-map/overrides.json']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: id-map
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Match catalog items
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/build-id-map.js
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/id-map.json id-map/report.md id-map/tried.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Id list: daily update"
+          git push
+          # A push made with this token does not start other workflows; start the website deploy.
+          gh workflow run pages.yml --ref main

@@ -14,6 +14,7 @@
 import {buildManifest, siteUrl, VERSION} from './manifest.js'
 import {decodeConfig, settingsFor} from './config.js'
 import {collectStreams, ownerOf} from './streams.js'
+import {isMergedCatalog, mergedCatalog} from './merged.js'
 import {withDescription} from './format.js'
 import {createCache} from './cache.js'
 import {createHttp} from './http.js'
@@ -125,6 +126,10 @@ export function createAddon({env: baseEnv = {}, providers = PROVIDERS, fetcher =
         }
 
         if (route.resource === 'catalog') {
+            if (isMergedCatalog(route.id)) {
+                const data = await withDeadline(mergedCatalog(route.id, route.extra, ctx), 20_000, {metas: []})
+                return json({metas: data?.metas || []}, {maxAge: 600})
+            }
             const owner = active.find((p) => p.enabled(env) && p.catalogs && p.catalogs(env, env.__LANG || 'fa').some((c) => c.id === route.id && c.type === route.type))
             if (!owner?.catalog) return json({metas: []}, {maxAge: 60})
             const data = await withDeadline(owner.catalog(route.type, route.id, route.extra, ctx), 15_000, {metas: []})
