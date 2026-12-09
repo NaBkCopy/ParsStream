@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl" data-lang="fa">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="brand/favicon.ico"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js"></script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="brand/favicon.ico"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js"></script>
 <title>راه‌اندازی سرور · ParsStream</title>
 </head>
 <body>
@@ -12,7 +12,10 @@
     <a href="guide.html" class="on"><span lang="fa">راه‌اندازی سرور</span><span lang="en">Self-hosting</span></a>
     <a href="https://github.com/NaBkCopy/ParsStream">GitHub</a>
   </nav>
-  <button class="lang" data-toggle-lang><span lang="fa">English</span><span lang="en">فارسی</span></button>
+  <div class="tools">
+    <button class="icon" data-toggle-theme type="button" aria-label="Light or dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <button class="lang" data-toggle-lang type="button"><span lang="fa">EN</span><span lang="en">فا</span></button>
+  </div>
 </div></header>
 <main class="wrap">
   <section>
@@ -28,21 +31,21 @@
 
   <section id="compare">
     <h2><span lang="fa">رتبه‌بندی گزینه‌ها</span><span lang="en">The options, ranked</span></h2>
-    <table>
+    <table class="compare">
       <thead><tr><th>#</th><th><span lang="fa">میزبان</span><span lang="en">Host</span></th><th><span lang="fa">هزینه</span><span lang="en">Cost</span></th><th><span lang="fa">امکانات</span><span lang="en">Features</span></th><th><span lang="fa">نکته‌ها</span><span lang="en">Notes</span></th></tr></thead>
       <tbody>
-        <tr><td class="rank">1</td><td><b>Oracle Cloud Always Free</b></td><td><span lang="fa">رایگان</span><span lang="en">free</span></td>
-          <td><span lang="fa">همه: ربات‌های تلگرام، حذف لینک خراب، اطلاعات صدا و زیرنویس فایل، زیرنویس هماهنگ با دوبله</span><span lang="en">Everything: Telegram bots, dead-link filter, audio/subtitle file info, dub-matched subtitles</span></td>
-          <td><span lang="fa">سرور Arm با ۲ هسته و ۱۲ گیگ رم و ۱۰ ترابایت ترافیک خروجی در ماه. ثبت‌نام کارت بانکی می‌خواهد.</span><span lang="en">Arm server with 2 cores, 12 GB RAM and 10 TB outbound traffic a month. Sign-up needs a card.</span></td></tr>
-        <tr><td class="rank">2</td><td><b>VPS + Docker</b></td><td><span lang="fa">حدود ۳ تا ۵ یورو در ماه</span><span lang="en">about €3–5 a month</span></td>
-          <td><span lang="fa">همهٔ امکانات گزینهٔ ۱</span><span lang="en">Same as option 1</span></td>
-          <td><span lang="fa">ساده‌ترین نگهداری؛ هر سروری که Docker دارد.</span><span lang="en">Easiest upkeep; any server with Docker.</span></td></tr>
-        <tr><td class="rank">3</td><td><b>Cloudflare Workers</b></td><td><span lang="fa">رایگان</span><span lang="en">free</span></td>
-          <td><span lang="fa">همهٔ منابع سایتی و کاتالوگ‌ها؛ بدون تلگرام، بدون حذف لینک خراب و اطلاعات فایل</span><span lang="en">All site sources and catalogs; no Telegram, link filter or file info</span></td>
-          <td><span lang="fa">۱۰۰ هزار درخواست در روز، ۱۰ میلی‌ثانیه CPU و ۵۰ درخواست فرعی برای هر درخواست. بیش از ۸ منبع را با هم روشن نکنید.</span><span lang="en">100,000 requests a day, 10 ms CPU and 50 subrequests per request. Don't turn on more than about 8 sources together.</span></td></tr>
-        <tr><td class="rank">4</td><td><b>Vercel</b></td><td><span lang="fa">رایگان (Hobby)</span><span lang="en">free (Hobby)</span></td>
-          <td><span lang="fa">مثل Cloudflare، به‌علاوهٔ رلهٔ صفحه (<code>/api/f2relay</code>)</span><span lang="en">Like Cloudflare, plus the page relay (<code>/api/f2relay</code>)</span></td>
-          <td><span lang="fa">۱ میلیون اجرا و ۴ ساعت CPU فعال در ماه؛ هر اجرا تا ۵ دقیقه.</span><span lang="en">1M invocations and 4 active CPU-hours a month; up to 5 minutes per call.</span></td></tr>
+        <tr><td class="rank">1</td><td><b>Oracle Cloud Always Free</b></td><td data-fa="هزینه" data-en="Cost"><span lang="fa">رایگان</span><span lang="en">free</span></td>
+          <td data-fa="امکانات" data-en="Features"><span lang="fa">همه: ربات‌های تلگرام، حذف لینک خراب، اطلاعات صدا و زیرنویس فایل، زیرنویس هماهنگ با دوبله</span><span lang="en">Everything: Telegram bots, dead-link filter, audio/subtitle file info, dub-matched subtitles</span></td>
+          <td data-fa="نکته‌ها" data-en="Notes"><span lang="fa">سرور Arm با ۲ هسته و ۱۲ گیگ رم و ۱۰ ترابایت ترافیک خروجی در ماه. ثبت‌نام کارت بانکی می‌خواهد.</span><span lang="en">Arm server with 2 cores, 12 GB RAM and 10 TB outbound traffic a month. Sign-up needs a card.</span></td></tr>
+        <tr><td class="rank">2</td><td><b>VPS + Docker</b></td><td data-fa="هزینه" data-en="Cost"><span lang="fa">حدود ۳ تا ۵ یورو در ماه</span><span lang="en">about €3–5 a month</span></td>
+          <td data-fa="امکانات" data-en="Features"><span lang="fa">همهٔ امکانات گزینهٔ ۱</span><span lang="en">Same as option 1</span></td>
+          <td data-fa="نکته‌ها" data-en="Notes"><span lang="fa">ساده‌ترین نگهداری؛ هر سروری که Docker دارد.</span><span lang="en">Easiest upkeep; any server with Docker.</span></td></tr>
+        <tr><td class="rank">3</td><td><b>Cloudflare Workers</b></td><td data-fa="هزینه" data-en="Cost"><span lang="fa">رایگان</span><span lang="en">free</span></td>
+          <td data-fa="امکانات" data-en="Features"><span lang="fa">همهٔ منابع سایتی و کاتالوگ‌ها؛ بدون تلگرام، بدون حذف لینک خراب و اطلاعات فایل</span><span lang="en">All site sources and catalogs; no Telegram, link filter or file info</span></td>
+          <td data-fa="نکته‌ها" data-en="Notes"><span lang="fa">۱۰۰ هزار درخواست در روز، ۱۰ میلی‌ثانیه CPU و ۵۰ درخواست فرعی برای هر درخواست. بیش از ۸ منبع را با هم روشن نکنید.</span><span lang="en">100,000 requests a day, 10 ms CPU and 50 subrequests per request. Don't turn on more than about 8 sources together.</span></td></tr>
+        <tr><td class="rank">4</td><td><b>Vercel</b></td><td data-fa="هزینه" data-en="Cost"><span lang="fa">رایگان (Hobby)</span><span lang="en">free (Hobby)</span></td>
+          <td data-fa="امکانات" data-en="Features"><span lang="fa">مثل Cloudflare، به‌علاوهٔ رلهٔ صفحه (<code>/api/f2relay</code>)</span><span lang="en">Like Cloudflare, plus the page relay (<code>/api/f2relay</code>)</span></td>
+          <td data-fa="نکته‌ها" data-en="Notes"><span lang="fa">۱ میلیون اجرا و ۴ ساعت CPU فعال در ماه؛ هر اجرا تا ۵ دقیقه.</span><span lang="en">1M invocations and 4 active CPU-hours a month; up to 5 minutes per call.</span></td></tr>
       </tbody>
     </table>
     <p class="status"><span lang="fa">ارقام از صفحه‌های رسمی Oracle، Cloudflare و Vercel در دسامبر ۲۰۲۶.</span><span lang="en">Figures from the official Oracle, Cloudflare and Vercel pages, December 2026.</span></p>
@@ -79,7 +82,7 @@ DOMAIN=yourname.duckdns.org bash ParsStream/deploy/oracle/setup.sh</pre></li>
   <section id="docker">
     <h2>Docker</h2>
 <pre>git clone https://github.com/NaBkCopy/ParsStream.git &amp;&amp; cd ParsStream
-cp .env.example .env     # <span lang="fa">ویرایش کنید</span><span lang="en">edit it</span>
+cp .env.example .env     # edit it
 docker compose up -d     # http://SERVER:7100/manifest.json</pre>
     <p><span lang="fa">برای HTTPS یک Caddy یا nginx جلوی آن بگذارید و <code>PUBLIC_BASE_URL</code> را تنظیم کنید. داده‌های تلگرام و اطلاعات فایل در volume <code>parsstream-data</code> می‌مانند.</span><span lang="en">Put Caddy or nginx in front for HTTPS and set <code>PUBLIC_BASE_URL</code>. Telegram and file-info data live in the <code>parsstream-data</code> volume.</span></p>
   </section>
@@ -89,7 +92,7 @@ docker compose up -d     # http://SERVER:7100/manifest.json</pre>
 <pre>git clone https://github.com/NaBkCopy/ParsStream.git &amp;&amp; cd ParsStream
 npm ci
 npx wrangler login
-npx wrangler secret put TMDB_API_KEY      # <span lang="fa">اختیاری</span><span lang="en">optional</span>
+npx wrangler secret put TMDB_API_KEY      # optional
 npx wrangler deploy</pre>
     <p><span lang="fa">منابع در <code>wrangler.toml</code> بخش <code>[vars]</code> روشن یا خاموش می‌شوند. F2Media به Workers پاسخ نمی‌دهد؛ برای آن رلهٔ Vercel را بسازید و <code>F2MEDIA_RELAY_URL</code> را تنظیم کنید.</span><span lang="en">Turn sources on or off in <code>wrangler.toml</code> under <code>[vars]</code>. F2Media refuses Workers; deploy the Vercel relay and set <code>F2MEDIA_RELAY_URL</code> for it.</span></p>
   </section>
@@ -101,7 +104,7 @@ npx wrangler deploy</pre>
 
   <section id="settings">
     <h2><span lang="fa">تنظیمات مهم</span><span lang="en">Key settings</span></h2>
-    <table>
+    <table class="settings">
       <thead><tr><th><span lang="fa">تنظیم</span><span lang="en">Setting</span></th><th><span lang="fa">کاربرد</span><span lang="en">What it does</span></th></tr></thead>
       <tbody>
         <tr><td><code>ENABLE_&lt;SOURCE&gt;=1</code></td><td><span lang="fa">روشن کردن یک منبع (مثلاً <code>ENABLE_F2MEDIA</code>)</span><span lang="en">Turns a source on (e.g. <code>ENABLE_F2MEDIA</code>)</span></td></tr>
