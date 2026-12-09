@@ -7,6 +7,8 @@ passes through the server.
 ## What it shows
 - Only **1080p MKV** files of type **Dubbed** (Persian dub audio + Persian subtitles inside the MKV).
 - Titles are matched by IMDb id, so there are no wrong matches by name.
+- Streams carry `notWebReady` like the other direct MKV sources, so Nuvio opens them the same way
+  and lists the file's own audio and subtitle tracks.
 - Links are checked by the server's dead-link filter before they are listed.
 - When a title has a working MoboMovies link, the Telegram results are left out. Telegram fills in
   when MoboMovies has nothing (or the account stops working).
