@@ -172,7 +172,7 @@ test('addon: catalogs and meta of sources with their own ids', async () => {
         meta: async (type, id) => ({meta: {id, type, name: 'One'}}),
         ownStreams: async () => [{url: 'https://cdn/own.mp4', title: 'Own'}],
     })
-    const addon = createAddon({env: {ENABLE_OWN: '1', RATE_LIMIT_PER_MIN: '0'}, providers: [own], fetcher: cinemeta()})
+    const addon = createAddon({env: {ENABLE_OWN: '1', RATE_LIMIT_PER_MIN: '0', SEPARATE_CATALOGS: '1', ID_MAP_URL: 'off'}, providers: [own], fetcher: cinemeta()})
     const get = async (path) => (await addon.handle(new Request(`https://ps.test${path}`))).json()
     const manifest = await get('/manifest.json')
     assert.deepEqual(manifest.catalogs.map((c) => c.id), ['own_movies'])
