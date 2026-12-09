@@ -19,7 +19,7 @@ passes through the server.
 | `ENABLE_MOBOMOVIES=1` | Turn the source on |
 | `MOBOMOVIES_TOKEN=...` | The app's sign-in token (`flutter.remember_token` in `%APPDATA%\co.mobomocies\mobopc\shared_preferences.json`). Several accounts: separate with commas; a refused one is skipped and the next is used |
 | `MOBOMOVIES_DEVICE_ID=...` | Optional, `flutter.stable_install_device_id` from the same file (same order as the tokens) |
-| `MOBOMOVIES_RESOLUTIONS` | Default `1080p` |
+| `MOBOMOVIES_RESOLUTIONS` | Default `1080p`: preferred resolutions. A title that has none of them (Frozen 2013 is dubbed in 720p/480p only) gets its best one instead |
 | `MOBOMOVIES_FILE_TYPES` | Default `Dubbed`; `Dubbed,SoftSub` also lists subtitled-only files |
 | `MOBOMOVIES_REPLACES_TELEGRAM` | Default on: when a MoboMovies link works, Telegram is not waited for. `0` lists Telegram results next to MoboMovies |
 | `MOBOMOVIES_PROBE_WAIT_MS` | Default 5000: how long the first list waits for the audio/subtitle tracks of MoboMovies files |

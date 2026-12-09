@@ -64,6 +64,14 @@ test('MoboMovies keeps only 1080p MKV dubbed files by default', () => {
     assert.deepEqual(pickFiles(movieFiles, {}, {MOBOMOVIES_FILE_TYPES: 'Dubbed,SoftSub'}).map((f) => f.id), [1, 2, 4])
 })
 
+test('MoboMovies falls back to the best resolution when a type has no 1080p (Frozen 2013)', () => {
+    const f = (id, type, res) => ({id, file_type: type, resolution: res, codec: 'x264', file_url: `${HOST}/f${id}.mkv`})
+    const frozen = [f(1, 'SoftSub', '1080p'), f(2, 'SoftSub', '720p'), f(3, 'Dubbed', '720p'), f(4, 'Dubbed', '480p')]
+    assert.deepEqual(pickFiles(frozen).map((x) => x.id), [3])
+    assert.deepEqual(pickFiles(frozen, {}, {MOBOMOVIES_FILE_TYPES: 'Dubbed,SoftSub'}).map((x) => x.id), [3, 1])
+    assert.deepEqual(pickFiles([f(1, 'SoftSub', '1080p')]), [])
+})
+
 test('MoboMovies flattens series groups into episodes', () => {
     const flat = flattenFiles(seriesFiles)
     assert.equal(flat.length, 4)

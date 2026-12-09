@@ -11,7 +11,8 @@
  *   MOBOMOVIES_TOKEN=...           the app's sign-in token. Several accounts: separate with commas;
  *                                  when one is refused (expired VIP, signed out) the next is used.
  *   MOBOMOVIES_DEVICE_ID=...       optional device id(s), same order as the tokens
- *   MOBOMOVIES_RESOLUTIONS=1080p   which resolutions to keep (comma list)
+ *   MOBOMOVIES_RESOLUTIONS=1080p   preferred resolutions (comma list); a title without any of
+ *                                  them gets its best resolution instead
  *   MOBOMOVIES_FILE_TYPES=Dubbed   which file types to keep: Dubbed (Persian audio + Persian subs in
  *                                  the MKV), SoftSub (original audio + Persian subs)
  *   MOBOMOVIES_BASEURL             API base, default https://api.mm-app-use.ir/api
@@ -127,19 +128,31 @@ export function flattenFiles(data) {
     return out
 }
 
-/** Keep the wanted files for one movie or episode, best first. */
+/**
+ * Keep the wanted files for one movie or episode, best first. MOBOMOVIES_RESOLUTIONS is the
+ * preferred list: when a file type has none of those (Frozen 2013 is dubbed in 720p and 480p
+ * only), its highest resolution is kept instead, so the title still gets a link.
+ */
 export function pickFiles(files, {season = null, episode = null} = {}, env = {}) {
     const resolutions = list(env.MOBOMOVIES_RESOLUTIONS, ['1080p']).map((r) => r.toLowerCase())
     const types = list(env.MOBOMOVIES_FILE_TYPES, ['Dubbed']).map((t) => t.toLowerCase())
     const typeRank = (f) => types.indexOf(String(f.file_type || '').toLowerCase())
-    return files
-        .filter((f) => resolutions.includes(String(f.resolution || '').toLowerCase()))
+    const resOf = (f) => String(f.resolution || '').toLowerCase()
+    const height = (f) => Number(resOf(f).replace(/\D/g, '')) || 0
+    const candidates = files
         .filter((f) => typeRank(f) >= 0)
         .filter((f) => /\.mkv$/i.test(new URL(f.file_url, 'https://x').pathname))
         .filter((f) => season == null || episode == null || (Number(f.season) === Number(season) && Number(f.episode) === Number(episode)))
-        .sort((a, b) => typeRank(a) - typeRank(b)
-            || (/x265|hevc/i.test(a.codec) ? 1 : 0) - (/x265|hevc/i.test(b.codec) ? 1 : 0)
-            || (Number(b.size_in_bytes) || 0) - (Number(a.size_in_bytes) || 0))
+    const kept = types.flatMap((_, rank) => {
+        const ofType = candidates.filter((f) => typeRank(f) === rank)
+        const wanted = ofType.filter((f) => resolutions.includes(resOf(f)))
+        if (wanted.length) return wanted
+        const best = Math.max(0, ...ofType.map(height))
+        return ofType.filter((f) => height(f) === best)
+    })
+    return kept.sort((a, b) => typeRank(a) - typeRank(b)
+        || (/x265|hevc/i.test(a.codec) ? 1 : 0) - (/x265|hevc/i.test(b.codec) ? 1 : 0)
+        || (Number(b.size_in_bytes) || 0) - (Number(a.size_in_bytes) || 0))
 }
 
 const formatSize = (f) => f.size || (f.size_in_bytes ? `${(f.size_in_bytes / 1024 ** 3).toFixed(2)} GB` : '')
