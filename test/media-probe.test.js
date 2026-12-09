@@ -585,3 +585,15 @@ test('the relay address is taken from MEDIA_PROBE_RELAY_URL or next to the F2Med
     assert.deepEqual(mediaProbeRelay({MEDIA_PROBE_RELAY_URL: '0', F2MEDIA_RELAY_URL: 'https://x.vercel.app/api/f2relay'}), {})
     assert.deepEqual(mediaProbeRelay({}), {})
 })
+
+test('header facts replace the 🔊 and 🎚️ lines guessed from the name; the other lines stay', () => withFixtures(async (base, dir) => {
+    const probe = createMediaProbe({dir})
+    const title = '🎞️ 1080p Full HD · WEB-DL\n🔊 AAC 2.0\n🎚️ 25 fps\n💾 1 GB\n🎧 Site · Persian Dub'
+    const out = await probe.enrich([
+        {title, url: `${base}/dub.mkv`},
+        {title, url: `${base}/missing.mkv`},
+    ], {budgetMs: 3000})
+    assert.doesNotMatch(out[0].title, /🔊 AAC 2\.0|🎚️ 25 fps/)
+    assert.match(out[0].title, /^🎞️ 1080p Full HD · WEB-DL\n💾 1 GB\n🎧 Site · Persian Dub\n.*DD\+ 5\.1 · 23\.976fps/)
+    assert.ok(out[1].title.startsWith(title), 'nothing read: the guesses stay')
+}))

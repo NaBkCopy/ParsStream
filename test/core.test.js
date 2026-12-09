@@ -5,7 +5,7 @@ import {createAddon, parseAddonPath} from '../src/core/addon.js'
 import {decodeConfig, encodeConfig, settingsFor} from '../src/core/config.js'
 import {describeTitle, clearTitleCache, parseVideoId} from '../src/core/lookup.js'
 import {sortStreams, dedupeStreams} from '../src/core/streams.js'
-import {formatStreamTitle, qualityOf, tidyStream} from '../src/core/format.js'
+import {buildStreamTitle, qualityOf, tidyStream} from '../src/core/format.js'
 import {createCache} from '../src/core/cache.js'
 import {createRateLimiter} from '../src/core/rate-limit.js'
 import {PROVIDERS, describeSources} from '../src/providers/index.js'
@@ -94,9 +94,9 @@ test('streams: dub first, then quality, duplicates dropped', () => {
 
 test('formatting', () => {
     assert.equal(qualityOf('Movie.2020.4K.mkv'), '2160p')
-    assert.equal(tidyStream({url: 'x/a.1080p.mkv', title: 'line'}, {name: 'Film2Movie'}).name, 'ParsStream\n1080p')
-    const t = formatStreamTitle({providerLabel: 'Telegram · Mobo', quality: '1080p', size: '2 GB', audioType: 'dubbed', extraText: 'Mobo a.mkv دوبله'})
-    assert.match(t, /^Telegram · Mobo · دوبله فارسی\n1080p · 2 GB/)
+    assert.equal(tidyStream({url: 'x/a.1080p.mkv', title: 'line'}, {name: 'Film2Movie'}).name, 'ParsStream\nFull HD')
+    const t = buildStreamTitle({source: 'Telegram · Mobo', quality: '1080p', size: '2 GB', audioType: 'dubbed', texts: ['Mobo a.mkv دوبله']})
+    assert.equal(t, '🎞️ 1080p Full HD\n💾 2 GB\n🎧 Telegram · Mobo · Persian Dub')
 })
 
 test('cache merges parallel loads and honours ttl', async () => {
@@ -140,7 +140,7 @@ test('addon: manifest, streams from sources, personal config, errors', async () 
     assert.equal(res.headers.get('access-control-allow-origin'), '*')
     const {streams} = await res.json()
     assert.deepEqual(streams.map((s) => s.url), ['https://cdn/a.720p.mkv', 'https://cdn/b.1080p.mkv'])
-    assert.equal(streams[0].name, 'ParsStream\n720p')
+    assert.equal(streams[0].name, 'ParsStream\nHD')
     assert.equal(streams[0].description, streams[0].title)
 
     const cfg = encodeConfig({s: ['beta']})
