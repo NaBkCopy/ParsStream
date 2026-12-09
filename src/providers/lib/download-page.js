@@ -165,6 +165,9 @@ export function fileStream(site, f, extraHints = {}) {
         url: f.url,
         title: [[site.name, AUDIO[f.audioType] || ''].filter(Boolean).join(' · '), facts, file].filter(Boolean).join('\n'),
         ...(f.audioType ? {audioType: f.audioType} : {}),
+        // The link's own text on the page (often "1080p x265 DDP5.1 - 1.6 GB"), read for the
+        // audio format and fps by core/format.js; never sent to the app.
+        ...(f.label ? {sourceText: f.label} : {}),
         behaviorHints: {notWebReady: true, bingeGroup: `${site.id}-${f.quality || 'x'}-${f.audioType || 'x'}`, filename: file, ...extraHints},
     }
 }

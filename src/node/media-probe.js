@@ -902,10 +902,12 @@ export function createMediaProbe(options = {}) {
             const f = facts.get(s)
             if (!f) return s
             const line = factsLine(f)
-            // The file's own header names the audio codec: drop the guess from the file name
-            // ("🔊 Audio format: ..." from stream-format.js) so the codec is shown once.
-            const fromHeader = f.audio.some((a) => a.codec)
-            const dropGuess = (text) => (fromHeader && text ? text.split('\n').filter((l) => !/^🔊 Audio format:/.test(l)).join('\n') : text)
+            // What the file's own header says replaces the guess read from its name or label
+            // (the "🔊 ..." and "🎚️ ..." lines from core/format.js), so each fact shows once.
+            const audioFromHeader = f.audio.some((a) => a.codec)
+            const fpsFromHeader = Boolean(f.video?.fps || f.sourceFps)
+            const guessed = (l) => (audioFromHeader && /^🔊 /.test(l)) || (fpsFromHeader && /^🎚️ /.test(l))
+            const dropGuess = (text) => (text ? text.split('\n').filter((l) => !guessed(l)).join('\n') : text)
             const withLine = (o2) => {
                 if (o2.title) o2.title = dropGuess(o2.title)
                 if (o2.description) o2.description = dropGuess(o2.description)

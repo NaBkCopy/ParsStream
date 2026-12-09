@@ -7,15 +7,8 @@
 import {FlowError, runFlow} from './engine.js'
 import {createKeyedQueue, createPacer} from './queue.js'
 import {cacheKey} from './store.js'
-import {formatStreamTitle} from '../core/format.js'
+import {BRAND, buildStreamTitle, qualityBadge} from '../core/format.js'
 import {setMediaSeed} from '../node/media-probe.js'
-
-export function humanSize(bytes) {
-    const n = Number(bytes)
-    if (!n) return null
-    if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(2)} GB`
-    return `${Math.round(n / 1024 ** 2)} MB`
-}
 
 function safeFileName(name, fallback) {
     const n = String(name || '').replace(/[^\p{L}\p{N}._ -]+/gu, '').trim().replace(/\s+/g, '.')
@@ -98,21 +91,24 @@ export function createTelegramIndexer({
 
     function toStream(recipe, entry, baseUrl) {
         const r = entry.result || {}
-        const quality = r.quality ? `${r.quality === 2160 ? '4K 2160' : r.quality}p` : ''
+        const quality = r.quality ? `${r.quality}p` : ''
         const fileName = safeFileName(r.fileName, `${entry.id}.mp4`)
-        const title = formatStreamTitle({
-            providerKey: 'telegram',
-            providerLabel: `Telegram · ${recipe.label}`,
-            quality,
-            size: humanSize(r.size),
+        // The file name and the bot's caption are the only text there is: audio format and fps
+        // are read from them (never from the file itself).
+        const facts = {
+            source: `Telegram · ${recipe.label}`,
             audioType: 'dubbed',
-            extraText: `${recipe.label} ${r.fileName || ''} دوبله`,
-            audioText: r.caption || '',
-        })
+            quality,
+            size: Number(r.size) || '',
+            texts: [r.fileName || '', r.caption || ''],
+        }
+        const title = buildStreamTitle(facts)
+        const name = quality ? `${BRAND}\n${qualityBadge(quality)}` : BRAND
         // The relay streams Telegram's own file through this server (fast seeking) and refreshes
         // an expired file or link first.
         const relay = {
             url: `${baseUrl}/tg/v/${entry.id}/${encodeURIComponent(fileName)}`,
+            name,
             title,
             behaviorHints: {
                 notWebReady: true,
@@ -138,7 +134,7 @@ export function createTelegramIndexer({
         }
         setMediaSeed(relay, seed)
         if (!directFresh) return [relay]
-        const direct = {url: encodeDirectUrl(r.url), title: `${title}\n🎧 Direct link (use as audio source)`}
+        const direct = {url: encodeDirectUrl(r.url), name, title: buildStreamTitle({...facts, note: 'Direct Link · Nuvio audio source'})}
         setMediaSeed(direct, {...seed, plain: true}) // Nuvio wants this one without behaviorHints
         return r.msgId ? [relay, direct] : [direct]
     }
