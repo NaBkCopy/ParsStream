@@ -152,11 +152,9 @@ export function toStream(f) {
         name: `${MOBOMOVIES_NAME}\n${f.resolution || ''}`.trim(),
         title: `${MOBOMOVIES_NAME} · ${dubbed ? 'دوبله فارسی + زیرنویس فارسی' : 'زیرنویس فارسی'}\n${facts}\n${filename}`,
         url: f.file_url,
+        // No notWebReady: the plain link goes straight to Nuvio's player, which then lists the
+        // MKV's own audio and subtitle tracks.
         behaviorHints: {
-            // Same flag as the other direct MKV sources (download-page sites, Telegram): Nuvio
-            // then opens the file the way it opens theirs and lists the MKV's own audio and
-            // subtitle tracks. Without it the MoboMovies files were the odd ones out.
-            notWebReady: true,
             bingeGroup: `mobomovies-${String(f.file_type || '').toLowerCase()}-${f.resolution || 'x'}-${String(f.codec || '').toLowerCase()}`,
             filename,
         },
