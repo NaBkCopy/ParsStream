@@ -162,6 +162,15 @@ export async function cartoonflixGetMeta(id, env, httpClient) {
     return {meta}
 }
 
+// File hosts that only answer from Iranian networks: from abroad the TLS handshake stalls until
+// the player gives up (salamcinama's CDN, seen on older posts such as Frozen 2013).
+const IRAN_ONLY_HOSTS = ['salamcinama.ir']
+export function isIranOnlyUrl(url) {
+    let host = ''
+    try { host = new URL(url).hostname.toLowerCase() } catch { return false }
+    return IRAN_ONLY_HOSTS.some((d) => host === d || host.endsWith(`.${d}`))
+}
+
 /** Playable sources on a /playonline/ page: Gapfilm HLS for series, direct MP4s for films. */
 export function parsePlayerSources(html) {
     const text = String(html || '').replace(/\\\//g, '/')
@@ -174,7 +183,7 @@ export function parsePlayerSources(html) {
     }
     const urls = [...new Set(text.match(/https?:\/\/[^"'\s<>\\]+\.(?:m3u8|mp4|mkv)(?:\?[^"'\s<>\\]*)?/gi) || [])]
     return urls
-        .filter((u) => !/gapfilm\.ir\/download\//i.test(u))
+        .filter((u) => !/gapfilm\.ir\/download\//i.test(u) && !isIranOnlyUrl(u))
         .map((url) => ({
             url,
             hls: /\.m3u8/i.test(url),
@@ -192,7 +201,8 @@ async function streamsForPost(post, season, episode, env, httpClient) {
     const rank = (x) => (x.hls ? 9999 : Number(String(x.quality || '').replace(/\D/g, '')) || 0)
     return sources.sort((a, b) => rank(b) - rank(a)).map((x) => ({
         name: `CartoonFlix\n${x.hls ? 'Auto' : x.quality || ''}`.trim(),
-        title: ['CartoonFlix', [x.hls ? 'HLS 240p-1080p' : x.quality, 'دوبله فارسی', dub].filter(Boolean).join(' · ')].join('\n'),
+        // "1080p" first so the list ranks the adaptive stream with the best files, not as 240p.
+        title: ['CartoonFlix', [x.hls ? '1080p · HLS (auto quality)' : x.quality, 'دوبله فارسی', dub].filter(Boolean).join(' · ')].join('\n'),
         url: x.url,
         audioType: 'dubbed',
         behaviorHints: {bingeGroup: 'cartoonflix'},
@@ -219,14 +229,18 @@ export async function cartoonflixStreamsForTitle({imdbId, title, year, type, sea
         imdbId ? getJson(`${base}/wp-json/wp/v2/posts?slug=${[imdbId, `${imdbId}-2`, `${imdbId}-3`].join(',')}&${FIELDS}`, httpClient).catch(() => []) : [],
         title ? getJson(`${base}/wp-json/wp/v2/posts?search=${encodeURIComponent(title)}&per_page=10&${FIELDS}`, httpClient).catch(() => []) : [],
     ])
-    let posts = asList(bySlug)
-    if (!posts.length) {
-        posts = asList(bySearch).filter((p) => {
-            const eng = englishNameOf(p)
-            return eng && norm(eng.name) === norm(title) && (!year || !eng.year || Math.abs(eng.year - year) <= 1)
-        })
-    }
-    posts = (Array.isArray(posts) ? posts : []).filter((p) => typeOf(p) === want).slice(0, 3)
+    // A title can have two posts: an old one under the IMDb slug and a newer one (Persian slug)
+    // with another provider. Frozen (2013): the slug post's files are on an Iran-only CDN, the
+    // newer post plays from Gapfilm. Take both; name matches first, they are the newer posts.
+    const byName = asList(bySearch).filter((p) => {
+        const eng = englishNameOf(p)
+        return eng && norm(eng.name) === norm(title) && (!year || !eng.year || Math.abs(eng.year - year) <= 1)
+    })
+    const seen = new Set()
+    const posts = [...byName, ...asList(bySlug)]
+        .filter((p) => p?.id && !seen.has(p.id) && seen.add(p.id) && typeOf(p) === want)
+        .slice(0, 4)
     const all = await Promise.all(posts.map((p) => streamsForPost(p, want === 'series' ? Number(season) : null, want === 'series' ? Number(episode) : null, env, httpClient).catch(() => [])))
-    return all.flat()
+    const urls = new Set()
+    return all.flat().filter((s) => !urls.has(s.url) && urls.add(s.url))
 }

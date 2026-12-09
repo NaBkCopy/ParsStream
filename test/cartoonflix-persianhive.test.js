@@ -35,6 +35,20 @@ test('CartoonFlix streams for an IMDb id via slug: player page HLS first, then M
     assert.equal(streams[0].audioType, 'dubbed')
 })
 
+test('CartoonFlix takes the slug post and a newer name-matched post, drops Iran-only CDN files', async () => {
+    const post = (id, slug, title, content) => ({id, slug, title: {rendered: title}, type_of_post: [995], content: {rendered: content}})
+    const http = {get: async (url) => {
+        if (url.includes('slug=tt2294629')) return {data: [post(5770, 'tt2294629', 'فروزن ۱', '')]}
+        if (url.includes('search=Frozen')) return {data: [post(28938, 'frozen-1', 'فروزن 1', '<p>انیمیشن فروزن (Frozen 2013) دوبله فارسی</p>'), post(28942, 'frozen-2', 'فروزن 2', '<p>(Frozen II 2019)</p>'), post(5770, 'tt2294629', 'فروزن ۱', '')]}
+        if (url.endsWith('/playonline/?id=5770&row=1')) return {data: String.raw`const qualityFallbackLinks = JSON.parse('[{"url":"https:\/\/fcdn17.salamcinama.ir\/video\/a\/Frozen1-1080-0c5934.mp4?mediaId=1","html":"1080p"}]')`}
+        if (url.endsWith('/playonline/?id=28938&row=1')) return {data: String.raw`hls("https:\/\/core.gapfilm.ir\/api\/Play\/Cartoonflix\/16710\/1\/1\/chunk.m3u8?SourceChannel=GF")`}
+        return {data: []}
+    }}
+    const streams = await cartoonflixStreamsForTitle({imdbId: 'tt2294629', title: 'Frozen', year: 2013, type: 'movie'}, {ENABLE_CARTOONFLIX: '1'}, http)
+    assert.deepEqual(streams.map((s) => s.url), ['https://core.gapfilm.ir/api/Play/Cartoonflix/16710/1/1/chunk.m3u8?SourceChannel=GF'])
+    assert.match(streams[0].title, /^CartoonFlix\n1080p · HLS/)
+})
+
 test('CartoonFlix series meta lists episodes per season', async () => {
     const http = {get: async (url) => url.includes('/wp-json/wp/v2/posts/30887')
         ? {data: {id: 30887, title: {rendered: 'سگ های ولگرد بانگو'}, type_of_post: [48], content: {rendered: '(Bungo Stray Dogs 2016)'}}}
