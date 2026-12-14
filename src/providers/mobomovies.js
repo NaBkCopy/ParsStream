@@ -15,6 +15,12 @@
  *                                  them gets its best resolution instead
  *   MOBOMOVIES_FILE_TYPES=Dubbed   which file types to keep: Dubbed (Persian audio + Persian subs in
  *                                  the MKV), SoftSub (original audio + Persian subs)
+ *   MOBOMOVIES_EMAIL / MOBOMOVIES_PASSWORD
+ *                                  optional: the account's e-mail sign-in. The server then signs in
+ *                                  by itself (POST /user/auth/login, the call the Windows app makes)
+ *                                  and signs in again whenever the token is refused, so nobody has
+ *                                  to copy the token out of the app. Tokens in MOBOMOVIES_TOKEN stay
+ *                                  as backups after it.
  *   MOBOMOVIES_BASEURL             API base, default https://api.mm-app-use.ir/api
  */
 export const DEFAULT_MOBOMOVIES_BASEURL = 'https://api.mm-app-use.ir/api'
@@ -32,7 +38,14 @@ export function mobomoviesAccounts(env = {}) {
     return tokens.map((token, i) => ({token, deviceId: devices[i] || devices[0] || ''}))
 }
 
-export const isMobomoviesEnabled = (env = {}) => flagOn(env.ENABLE_MOBOMOVIES) && mobomoviesAccounts(env).length > 0
+/** The e-mail sign-in from the settings, or null. */
+export function mobomoviesLogin(env = {}) {
+    const email = String(env.MOBOMOVIES_EMAIL ?? '').trim()
+    const password = String(env.MOBOMOVIES_PASSWORD ?? '')
+    return email && password ? {email, password} : null
+}
+
+export const isMobomoviesEnabled = (env = {}) => flagOn(env.ENABLE_MOBOMOVIES) && (mobomoviesAccounts(env).length > 0 || !!mobomoviesLogin(env))
 const baseOf = (env = {}) => String(env.MOBOMOVIES_BASEURL || DEFAULT_MOBOMOVIES_BASEURL).trim().replace(/\/+$/, '')
 
 const SEARCH_TTL = 24 * 3600_000
@@ -94,12 +107,182 @@ export async function findPost({imdbId, title, type}, env, fetcher) {
     })
 }
 
+// ---------------------------------------------------------------------------------------------
+// Automatic sign-in (what the Windows app does when you log in with e-mail and password).
+// ---------------------------------------------------------------------------------------------
+
+// Signed-in sessions by e-mail: {token, deviceId, at}. A store (set by the Node server) keeps them
+// across restarts, so the server does not sign in again on every start.
+const sessions = new Map()
+const lastLoginTry = new Map()
+const LOGIN_RETRY_MS = 10 * 60_000
+let sessionStore = null
+
+/** Node server only: {load() => object|null, save(object)} to keep the signed-in token on disk. */
+export function setMobomoviesSessionStore(store) {
+    sessionStore = store || null
+    sessions.clear()
+    const saved = sessionStore?.load?.()
+    for (const [email, s] of Object.entries(saved?.sessions || {})) {
+        if (s?.token) sessions.set(email, {token: String(s.token), deviceId: String(s.deviceId || ''), at: Number(s.at) || 0})
+    }
+}
+
+function saveSessions() {
+    if (!sessionStore?.save) return
+    try { sessionStore.save({sessions: Object.fromEntries(sessions)}) } catch { /* disk full etc.: keep it in memory */ }
+}
+
+const TOKEN_KEYS = ['token', 'access_token', 'accessToken', 'plainTextToken', 'remember_token', 'api_token', 'bearer_token']
+/** The token in a sign-in answer, wherever the API puts it (top level, data, data.user, ...). */
+export function tokenFromLoginAnswer(data, depth = 0) {
+    if (!data || typeof data !== 'object' || depth > 3) return ''
+    for (const k of TOKEN_KEYS) {
+        const v = data[k]
+        if (typeof v === 'string' && v.trim().length >= 8) return v.trim()
+        if (v && typeof v === 'object') {
+            const inner = tokenFromLoginAnswer(v, depth + 1)
+            if (inner) return inner
+        }
+    }
+    for (const v of Object.values(data)) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+            const inner = tokenFromLoginAnswer(v, depth + 1)
+            if (inner) return inner
+        }
+    }
+    return ''
+}
+
+function newDeviceId() {
+    const c = globalThis.crypto
+    if (c?.randomUUID) return c.randomUUID()
+    return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`
+}
+
+async function postJson(fetcher, url, headers, body, timeoutMs = 15_000) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+    try {
+        const res = await fetcher(url, {method: 'POST', headers: {...headers, 'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctrl.signal})
+        let data = null
+        try { data = await res.json() } catch { data = null }
+        return {status: res.status, data}
+    } finally {
+        clearTimeout(timer)
+    }
+}
+
+const log = (level, message, extra = {}) => {
+    try { console[level === 'error' ? 'error' : 'log'](JSON.stringify({level, source: 'mobomovies', message, ...extra})) } catch { /* ignore */ }
+}
+
+/**
+ * Sign in with the e-mail and password from the settings and keep the token.
+ * Returns {ok, token?, status, message}. Never logs the password or the token.
+ */
+export async function signInMobomovies(env = {}, fetcher = globalThis.fetch, {force = false} = {}) {
+    const login = mobomoviesLogin(env)
+    if (!login) return {ok: false, status: 0, message: 'MOBOMOVIES_EMAIL / MOBOMOVIES_PASSWORD not set'}
+    const known = sessions.get(login.email)
+    if (known?.token && !force) return {ok: true, token: known.token, status: 200, message: 'saved session'}
+    const last = lastLoginTry.get(login.email) || 0
+    if (!force && Date.now() - last < LOGIN_RETRY_MS) return {ok: false, status: 0, message: 'waiting before the next sign-in try'}
+    lastLoginTry.set(login.email, Date.now())
+    const deviceId = known?.deviceId || list(env.MOBOMOVIES_DEVICE_ID, [])[0] || newDeviceId()
+    let answer
+    try {
+        answer = await postJson(fetcher, `${baseOf(env)}/user/auth/login`, headersFor({deviceId}),
+            {email: login.email, password: login.password, remember: true})
+    } catch (error) {
+        log('error', 'sign-in failed', {error: String(error?.message || error)})
+        return {ok: false, status: 0, message: String(error?.message || error)}
+    }
+    const token = answer.status >= 200 && answer.status < 300 ? tokenFromLoginAnswer(answer.data) : ''
+    if (!token) {
+        const message = String(answer.data?.message || `HTTP ${answer.status}`).slice(0, 200)
+        log('error', 'sign-in refused', {status: answer.status, reason: message})
+        return {ok: false, status: answer.status, message}
+    }
+    sessions.set(login.email, {token, deviceId, at: Date.now()})
+    saveSessions()
+    log('info', 'signed in', {email: login.email.replace(/^(.).*(@.*)$/, '$1***$2')})
+    return {ok: true, token, status: answer.status, message: 'signed in'}
+}
+
+/**
+ * Make a new MoboMovies account (the app's sign-up form: POST /user/auth/signup). One account, run
+ * by hand from scripts/mobo-signup.js. Returns {ok, status, message}; never logs the password.
+ */
+export async function signUpMobomovies({email, password, name}, env = {}, fetcher = globalThis.fetch) {
+    const deviceId = list(env.MOBOMOVIES_DEVICE_ID, [])[0] || newDeviceId()
+    let answer
+    try {
+        answer = await postJson(fetcher, `${baseOf(env)}/user/auth/signup`, headersFor({deviceId}),
+            {name, email, password, password_confirmation: password})
+    } catch (error) {
+        return {ok: false, status: 0, message: String(error?.message || error)}
+    }
+    const ok = answer.status >= 200 && answer.status < 300
+    const errors = answer.data?.errors && typeof answer.data.errors === 'object' ? Object.values(answer.data.errors).flat().join(' ') : ''
+    const message = String(answer.data?.message || '') + (errors && !String(answer.data?.message || '').includes(errors) ? ` ${errors}` : '')
+    return {ok, status: answer.status, message: (message.trim() || `HTTP ${answer.status}`).slice(0, 300)}
+}
+
+/** Tests: forget sign-ins, sign-in waits and refused accounts. */
+export function resetMobomoviesSessions() { sessions.clear(); lastLoginTry.clear(); refusedUntil.clear(); sessionStore = null }
+
+/** Forget the signed-in token (it was refused), so the next request signs in again. */
+function dropSession(email) {
+    if (!sessions.delete(email)) return
+    saveSessions()
+}
+
+/** VIP state of an account: {ok, status, vip, expiresAt}. Fields are read wherever /user/me has them. */
+export async function mobomoviesAccountStatus(account, env = {}, fetcher = globalThis.fetch) {
+    const {status, data} = await getJson(fetcher, `${baseOf(env)}/user/me`, headersFor(account))
+    if (status !== 200) return {ok: false, status, vip: false, expiresAt: ''}
+    const find = (obj, keys, depth = 0) => {
+        if (!obj || typeof obj !== 'object' || depth > 3) return undefined
+        for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && typeof obj[k] !== 'object') return obj[k]
+        for (const v of Object.values(obj)) {
+            const hit = find(v, keys, depth + 1)
+            if (hit !== undefined) return hit
+        }
+        return undefined
+    }
+    const vip = find(data, ['has_active_vip', 'is_vip', 'vip'])
+    const expiresAt = find(data, ['subscription_expire_at', 'expires_at', 'ends_at'])
+    return {ok: true, status, vip: vip === true || vip === 1 || vip === '1', expiresAt: expiresAt ? String(expiresAt) : ''}
+}
+
+/** Every account to try, in order: the signed-in one (signing in when needed), then the saved tokens. */
+async function accountsToTry(env, fetcher) {
+    const out = []
+    const login = mobomoviesLogin(env)
+    if (login) {
+        const r = await signInMobomovies(env, fetcher)
+        if (r.ok) out.push({token: r.token, deviceId: sessions.get(login.email)?.deviceId || '', email: login.email})
+    }
+    for (const a of mobomoviesAccounts(env)) if (!out.some((o) => o.token === a.token)) out.push(a)
+    return out
+}
+
 /** File list for a post, trying each account until one is accepted. */
 export async function fetchFiles(postId, env, fetcher) {
     return cached(`files:${postId}`, FILES_TTL, async () => {
-        for (const account of mobomoviesAccounts(env)) {
+        for (const account of await accountsToTry(env, fetcher)) {
             if ((refusedUntil.get(account.token) || 0) > Date.now()) continue
-            const {status, data} = await getJson(fetcher, `${baseOf(env)}/user/posts/${postId}/files`, headersFor(account))
+            let {status, data} = await getJson(fetcher, `${baseOf(env)}/user/posts/${postId}/files`, headersFor(account))
+            // The signed-in token was refused (signed out elsewhere, expired): sign in again once.
+            if (account.email && status === 401) {
+                dropSession(account.email)
+                const again = await signInMobomovies(env, fetcher, {force: true})
+                if (again.ok && again.token !== account.token) {
+                    account.token = again.token
+                    ;({status, data} = await getJson(fetcher, `${baseOf(env)}/user/posts/${postId}/files`, headersFor(account)))
+                }
+            }
             if (status === 200) return data?.data ?? null
             if ([401, 402, 403].includes(status)) refusedUntil.set(account.token, Date.now() + 15 * 60_000)
         }

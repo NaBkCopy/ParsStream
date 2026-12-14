@@ -18,13 +18,46 @@ passes through the server.
 | --- | --- |
 | `ENABLE_MOBOMOVIES=1` | Turn the source on |
 | `MOBOMOVIES_TOKEN=...` | The app's sign-in token (`flutter.remember_token` in `%APPDATA%\co.mobomocies\mobopc\shared_preferences.json`). Several accounts: separate with commas; a refused one is skipped and the next is used |
+| `MOBOMOVIES_EMAIL=...` / `MOBOMOVIES_PASSWORD=...` | Automatic sign-in (see below). Then no token needs copying |
+| `MOBOMOVIES_SESSION_FILE` | Where the signed-in token is kept. Default: next to `TG_DB_PATH` (`/var/lib/parsstream/mobomovies-session.json`), mode 600 |
 | `MOBOMOVIES_DEVICE_ID=...` | Optional, `flutter.stable_install_device_id` from the same file (same order as the tokens) |
 | `MOBOMOVIES_RESOLUTIONS` | Default `1080p`: preferred resolutions. A title that has none of them (Frozen 2013 is dubbed in 720p/480p only) gets its best one instead |
 | `MOBOMOVIES_FILE_TYPES` | Default `Dubbed`; `Dubbed,SoftSub` also lists subtitled-only files |
 | `MOBOMOVIES_REPLACES_TELEGRAM` | Default on: when a MoboMovies link works, Telegram is not waited for. `0` lists Telegram results next to MoboMovies |
 | `MOBOMOVIES_PROBE_WAIT_MS` | Default 5000: how long the first list waits for the audio/subtitle tracks of MoboMovies files |
 
-To switch accounts: sign in to the MoboMovies app with the other account, copy the two values into
+## Automatic sign-in (no token copying)
+Put the account's e-mail and password in `/etc/parsstream.env`:
+
+```
+MOBOMOVIES_EMAIL=you@example.com
+MOBOMOVIES_PASSWORD=...
+```
+
+then `sudo systemctl restart parsstream`. The server signs in the same way the Windows app does
+(`POST /user/auth/login`), keeps the token on disk, and signs in again by itself when the token is
+refused (signed out on another device, expired). Any `MOBOMOVIES_TOKEN` values stay as backups
+and are tried after it. Every 12 hours it also checks the account and logs whether VIP is active
+and how many days are left:
+
+```
+journalctl -u parsstream | grep mobomovies
+cd /opt/parsstream && sudo -u parsstream node --env-file=/etc/parsstream.env scripts/mobo-check.js
+```
+
+The e-mail sign-in only works for accounts that have a password. An account made with "Sign in with
+Google" has none: set one in the app (Profile > change password) or keep using a token. The
+sign-in does not renew VIP; when VIP ends, the files are refused until it is renewed.
+
+## Making the server's own account
+`cd /opt/parsstream && sudo node scripts/mobo-signup.js you@example.com` makes one account with a
+random password that is written only into `/etc/parsstream.env` (never printed). It prints
+`SIGN-UP SUCCESSFUL` or `SIGN-UP FAILED` with MoboMovies' reason, then signs in once: on success the
+API token is saved for the server, VIP is checked, and `parsstream` is restarted so MoboMovies shows
+up in Nuvio. If the confirmation mail has not been clicked yet, click it and restart the service.
+`scripts/mobo-status.js` shows whether the server is logged in at any time.
+
+To switch accounts by hand: sign in to the MoboMovies app with the other account, copy the two values into
 the settings file, then `sudo systemctl restart parsstream`.
 
 The account needs an active VIP subscription; without it the file list is refused and the source

@@ -56,6 +56,8 @@ export function settingsFor(env, providers, config) {
         if (p.switchKey) out[p.switchKey] = on ? '1' : '0'
         if (!on) continue
         const given = config.vip?.[p.id] || {}
+        const gaveOwn = (p.fields || []).some((f) => typeof given[f.name] === 'string' && given[f.name].trim())
+        if (gaveOwn || !isOn(env.SHARE_SERVER_LOGINS)) for (const key of p.serverLoginEnv || []) delete out[key]
         for (const field of p.fields || []) {
             const value = given[field.name]
             if (typeof value === 'string' && value.trim() && value.length <= 4000) out[field.env] = value.trim()

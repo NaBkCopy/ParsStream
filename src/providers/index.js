@@ -59,6 +59,9 @@ export const PROVIDERS = [
         aboutFa: 'فایل MKV با کیفیت 1080p، دوبله و زیرنویس فارسی، لینک مستقیم',
         switchKey: 'ENABLE_MOBOMOVIES',
         fields: [{name: 'token', env: 'MOBOMOVIES_TOKEN', label: 'MoboMovies sign-in token', labelFa: 'توکن ورود موبو مووی', secret: true}],
+        // The server's own e-mail sign-in: never asked of viewers, and treated like the token above
+        // for personal links (used only with SHARE_SERVER_LOGINS=1 and when the viewer gave none).
+        serverLoginEnv: ['MOBOMOVIES_EMAIL', 'MOBOMOVIES_PASSWORD'],
         enabled: (env) => isMobomoviesEnabled(env),
         streams: (t, ctx) => mobomoviesStreamsForTitle(t, ctx.env, ctx.fetcher),
     }),
