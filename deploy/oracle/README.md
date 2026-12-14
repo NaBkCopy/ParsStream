@@ -16,6 +16,7 @@ Install link: `https://your.name/manifest.json`
 
 - Logs: `journalctl -u parsstream -f`
 - Updates: a timer pulls the branch in `/etc/parsstream-branch` every 10 minutes and restarts on changes.
+- MoboMovies: a daily timer checks the sign-in and warns before VIP ends (`docs/MOBOMOVIES.md`).
 - HTTPS: Caddy gets and renews the certificate by itself.
 - Some Iranian sites throttle Oracle addresses; see the notes in `setup.sh` and `/etc/parsstream.env`.
 

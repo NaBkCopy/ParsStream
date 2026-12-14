@@ -22,6 +22,7 @@
     "upsign": "node --env-file-if-exists=.env scripts/mobo-signup.js",
     "mobo:status": "node --env-file-if-exists=.env scripts/mobo-status.js",
     "mobo:check": "node --env-file-if-exists=.env scripts/mobo-check.js",
+    "mobo:watch": "node --env-file-if-exists=.env scripts/mobo-watch.js",
     "tg:test-bot": "node --env-file-if-exists=.env scripts/tg-test-bot.js"
   },
   "dependencies": {
