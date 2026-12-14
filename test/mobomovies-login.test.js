@@ -117,3 +117,22 @@ test('Personal links never get the server e-mail sign-in unless shared', () => {
     const shared = settingsFor({...env, SHARE_SERVER_LOGINS: '1'}, PROVIDERS, decodeConfig(encodeConfig({s: ['mobomovies']})))
     assert.equal(shared.MOBOMOVIES_EMAIL, 'me@example.com')
 })
+
+test('The status check tells logged-in tokens from refused ones and never signs in', async () => {
+    reset()
+    const {mobomoviesLoginStatus} = await import('../src/node/mobomovies-session.js')
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mobo-')), 'session.json')
+    fs.writeFileSync(file, JSON.stringify({sessions: {'me@example.com': {token: 'good-token-1', deviceId: 'd'}}}))
+    const api = fakeApi({revoked: new Set(['old-token-1'])})
+    const r = await mobomoviesLoginStatus({...ENV, MOBOMOVIES_TOKEN: 'old-token-1, good-token-1'}, api.fetcher, {sessionFile: file})
+    assert.deepEqual(r.map((x) => [x.source, x.loggedIn, x.vip]), [
+        ['saved session (m***@example.com)', true, true],
+        ['MOBOMOVIES_TOKEN #1', false, false],
+    ])
+    assert.equal(r[1].status, 401)
+    assert.equal(api.calls.filter((c) => c.path.endsWith('/user/auth/login')).length, 0)
+    const none = await mobomoviesLoginStatus({}, api.fetcher, {sessionFile: file + '.missing'})
+    assert.deepEqual(none, [])
+    const down = await mobomoviesLoginStatus({MOBOMOVIES_TOKEN: 'x-token-1'}, async () => { throw new Error('offline') }, {sessionFile: file + '.missing'})
+    assert.equal(down[0].status, 0)
+})

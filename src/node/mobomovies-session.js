@@ -65,3 +65,28 @@ export function startMobomoviesSession(env, {fetcher = fetch, everyMs = 12 * 360
     timer.unref?.()
     return {stop: () => clearInterval(timer), run}
 }
+
+/**
+ * Is the server logged in to MoboMovies? Only looks, never signs in: asks /user/me with the saved
+ * session token and with each MOBOMOVIES_TOKEN. One entry per token: {source, loggedIn, vip,
+ * expiresAt, daysLeft, status}. status 0 means MoboMovies could not be reached.
+ */
+export async function mobomoviesLoginStatus(env = {}, fetcher = fetch, {sessionFile = mobomoviesSessionFile(env)} = {}) {
+    const tokens = []
+    const saved = fileSessionStore(sessionFile).load()
+    for (const [email, s] of Object.entries(saved?.sessions || {})) {
+        if (s?.token) tokens.push({source: `saved session (${email.replace(/^(.).*(@.*)$/, '$1***$2')})`, token: String(s.token), deviceId: String(s.deviceId || '')})
+    }
+    const devices = String(env.MOBOMOVIES_DEVICE_ID || '').split(',').map((s) => s.trim()).filter(Boolean)
+    String(env.MOBOMOVIES_TOKEN || '').split(',').map((s) => s.trim()).filter(Boolean).forEach((token, i) => {
+        if (!tokens.some((t) => t.token === token)) tokens.push({source: `MOBOMOVIES_TOKEN #${i + 1}`, token, deviceId: devices[i] || devices[0] || ''})
+    })
+    const out = []
+    for (const t of tokens) {
+        let me
+        try { me = await mobomoviesAccountStatus(t, env, fetcher) } catch { me = {ok: false, status: 0, vip: false, expiresAt: ''} }
+        const daysLeft = me.expiresAt && !Number.isNaN(Date.parse(me.expiresAt)) ? Math.floor((Date.parse(me.expiresAt) - Date.now()) / DAY) : null
+        out.push({source: t.source, loggedIn: me.ok, vip: me.ok && me.vip, expiresAt: me.expiresAt, daysLeft, status: me.status})
+    }
+    return out
+}
