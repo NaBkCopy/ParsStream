@@ -19,6 +19,7 @@
     "worker:deploy": "wrangler deploy",
     "tg:login": "node --env-file-if-exists=.env scripts/tg-login.js",
     "mobo:signup": "node --env-file-if-exists=.env scripts/mobo-signup.js",
+    "upsign": "node --env-file-if-exists=.env scripts/mobo-signup.js",
     "mobo:status": "node --env-file-if-exists=.env scripts/mobo-status.js",
     "mobo:check": "node --env-file-if-exists=.env scripts/mobo-check.js",
     "tg:test-bot": "node --env-file-if-exists=.env scripts/tg-test-bot.js"
