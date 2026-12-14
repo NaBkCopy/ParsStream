@@ -210,6 +210,25 @@ export async function signInMobomovies(env = {}, fetcher = globalThis.fetch, {fo
     return {ok: true, token, status: answer.status, message: 'signed in'}
 }
 
+/**
+ * Make a new MoboMovies account (the app's sign-up form: POST /user/auth/signup). One account, run
+ * by hand from scripts/mobo-signup.js. Returns {ok, status, message}; never logs the password.
+ */
+export async function signUpMobomovies({email, password, name}, env = {}, fetcher = globalThis.fetch) {
+    const deviceId = list(env.MOBOMOVIES_DEVICE_ID, [])[0] || newDeviceId()
+    let answer
+    try {
+        answer = await postJson(fetcher, `${baseOf(env)}/user/auth/signup`, headersFor({deviceId}),
+            {name, email, password, password_confirmation: password})
+    } catch (error) {
+        return {ok: false, status: 0, message: String(error?.message || error)}
+    }
+    const ok = answer.status >= 200 && answer.status < 300
+    const errors = answer.data?.errors && typeof answer.data.errors === 'object' ? Object.values(answer.data.errors).flat().join(' ') : ''
+    const message = String(answer.data?.message || '') + (errors && !String(answer.data?.message || '').includes(errors) ? ` ${errors}` : '')
+    return {ok, status: answer.status, message: (message.trim() || `HTTP ${answer.status}`).slice(0, 300)}
+}
+
 /** Tests: forget sign-ins, sign-in waits and refused accounts. */
 export function resetMobomoviesSessions() { sessions.clear(); lastLoginTry.clear(); refusedUntil.clear(); sessionStore = null }
 

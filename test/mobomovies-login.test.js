@@ -136,3 +136,46 @@ test('The status check tells logged-in tokens from refused ones and never signs 
     const down = await mobomoviesLoginStatus({MOBOMOVIES_TOKEN: 'x-token-1'}, async () => { throw new Error('offline') }, {sessionFile: file + '.missing'})
     assert.equal(down[0].status, 0)
 })
+
+test('Sign-up script: random password goes only into the settings file, never to the screen', async () => {
+    const http = await import('node:http')
+    const {execFile} = await import('node:child_process')
+    const got = []
+    const server = http.createServer((req, res) => {
+        let b = ''
+        req.on('data', (c) => { b += c })
+        req.on('end', () => {
+            got.push({path: req.url, body: JSON.parse(b || '{}')})
+            res.writeHead(201, {'content-type': 'application/json'})
+            res.end(JSON.stringify({message: 'Please verify your e-mail.'}))
+        })
+    })
+    await new Promise((r) => server.listen(0, '127.0.0.1', r))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mobo-'))
+    const envFile = path.join(dir, 'parsstream.env')
+    fs.writeFileSync(envFile, 'TMDB_API_KEY=k\nENABLE_MOBOMOVIES=0\n', {mode: 0o640})
+    const run = (...extra) => new Promise((resolve) => execFile(process.execPath, ['scripts/mobo-signup.js', 'server@example.com', '--env-file', envFile, ...extra],
+        {env: {...process.env, MOBOMOVIES_BASEURL: `http://127.0.0.1:${server.address().port}/api`}}, (error, stdout, stderr) => resolve({code: error?.code || 0, out: stdout + stderr})))
+    try {
+        const first = await run()
+        assert.equal(first.code, 0, first.out)
+        assert.equal(got[0].path, '/api/user/auth/signup')
+        const pw = got[0].body.password
+        assert.ok(pw.length >= 24)
+        assert.equal(got[0].body.password_confirmation, pw)
+        assert.equal(got[0].body.email, 'server@example.com')
+        assert.ok(!first.out.includes(pw), 'password is not printed')
+        const saved = fs.readFileSync(envFile, 'utf8')
+        assert.match(saved, /^TMDB_API_KEY=k$/m)
+        assert.match(saved, /^ENABLE_MOBOMOVIES=1$/m)
+        assert.doesNotMatch(saved, /ENABLE_MOBOMOVIES=0/)
+        assert.ok(saved.includes(`MOBOMOVIES_PASSWORD=${pw}\n`))
+        assert.equal((fs.statSync(envFile).mode & 0o777).toString(8), '640')
+        // A second run does not overwrite the account without --replace.
+        const second = await run()
+        assert.equal(second.code, 2)
+        assert.equal(got.length, 1)
+    } finally {
+        server.close()
+    }
+})

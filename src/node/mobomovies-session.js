@@ -90,3 +90,16 @@ export async function mobomoviesLoginStatus(env = {}, fetcher = fetch, {sessionF
     }
     return out
 }
+
+/** Set KEY=value lines in an env file (replacing old ones), keeping its other lines and its mode. */
+export function setEnvFileValues(file, values) {
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
+    const keys = Object.keys(values)
+    const kept = old.split('\n').filter((line) => !keys.some((k) => line.startsWith(`${k}=`)))
+    while (kept.length && kept.at(-1) === '') kept.pop()
+    const lines = [...kept, ...keys.map((k) => `${k}=${values[k]}`)]
+    const mode = fs.existsSync(file) ? fs.statSync(file).mode & 0o777 : 0o600
+    fs.writeFileSync(file + '.tmp', lines.join('\n') + '\n', {mode})
+    fs.chmodSync(file + '.tmp', mode)
+    fs.renameSync(file + '.tmp', file)
+}
