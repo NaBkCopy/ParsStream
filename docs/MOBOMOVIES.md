@@ -49,6 +49,14 @@ The e-mail sign-in only works for accounts that have a password. An account made
 Google" has none: set one in the app (Profile > change password) or keep using a token. The
 sign-in does not renew VIP; when VIP ends, the files are refused until it is renewed.
 
+## Making the server's own account
+`cd /opt/parsstream && sudo node scripts/mobo-signup.js you@example.com` makes one account with a
+random password that is written only into `/etc/parsstream.env` (never printed). It prints
+`SIGN-UP SUCCESSFUL` or `SIGN-UP FAILED` with MoboMovies' reason, then signs in once: on success the
+API token is saved for the server, VIP is checked, and `parsstream` is restarted so MoboMovies shows
+up in Nuvio. If the confirmation mail has not been clicked yet, click it and restart the service.
+`scripts/mobo-status.js` shows whether the server is logged in at any time.
+
 To switch accounts by hand: sign in to the MoboMovies app with the other account, copy the two values into
 the settings file, then `sudo systemctl restart parsstream`.
 

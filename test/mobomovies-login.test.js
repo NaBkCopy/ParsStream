@@ -146,8 +146,10 @@ test('Sign-up script: random password goes only into the settings file, never to
         let b = ''
         req.on('data', (c) => { b += c })
         req.on('end', () => {
-            got.push({path: req.url, body: JSON.parse(b || '{}')})
+            if (req.url.endsWith('/user/me')) got.me = req.headers.authorization
+            else got.push({path: req.url, body: JSON.parse(b || '{}')})
             if (refuse) { res.writeHead(422, {'content-type': 'application/json'}); return res.end(JSON.stringify({message: 'The email has already been taken.'})) }
+            if (req.url.endsWith('/user/me')) { res.writeHead(200, {'content-type': 'application/json'}); return res.end(JSON.stringify({data: {has_active_vip: true, subscription_expire_at: '2099-01-01'}})) }
             if (req.url.endsWith('/login')) { res.writeHead(200, {'content-type': 'application/json'}); return res.end(JSON.stringify({token: 'new-token-123'})) }
             res.writeHead(201, {'content-type': 'application/json'})
             res.end(JSON.stringify({message: 'Please verify your e-mail.'}))
@@ -156,8 +158,9 @@ test('Sign-up script: random password goes only into the settings file, never to
     await new Promise((r) => server.listen(0, '127.0.0.1', r))
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mobo-'))
     const envFile = path.join(dir, 'parsstream.env')
-    fs.writeFileSync(envFile, 'TMDB_API_KEY=k\nENABLE_MOBOMOVIES=0\n', {mode: 0o640})
-    const run = (...extra) => new Promise((resolve) => execFile(process.execPath, ['scripts/mobo-signup.js', 'server@example.com', '--env-file', envFile, ...extra],
+    const sessionFile = path.join(dir, 'mobo-session.json')
+    fs.writeFileSync(envFile, `TMDB_API_KEY=k\nENABLE_MOBOMOVIES=0\nMOBOMOVIES_SESSION_FILE=${sessionFile}\n`, {mode: 0o640})
+    const run = (...extra) => new Promise((resolve) => execFile(process.execPath, ['scripts/mobo-signup.js', 'server@example.com', '--env-file', envFile, '--no-restart', ...extra],
         {env: {...process.env, MOBOMOVIES_BASEURL: `http://127.0.0.1:${server.address().port}/api`}}, (error, stdout, stderr) => resolve({code: error?.code || 0, out: stdout + stderr})))
     try {
         const first = await run()
@@ -165,6 +168,10 @@ test('Sign-up script: random password goes only into the settings file, never to
         assert.equal(got[0].path, '/api/user/auth/signup')
         assert.match(first.out, /SIGN-UP SUCCESSFUL/)
         assert.match(first.out, /LOGIN CHECK OK/)
+        assert.match(first.out, /VIP ACTIVE until 2099-01-01/)
+        assert.ok(!first.out.includes('new-token-123'), 'token is not printed')
+        assert.equal(JSON.parse(fs.readFileSync(sessionFile, 'utf8')).sessions['server@example.com'].token, 'new-token-123')
+        assert.equal(got.me, 'Bearer new-token-123')
         assert.equal(got[1].path, '/api/user/auth/login')
         assert.equal(got[1].body.password, got[0].body.password)
         const pw = got[0].body.password
