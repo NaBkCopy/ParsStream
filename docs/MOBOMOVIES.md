@@ -49,6 +49,28 @@ The e-mail sign-in only works for accounts that have a password. An account made
 Google" has none: set one in the app (Profile > change password) or keep using a token. The
 sign-in does not renew VIP; when VIP ends, the files are refused until it is renewed.
 
+## Daily VIP check (renewal reminder)
+`parsstream-mobo-watch.timer` (installed by `setup.sh`) runs `scripts/mobo-watch.js` once a day. It
+signs in again only if MoboMovies signed the saved token out, and warns when VIP has ended or ends
+within `MOBOMOVIES_WARN_DAYS` days (default 3), so you can renew it in time. It never makes accounts.
+
+| Setting | Meaning |
+| --- | --- |
+| `MOBOMOVIES_WARN_DAYS` | Default 3: warn this many days before VIP ends |
+| `MOBOMOVIES_ALERT_BOT_TOKEN` / `MOBOMOVIES_ALERT_CHAT_ID` | Optional: also send the warning as a Telegram message (a bot from @BotFather and your chat id) |
+
+```
+journalctl -u parsstream-mobo-watch
+cd /opt/parsstream && sudo -u parsstream node --env-file=/etc/parsstream.env scripts/mobo-watch.js
+```
+
+On a server set up before this timer existed, install it once:
+
+```
+sudo install -m 644 /opt/parsstream/deploy/oracle/parsstream-mobo-watch.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now parsstream-mobo-watch.timer
+```
+
 ## Making the server's own account
 `cd /opt/parsstream && sudo node scripts/mobo-signup.js you@example.com` makes one account with a
 random password that is written only into `/etc/parsstream.env` (never printed). It prints

@@ -1,0 +1,16 @@
+[Unit]
+Description=Check the ParsStream MoboMovies sign-in and VIP days
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=parsstream
+WorkingDirectory=/opt/parsstream
+EnvironmentFile=/etc/parsstream.env
+ExecStart=/usr/bin/node scripts/mobo-watch.js
+# Exit 1 means "needs you" (VIP ending, sign-in failed): logged, not a unit failure.
+SuccessExitStatus=1
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true

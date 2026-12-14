@@ -64,13 +64,15 @@ echo "== systemd service, auto-update timer, Caddy site =="
 sudo install -m 644 "$APP_DIR/deploy/oracle/parsstream.service" /etc/systemd/system/
 sudo install -m 644 "$APP_DIR/deploy/oracle/parsstream-update.service" /etc/systemd/system/
 sudo install -m 644 "$APP_DIR/deploy/oracle/parsstream-update.timer" /etc/systemd/system/
+sudo install -m 644 "$APP_DIR/deploy/oracle/parsstream-mobo-watch.service" /etc/systemd/system/
+sudo install -m 644 "$APP_DIR/deploy/oracle/parsstream-mobo-watch.timer" /etc/systemd/system/
 sudo install -m 755 "$APP_DIR/deploy/oracle/update.sh" /usr/local/bin/parsstream-update
 # Own site file, imported from the main Caddyfile: other sites on this server stay as they are.
 sed "s/{DOMAIN}/$DOMAIN/; s/7100/$PORT/" "$APP_DIR/deploy/oracle/Caddyfile" | sudo tee /etc/caddy/parsstream.caddy >/dev/null
 grep -qxF 'import /etc/caddy/parsstream.caddy' /etc/caddy/Caddyfile 2>/dev/null \
   || echo 'import /etc/caddy/parsstream.caddy' | sudo tee -a /etc/caddy/Caddyfile >/dev/null
 sudo systemctl daemon-reload
-sudo systemctl enable --now parsstream.service parsstream-update.timer
+sudo systemctl enable --now parsstream.service parsstream-update.timer parsstream-mobo-watch.timer
 sudo systemctl restart parsstream.service
 sudo systemctl reload caddy || sudo systemctl restart caddy
 sleep 2

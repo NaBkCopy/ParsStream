@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the ParsStream MoboMovies account once a day
+
+[Timer]
+OnCalendar=*-*-* 09:17:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
