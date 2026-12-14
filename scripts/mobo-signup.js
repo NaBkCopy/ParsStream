@@ -51,10 +51,10 @@ if (!r.ok) {
     console.error('Nothing was written. No account was made.')
     process.exit(1)
 }
-setEnvFileValues(envFile, {ENABLE_MOBOMOVIES: '1', MOBOMOVIES_EMAIL: email, MOBOMOVIES_PASSWORD: password})
+setEnvFileValues(envFile, {ENABLE_MOBOMOVIES: '1'})
 console.log(`SIGN-UP SUCCESSFUL: MoboMovies made the account for ${email}.`)
 if (r.message && !/^HTTP/.test(r.message)) console.log(`MoboMovies says: ${r.message}`)
-console.log(`E-mail and the random password are saved in ${envFile} (password not shown).`)
+console.log(`E-mail and password are NOT saved to ${envFile}; only the session token below is kept.`)
 
 // Sign in once with the new account. The API token it gets is saved where the server reads it.
 const sessionFile = mobomoviesSessionFile(env)
