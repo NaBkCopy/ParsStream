@@ -141,11 +141,14 @@ test('Sign-up script: random password goes only into the settings file, never to
     const http = await import('node:http')
     const {execFile} = await import('node:child_process')
     const got = []
+    let refuse = false
     const server = http.createServer((req, res) => {
         let b = ''
         req.on('data', (c) => { b += c })
         req.on('end', () => {
             got.push({path: req.url, body: JSON.parse(b || '{}')})
+            if (refuse) { res.writeHead(422, {'content-type': 'application/json'}); return res.end(JSON.stringify({message: 'The email has already been taken.'})) }
+            if (req.url.endsWith('/login')) { res.writeHead(200, {'content-type': 'application/json'}); return res.end(JSON.stringify({token: 'new-token-123'})) }
             res.writeHead(201, {'content-type': 'application/json'})
             res.end(JSON.stringify({message: 'Please verify your e-mail.'}))
         })
@@ -160,6 +163,10 @@ test('Sign-up script: random password goes only into the settings file, never to
         const first = await run()
         assert.equal(first.code, 0, first.out)
         assert.equal(got[0].path, '/api/user/auth/signup')
+        assert.match(first.out, /SIGN-UP SUCCESSFUL/)
+        assert.match(first.out, /LOGIN CHECK OK/)
+        assert.equal(got[1].path, '/api/user/auth/login')
+        assert.equal(got[1].body.password, got[0].body.password)
         const pw = got[0].body.password
         assert.ok(pw.length >= 24)
         assert.equal(got[0].body.password_confirmation, pw)
@@ -174,7 +181,14 @@ test('Sign-up script: random password goes only into the settings file, never to
         // A second run does not overwrite the account without --replace.
         const second = await run()
         assert.equal(second.code, 2)
-        assert.equal(got.length, 1)
+        assert.equal(got.length, 2)
+        // A refused sign-up says so and writes nothing.
+        refuse = true
+        const before = fs.readFileSync(envFile, 'utf8')
+        const third = await run('--replace')
+        assert.equal(third.code, 1)
+        assert.match(third.out, /SIGN-UP FAILED \(HTTP 422\): The email has already been taken\./)
+        assert.equal(fs.readFileSync(envFile, 'utf8'), before)
     } finally {
         server.close()
     }

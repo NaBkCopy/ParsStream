@@ -12,7 +12,7 @@
 // The account still needs VIP before the server can list MoboMovies files.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
-import {signUpMobomovies} from '../src/providers/mobomovies.js'
+import {signInMobomovies, signUpMobomovies} from '../src/providers/mobomovies.js'
 import {setEnvFileValues} from '../src/node/mobomovies-session.js'
 
 const args = process.argv.slice(2)
@@ -42,11 +42,22 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([, v]) => typ
 
 const r = await signUpMobomovies({email, password, name}, env)
 if (!r.ok) {
-    console.error(`Sign-up refused (HTTP ${r.status}): ${r.message}`)
-    console.error('Nothing was written.')
+    console.error(`SIGN-UP FAILED (HTTP ${r.status || 'no answer'}): ${r.message}`)
+    console.error('Nothing was written. No account was made.')
     process.exit(1)
 }
 setEnvFileValues(envFile, {ENABLE_MOBOMOVIES: '1', MOBOMOVIES_EMAIL: email, MOBOMOVIES_PASSWORD: password})
-console.log(`Account made for ${email}. E-mail and the random password are saved in ${envFile} (password not shown).`)
+console.log(`SIGN-UP SUCCESSFUL: MoboMovies made the account for ${email}.`)
 if (r.message && !/^HTTP/.test(r.message)) console.log(`MoboMovies says: ${r.message}`)
+console.log(`E-mail and the random password are saved in ${envFile} (password not shown).`)
+
+// Prove the new account works by signing in with it once.
+const login = await signInMobomovies({...env, MOBOMOVIES_EMAIL: email, MOBOMOVIES_PASSWORD: password}, undefined, {force: true})
+if (login.ok) {
+    console.log('LOGIN CHECK OK: the server can sign in with the new account.')
+} else {
+    console.log(`LOGIN CHECK NOT YET: ${login.message} (HTTP ${login.status || 'no answer'}).`)
+    console.log('Usually this means the confirmation mail has not been clicked yet.')
+}
 console.log('Next: open the confirmation mail from MoboMovies, then run: sudo systemctl restart parsstream')
+console.log('Check any time with: sudo -u parsstream node --env-file=/etc/parsstream.env scripts/mobo-status.js')
