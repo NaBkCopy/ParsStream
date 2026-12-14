@@ -1,0 +1,119 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import os from 'node:os'
+import path from 'node:path'
+import fs from 'node:fs'
+import {
+    clearMobomoviesCache, isMobomoviesEnabled, mobomoviesStreamsForTitle, resetMobomoviesSessions,
+    setMobomoviesSessionStore, signInMobomovies, tokenFromLoginAnswer,
+} from '../src/providers/mobomovies.js'
+import {checkMobomoviesAccount, fileSessionStore} from '../src/node/mobomovies-session.js'
+import {settingsFor, decodeConfig, encodeConfig} from '../src/core/config.js'
+import {PROVIDERS} from '../src/providers/index.js'
+
+const FILE = {file_type: 'Dubbed', resolution: '1080p', codec: 'x264', file_url: 'https://dl.example/Interstellar.1080p.Dubbed.mkv'}
+
+// A fake MoboMovies API: /user/auth/login hands out tokens t1, t2, ...; tokens in `revoked` are refused.
+function fakeApi({password = 'secret', vip = true, revoked = new Set(), loginShape = (t) => ({token: t})} = {}) {
+    const calls = []
+    let n = 0
+    const body = (status, data) => ({status, json: async () => data})
+    const fetcher = async (url, {method = 'GET', headers = {}, body: sent} = {}) => {
+        const u = new URL(url)
+        calls.push({method, path: u.pathname, auth: headers.Authorization || null, device: headers['X-Device-Id'] || null, sent: sent ? JSON.parse(sent) : null})
+        if (u.pathname.endsWith('/user/auth/login')) {
+            const b = JSON.parse(sent)
+            if (b.password !== password) return body(422, {message: 'These credentials do not match our records.'})
+            return body(200, loginShape(`t${++n}`))
+        }
+        const token = String(headers.Authorization || '').replace('Bearer ', '')
+        if (u.pathname.endsWith('/posts')) return body(200, {data: [{id: 900, imdb_id: 'tt0816692', post_type: 'movie'}]})
+        if (!token || revoked.has(token)) return body(401, {message: 'Unauthenticated.'})
+        if (u.pathname.endsWith('/user/me')) return body(200, {data: {email: 'a@b.c', has_active_vip: vip, subscription_expire_at: '2099-01-01T00:00:00Z'}})
+        if (/\/user\/posts\/900\/files$/.test(u.pathname)) return vip ? body(200, {data: [FILE]}) : body(403, {message: 'VIP needed'})
+        return body(404, null)
+    }
+    return {fetcher, calls}
+}
+
+const ENV = {ENABLE_MOBOMOVIES: '1', MOBOMOVIES_EMAIL: 'me@example.com', MOBOMOVIES_PASSWORD: 'secret'}
+const TITLE = {imdbId: 'tt0816692', title: 'Interstellar', type: 'movie'}
+const reset = () => { resetMobomoviesSessions(); clearMobomoviesCache() }
+
+test('MoboMovies is on with an e-mail sign-in alone', () => {
+    assert.equal(isMobomoviesEnabled(ENV), true)
+    assert.equal(isMobomoviesEnabled({...ENV, MOBOMOVIES_PASSWORD: ''}), false)
+})
+
+test('The sign-in token is found in the usual answer shapes', () => {
+    assert.equal(tokenFromLoginAnswer({token: '12|abcdefgh'}), '12|abcdefgh')
+    assert.equal(tokenFromLoginAnswer({data: {user: {id: 1}, access_token: 'abcdefghij'}}), 'abcdefghij')
+    assert.equal(tokenFromLoginAnswer({data: {token: {plainTextToken: '5|zzzzzzzzzz'}}}), '5|zzzzzzzzzz')
+    assert.equal(tokenFromLoginAnswer({message: 'ok'}), '')
+})
+
+test('The server signs in by itself and uses the token for files', async () => {
+    reset()
+    const api = fakeApi({loginShape: (t) => ({data: {user: {id: 7}, token: `${t}-long-token`}})})
+    const streams = await mobomoviesStreamsForTitle(TITLE, ENV, api.fetcher)
+    assert.equal(streams.length, 1)
+    const login = api.calls.find((c) => c.path.endsWith('/user/auth/login'))
+    assert.deepEqual(login.sent, {email: 'me@example.com', password: 'secret', remember: true})
+    assert.ok(login.device, 'sends a device id')
+    assert.equal(api.calls.find((c) => c.path.endsWith('/files')).auth, 'Bearer t1-long-token')
+})
+
+test('A refused token makes the server sign in again', async () => {
+    reset()
+    const revoked = new Set()
+    const api = fakeApi({revoked, loginShape: (t) => ({token: `${t}-long-token`})})
+    await signInMobomovies(ENV, api.fetcher)
+    revoked.add('t1-long-token')
+    const streams = await mobomoviesStreamsForTitle(TITLE, ENV, api.fetcher)
+    assert.equal(streams.length, 1)
+    assert.equal(api.calls.filter((c) => c.path.endsWith('/user/auth/login')).length, 2)
+    assert.equal(api.calls.filter((c) => c.path.endsWith('/files')).at(-1).auth, 'Bearer t2-long-token')
+})
+
+test('A wrong password falls back to the saved tokens and is not retried on every request', async () => {
+    reset()
+    const api = fakeApi({password: 'other', loginShape: (t) => ({token: `${t}-long-token`})})
+    const env = {...ENV, MOBOMOVIES_TOKEN: 'backup-token-1'}
+    const streams = await mobomoviesStreamsForTitle(TITLE, env, api.fetcher)
+    assert.equal(streams.length, 1)
+    assert.equal(api.calls.find((c) => c.path.endsWith('/files')).auth, 'Bearer backup-token-1')
+    clearMobomoviesCache()
+    await mobomoviesStreamsForTitle(TITLE, env, api.fetcher)
+    assert.equal(api.calls.filter((c) => c.path.endsWith('/user/auth/login')).length, 1)
+})
+
+test('The session is saved to disk and reused after a restart', async () => {
+    reset()
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mobo-')), 'session.json')
+    const api = fakeApi({loginShape: (t) => ({token: `${t}-long-token`})})
+    setMobomoviesSessionStore(fileSessionStore(file))
+    const first = await checkMobomoviesAccount(ENV, api.fetcher)
+    assert.equal(first.signedIn, true)
+    assert.equal(first.vip, true)
+    assert.ok(first.daysLeft > 1000)
+    assert.equal((fs.statSync(file).mode & 0o777).toString(8), '600')
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /secret/, 'the password is never written')
+    // "Restart": a fresh memory loads the file and does not sign in again.
+    resetMobomoviesSessions()
+    setMobomoviesSessionStore(fileSessionStore(file))
+    await checkMobomoviesAccount(ENV, api.fetcher)
+    assert.equal(api.calls.filter((c) => c.path.endsWith('/user/auth/login')).length, 1)
+    reset()
+})
+
+test('Personal links never get the server e-mail sign-in unless shared', () => {
+    const env = {...ENV, MOBOMOVIES_TOKEN: 'server'}
+    const none = settingsFor(env, PROVIDERS, decodeConfig(encodeConfig({s: ['mobomovies']})))
+    assert.equal(none.MOBOMOVIES_EMAIL, undefined)
+    assert.equal(none.MOBOMOVIES_PASSWORD, undefined)
+    const own = settingsFor({...env, SHARE_SERVER_LOGINS: '1'}, PROVIDERS, decodeConfig(encodeConfig({s: ['mobomovies'], v: {mobomovies: {token: 'mine'}}})))
+    assert.equal(own.MOBOMOVIES_EMAIL, undefined)
+    assert.equal(own.MOBOMOVIES_TOKEN, 'mine')
+    const shared = settingsFor({...env, SHARE_SERVER_LOGINS: '1'}, PROVIDERS, decodeConfig(encodeConfig({s: ['mobomovies']})))
+    assert.equal(shared.MOBOMOVIES_EMAIL, 'me@example.com')
+})

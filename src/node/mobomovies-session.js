@@ -1,0 +1,67 @@
+// MoboMovies automatic sign-in on the Node server:
+//   - keeps the signed-in token in a small file (default next to the Telegram index, mode 600), so a
+//     restart does not sign in again;
+//   - signs in at start and checks the account's VIP every 12 hours, logging how many days are left
+//     (journalctl -u parsstream | grep mobomovies).
+import fs from 'node:fs'
+import nodePath from 'node:path'
+
+import {
+    isMobomoviesEnabled, mobomoviesAccountStatus, mobomoviesLogin, setMobomoviesSessionStore, signInMobomovies,
+} from '../providers/mobomovies.js'
+
+export function mobomoviesSessionFile(env = {}) {
+    if (env.MOBOMOVIES_SESSION_FILE) return env.MOBOMOVIES_SESSION_FILE
+    const dir = env.TG_DB_PATH ? nodePath.dirname(env.TG_DB_PATH) : nodePath.join(process.cwd(), 'data')
+    return nodePath.join(dir, 'mobomovies-session.json')
+}
+
+export function fileSessionStore(file) {
+    return {
+        load() {
+            try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null }
+        },
+        save(data) {
+            fs.mkdirSync(nodePath.dirname(file), {recursive: true})
+            fs.writeFileSync(file + '.tmp', JSON.stringify(data), {mode: 0o600})
+            fs.renameSync(file + '.tmp', file)
+        },
+    }
+}
+
+const DAY = 24 * 3600_000
+
+/** Sign in (or reuse the saved session) and report the VIP state. Returns a plain summary. */
+export async function checkMobomoviesAccount(env, fetcher = fetch) {
+    const signIn = await signInMobomovies(env, fetcher)
+    if (!signIn.ok) return {signedIn: false, reason: signIn.message, status: signIn.status}
+    let me = await mobomoviesAccountStatus({token: signIn.token}, env, fetcher)
+    if (!me.ok && me.status === 401) {
+        // The saved token was signed out: sign in again.
+        const again = await signInMobomovies(env, fetcher, {force: true})
+        if (!again.ok) return {signedIn: false, reason: again.message, status: again.status}
+        me = await mobomoviesAccountStatus({token: again.token}, env, fetcher)
+    }
+    const daysLeft = me.expiresAt && !Number.isNaN(Date.parse(me.expiresAt)) ? Math.floor((Date.parse(me.expiresAt) - Date.now()) / DAY) : null
+    return {signedIn: true, vip: me.vip, expiresAt: me.expiresAt, daysLeft, status: me.status}
+}
+
+/** Called once when the server starts. */
+export function startMobomoviesSession(env, {fetcher = fetch, everyMs = 12 * 3600_000} = {}) {
+    if (!mobomoviesLogin(env)) return null
+    setMobomoviesSessionStore(fileSessionStore(mobomoviesSessionFile(env)))
+    if (!isMobomoviesEnabled(env)) return null
+    const run = async () => {
+        try {
+            const r = await checkMobomoviesAccount(env, fetcher)
+            const level = !r.signedIn || !r.vip || (r.daysLeft !== null && r.daysLeft < 3) ? 'warn' : 'info'
+            console.log(JSON.stringify({level, source: 'mobomovies', message: 'account check', ...r}))
+        } catch (error) {
+            console.error(JSON.stringify({level: 'error', source: 'mobomovies', message: 'account check failed', error: String(error?.message || error)}))
+        }
+    }
+    run()
+    const timer = setInterval(run, everyMs)
+    timer.unref?.()
+    return {stop: () => clearInterval(timer), run}
+}
