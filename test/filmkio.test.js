@@ -1,0 +1,73 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {filmkioStreamsForTitle, isFilmkioEnabled, parseDownloadBox, pickRows} from '../src/providers/filmkio.js'
+
+const moviePage = `<!DOCTYPE html><html><head><link rel="canonical" href="https://filmkio.run/interstellar-2014/"></head><body>
+<a href="https://www.imdb.com/title/tt0816692/">IMDB</a>
+<div id="download_box" data-postType="post">
+<div class="download_row dubbed" data-edition="dubbed"><div class="item_dl_right" data-download-field="quality"><span class="value">BluRay 1080p</span></div><div class="item_dl_right" data-download-field="size"><span class="value">2.48 GB</span></div><div class="item_dl_right" data-download-field="encoder"><span class="value">FilmKio</span></div><a class="btnlinkrow" href="https://s1.dlserfes.info/dl8/2014/Interstellar.2014/Interstellar.2014.1080p.BluRay.Dubbed.FilmKio.mkv?md5=abc&amp;u=1963306&amp;expires=1797930063" download>x</a></div>
+<div class="download_row hard" data-edition="hard"><div class="item_dl_right" data-download-field="quality"><span class="value">BluRay 720p</span></div><a class="btnlinkrow" href="https://s1.dlserfes.info/dl7/2014/Interstellar.2014/Interstellar.2014.720p.BluRay.FilmKio.mkv?md5=def&amp;u=1963306&amp;expires=1797930063" download>x</a></div>
+<div class="download_row soft" data-edition="soft"><div class="item_dl_right" data-download-field="quality"><span class="value">BluRay 1080p</span></div><a class="btnlinkrow" href="https://s1.dlserfes.info/dl2/2014/Interstellar.2014/Interstellar.2014.1080p.BluRay.x264.FilmKio.mkv?md5=ghi&amp;u=1963306&amp;expires=1797930063" download>x</a></div>
+</div></body></html>`
+
+const seriesPage = `<html><body><a href="https://www.imdb.com/title/tt10946316/">IMDB</a>
+<div id="download_box" data-postType="series">
+<div class="row_quality dubbed" data-edition="dubbed"><div class="item_q_fe" data-download-field="quality"><span class="value">WEB-DL 1080p</span></div><div class="parts_links">
+<div class="item_part"><a class="linkst" href="https://s1.dlserfes.info/dl19/series/2025/The.Institute/S01/1080.Dubbed/The.Institute.S01E01.1080p.Dubbed.FilmKio.mkv?md5=aaa&amp;u=1963306&amp;expires=1797930064" download>1</a></div>
+<div class="item_part"><a class="linkst" href="https://s1.dlserfes.info/dl19/series/2025/The.Institute/S01/1080.Dubbed/The.Institute.S01E02.1080p.Dubbed.FilmKio.mkv?md5=bbb&amp;u=1963306&amp;expires=1797930064" download>2</a></div>
+</div></div></div></body></html>`
+
+const searchPage = `<html><body><a class="fk-d-card-link" href="https://filmkio.run/interstellar-2014/">Interstellar</a><a href="https://filmkio.run/series/the-institute/">The Institute</a></body></html>`
+
+function fakeHttp() {
+    const calls = []
+    const get = async (url, config = {}) => {
+        calls.push({url, cookie: config.headers?.cookie || ''})
+        if (url.includes('/?s=')) return {status: 200, data: searchPage}
+        if (url.includes('interstellar-2014')) return {status: 200, data: moviePage}
+        if (url.includes('the-institute')) return {status: 200, data: seriesPage}
+        return {status: 404, data: ''}
+    }
+    return {get, calls}
+}
+
+const env = {ENABLE_FILMKIO: '1', FILMKIO_COOKIE: 'wordpress_logged_in_x=abc'}
+
+test('FilmKio needs the switch and the login cookie', () => {
+    assert.equal(isFilmkioEnabled({ENABLE_FILMKIO: '1'}), false)
+    assert.equal(isFilmkioEnabled({FILMKIO_COOKIE: 'c'}), false)
+    assert.equal(isFilmkioEnabled(env), true)
+})
+
+test('FilmKio reads the download box and picks 1080p dubbed first', async () => {
+    const http = fakeHttp()
+    const streams = await filmkioStreamsForTitle({imdbId: 'tt0816692', title: 'Interstellar', type: 'movie'}, env, http)
+    assert.equal(streams.length, 2)
+    assert.match(streams[0].url, /1080p\.BluRay\.Dubbed\.FilmKio\.mkv\?md5=abc&u=1963306/)
+    assert.equal(streams[0].audioType, 'dubbed')
+    assert.equal(streams[0].behaviorHints.bingeGroup, 'filmkio-dubbed-1080p')
+    assert.ok(http.calls.every((c) => c.cookie === env.FILMKIO_COOKIE))
+})
+
+test('FilmKio series rows are matched by season and episode', async () => {
+    const http = fakeHttp()
+    const s2 = await filmkioStreamsForTitle({imdbId: 'tt10946316', title: 'The Institute', type: 'series', season: 1, episode: 2}, env, http)
+    assert.equal(s2.length, 1)
+    assert.match(s2[0].url, /S01E02/)
+    const miss = await filmkioStreamsForTitle({imdbId: 'tt10946316', title: 'The Institute', type: 'series', season: 3, episode: 1}, env, http)
+    assert.equal(miss.length, 0)
+})
+
+test('FilmKio ignores a page with another IMDb id', async () => {
+    const http = fakeHttp()
+    const none = await filmkioStreamsForTitle({imdbId: 'tt9999999', title: 'Interstellar', type: 'movie'}, env, http)
+    assert.equal(none.length, 0)
+})
+
+test('FilmKio parse/pick keeps entities decoded and 1080p before 720p', () => {
+    const rows = parseDownloadBox(moviePage)
+    assert.equal(rows.length, 3)
+    assert.equal(rows[0].url.includes('&amp;'), false)
+    const picked = pickRows(rows, {}, env)
+    assert.deepEqual(picked.map((r) => r.edition), ['dubbed', 'soft'])
+})

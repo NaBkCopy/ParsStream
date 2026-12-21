@@ -15,6 +15,7 @@
 
 import {splitList, isOn} from '../core/util.js'
 import {mobomoviesStreamsForTitle, isMobomoviesEnabled} from './mobomovies.js'
+import {filmkioStreamsForTitle, isFilmkioEnabled} from './filmkio.js'
 import {film2movieStreamsForTitle, isFilm2movieEnabled} from './film2movie.js'
 import {
     CARTOONFLIX_PREFIX, isCartoonflixEnabled, cartoonflixManifestCatalogs, cartoonflixListCatalog,
@@ -64,6 +65,18 @@ export const PROVIDERS = [
         serverLoginEnv: ['MOBOMOVIES_EMAIL', 'MOBOMOVIES_PASSWORD'],
         enabled: (env) => isMobomoviesEnabled(env),
         streams: (t, ctx) => mobomoviesStreamsForTitle(t, ctx.env, ctx.fetcher),
+    }),
+    source({
+        id: 'filmkio',
+        name: 'FilmKio',
+        nameFa: 'فیلم‌کیو',
+        vip: true,
+        about: '1080p Persian dub / hardsub / softsub, direct links (needs a FilmKio account)',
+        aboutFa: 'کیفیت 1080p دوبله / هاردساب / زیرنویس، لینک مستقیم (نیاز به حساب فیلم‌کیو)',
+        switchKey: 'ENABLE_FILMKIO',
+        fields: [{name: 'cookie', env: 'FILMKIO_COOKIE', label: 'FilmKio login cookie', labelFa: 'کوکی ورود فیلم‌کیو', secret: true}],
+        enabled: (env) => isFilmkioEnabled(env),
+        streams: (t, ctx) => filmkioStreamsForTitle(t, ctx.env, ctx.http),
     }),
     source({
         id: 'film2movie',

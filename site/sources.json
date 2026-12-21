@@ -24,6 +24,29 @@
       "serverDefault": false
     },
     {
+      "id": "filmkio",
+      "name": "FilmKio",
+      "nameFa": "فیلم‌کیو",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "1080p Persian dub / hardsub / softsub, direct links (needs a FilmKio account)",
+      "aboutFa": "کیفیت 1080p دوبله / هاردساب / زیرنویس، لینک مستقیم (نیاز به حساب فیلم‌کیو)",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "cookie",
+          "label": "FilmKio login cookie",
+          "labelFa": "کوکی ورود فیلم‌کیو",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
       "id": "film2movie",
       "name": "Film2Movie",
       "nameFa": "فیلم۲مووی",
@@ -250,6 +273,22 @@
           "secret": true
         }
       ],
+      "serverDefault": false
+    },
+    {
+      "id": "animex",
+      "name": "Animex",
+      "nameFa": "انیمکس",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Anime, dubbed and subtitled",
+      "aboutFa": "انیمه، دوبله و زیرنویس",
+      "catalogs": false,
+      "fields": [],
       "serverDefault": false
     },
     {
