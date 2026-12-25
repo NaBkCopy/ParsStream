@@ -242,7 +242,7 @@ function renderSegment(job, text, index) {
         fs.writeFileSync(txt, text)
         const out = nodePath.join(job.dir, `${String(index).padStart(5, '0')}.ts`)
         const args = ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=0x101018:s=640x360:r=15:d=2',
-            '-vf', `drawtext=fontfile=${FONT}:textfile=${txt}:fontcolor=white:fontsize=26:line_spacing=12:x=(w-text_w)/2:y=(h-text_h)/2`,
+            '-vf', `drawtext=fontfile=${FONT}:textfile=${txt}:expansion=none:fontcolor=white:fontsize=26:line_spacing=12:x=(w-text_w)/2:y=(h-text_h)/2`,
             '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-f', 'mpegts', out]
         const child = spawn(job.ffmpeg, args)
         child.on('error', () => resolve(false))
@@ -269,6 +269,7 @@ function startJob(entry, env) {
     const dir = nodePath.join(workDir(env), id)
     const job = {id, dir, segments: [], done: false, ffmpeg: env.TORBOX_FFMPEG || 'ffmpeg', env}
     JOBS.set(id, job)
+    fs.rmSync(dir, {recursive: true, force: true})
     fs.mkdirSync(dir, {recursive: true})
 
     const state = loadState(env)
