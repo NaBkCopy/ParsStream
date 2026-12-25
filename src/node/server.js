@@ -25,6 +25,7 @@ import {createLinkChecker} from './link-check.js'
 import {createMediaProbe} from './media-probe.js'
 import {isMobomoviesStream} from '../providers/mobomovies.js'
 import {startMobomoviesSession} from './mobomovies-session.js'
+import {addTorboxStreams, handleTorboxRequest, initTorbox, torboxEnabled} from './torbox.js'
 
 export function loadServerEnv(processEnv = process.env) {
     return Object.fromEntries(Object.entries(processEnv).filter(([, v]) => typeof v === 'string'))
@@ -157,6 +158,7 @@ export function createServer(env = loadServerEnv(), options = {}) {
             if (/^\/api\/f2relay(?:\?|$)/.test(path)) return await f2relay(req, res)
             if (/^\/api\/f2mstream(?:\?|$)/.test(path)) return await f2mstream(req, res)
             if (/^\/api\/headread(?:\?|$)/.test(path)) return await headread(req, res)
+            if (path.startsWith('/tb/') && torboxEnabled(env)) return await handleTorboxRequest(req, res, env)
             if (path.startsWith('/tg/') && await handleTelegramRequest(telegram, req, res)) return
             // Subtitles taken from a SoftSub copy and matched to one dubbed file.
             const dubsub = path.match(/^\/dubsub\/(CS-[0-9a-z]{6})\.srt(?:\?|$)/)
@@ -191,6 +193,9 @@ export function createServer(env = loadServerEnv(), options = {}) {
                     moboProbeWaitMs: env.MOBOMOVIES_PROBE_WAIT_MS !== undefined && Number(env.MOBOMOVIES_PROBE_WAIT_MS) >= 0 ? Number(env.MOBOMOVIES_PROBE_WAIT_MS) : 5000,
                 })
             }
+            if (streamPath) {
+                response = await addTorboxStreams(response, {titleId: streamPath.id, base, env})
+            }
             const subPath = probe && req.method === 'GET' ? parseSubtitlePath(plainPath) : null
             if (subPath) response = await addDubSubtitles(response, probe.subtitlesFor(subPath.id, subPath.extra, base))
 
@@ -219,6 +224,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const telegram = createTelegramFromEnv(env)
     // MoboMovies e-mail sign-in (MOBOMOVIES_EMAIL/PASSWORD): saved session + VIP check every 12 h.
     startMobomoviesSession(env)
+    initTorbox(env)
     const server = createServer(env, {telegram})
     server.listen(port, host, () => console.log(`ParsStream on http://${host}:${port}/manifest.json`))
     if (telegram) {
