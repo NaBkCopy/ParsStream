@@ -297,10 +297,11 @@ function startJob(entry, env) {
                 if (Date.now() - lastByteAt > 30000) ctrl.abort()
             }, 5000)
             let res
+            let total = 0
             try {
                 res = await fetch(entry.url, {headers: {'User-Agent': UA}, signal: ctrl.signal})
                 if (!res.ok) throw new Error(`source HTTP ${res.status}`)
-                const total = Number(res.headers.get('content-length')) || 0
+                total = Number(res.headers.get('content-length')) || 0
                 if (!total) throw new Error('no content-length')
                 let last = 0
                 const hashed = await hashStream(res.body, total, (done, tot) => {
