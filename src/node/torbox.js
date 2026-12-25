@@ -136,6 +136,7 @@ export function augmentWithTorbox(streams, {titleId, base, env = {}, state = STA
     if (!torboxEnabled(env)) return streams
     const limit = maxTwins(env)
     const out = []
+    const seen = new Set()
     let added = 0
     for (const s of streams) {
         out.push(s)
@@ -144,7 +145,10 @@ export function augmentWithTorbox(streams, {titleId, base, env = {}, state = STA
         if (/\/tb\/(send|play)\//.test(s.url)) continue
         const meta = streamMeta(s)
         if (!meta.dubbed || !meta.quality) continue
+        if (/\.m3u8(?:\?|$)/i.test(meta.url)) continue // HLS playlist, not a file
         const id = torboxEntryId({titleId, source: meta.source, quality: meta.quality, filename: meta.filename})
+        if (seen.has(id)) continue
+        seen.add(id)
         const entry = state?.entries?.[id]
         added++
         if (entry?.status === 'done') {
@@ -169,6 +173,19 @@ export function augmentWithTorbox(streams, {titleId, base, env = {}, state = STA
                 _torboxMeta: {id, ...meta},
             })
         }
+    }
+    // finished TorBox files for this title keep showing even if the source row is missing right now
+    for (const entry of Object.values(state?.entries || {})) {
+        if (!entry || entry.status !== 'done' || entry.titleId !== titleId || seen.has(entry.id)) continue
+        const title = `✅ TorBox · ${entry.source || 'TorBox'} ${entry.quality || ''}\nIn TorBox — plays from TorBox's fast CDN\n${entry.filename || ''}`.trimEnd()
+        out.push({
+            name: `✅ TorBox\n${entry.quality || ''}`.trimEnd(),
+            title,
+            description: title,
+            url: `${base}/tb/play/${entry.id}`,
+            audioType: 'dubbed',
+            behaviorHints: {bingeGroup: `torbox-${entry.id}`, filename: entry.filename || ''},
+        })
     }
     return out
 }
@@ -279,7 +296,7 @@ function startJob(entry, env) {
             if (!total) throw new Error('no content-length')
             let last = 0
             const {pieces, size} = await hashStream(res.body, total, (done, tot) => {
-                if (Date.now() - last > 1000) { last = Date.now(); entry.progress = tot ? done / tot : 0 }
+                if (Date.now() - last > 2000) { last = Date.now(); set({progress: tot ? done / tot : 0}) }
             })
             if (size !== total) throw new Error(`short read ${size}/${total}`)
             const {torrent, infoHash} = buildWebSeedTorrent({name: entry.filename || 'file', length: total, pieces, url: entry.url})
