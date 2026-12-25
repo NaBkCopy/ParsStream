@@ -16,6 +16,8 @@
 import {splitList, isOn} from '../core/util.js'
 import {mobomoviesStreamsForTitle, isMobomoviesEnabled} from './mobomovies.js'
 import {filmkioStreamsForTitle, isFilmkioEnabled} from './filmkio.js'
+import {glorytoonStreamsForTitle, isGlorytoonEnabled} from './glorytoon.js'
+import {bolboliStreamsForTitle, isBolboliEnabled} from './bolboli.js'
 import {film2movieStreamsForTitle, isFilm2movieEnabled} from './film2movie.js'
 import {
     CARTOONFLIX_PREFIX, isCartoonflixEnabled, cartoonflixManifestCatalogs, cartoonflixListCatalog,
@@ -77,6 +79,28 @@ export const PROVIDERS = [
         fields: [{name: 'cookie', env: 'FILMKIO_COOKIE', label: 'FilmKio login cookie', labelFa: 'کوکی ورود فیلم‌کیو', secret: true}],
         enabled: (env) => isFilmkioEnabled(env),
         streams: (t, ctx) => filmkioStreamsForTitle(t, ctx.env, ctx.http),
+    }),
+    source({
+        id: 'glorytoon',
+        name: 'Glory',
+        nameFa: 'گلوری',
+        about: 'Official Glory dubs (glorytoon.com), 480p–1080p MP4, free, no login',
+        aboutFa: 'دوبلهٔ گلوری از سایت رسمی گلوری‌تون، ۴۸۰p تا ۱۰۸۰p، رایگان و بدون ورود',
+        switchKey: 'ENABLE_GLORYTOON',
+        enabled: (env) => isGlorytoonEnabled(env),
+        streams: (t, ctx) => glorytoonStreamsForTitle(t, ctx.env, ctx.http),
+    }),
+    source({
+        id: 'bolboli',
+        name: 'Bolboli',
+        nameFa: 'بلبلی',
+        vip: true,
+        about: 'Dubbed and original files from bolboli.cc (MyMoviz library); free-account files under 1 GB (480p/720p)',
+        aboutFa: 'فایل‌های دوبله و زبان اصلی بلبلی (کتابخانهٔ مای‌موویز)؛ فایل‌های رایگان حساب معمولی زیر ۱ گیگ (۴۸۰p/۷۲۰p)',
+        switchKey: 'ENABLE_BOLBOLI',
+        fields: [{name: 'cookie', env: 'BOLBOLI_COOKIE', label: 'Bolboli login cookie', labelFa: 'کوکی ورود بلبلی', secret: true}],
+        enabled: (env) => isBolboliEnabled(env),
+        streams: (t, ctx) => bolboliStreamsForTitle(t, ctx.env, ctx.http),
     }),
     source({
         id: 'film2movie',

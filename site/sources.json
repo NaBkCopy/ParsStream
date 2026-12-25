@@ -47,6 +47,45 @@
       "serverDefault": false
     },
     {
+      "id": "glorytoon",
+      "name": "Glory",
+      "nameFa": "گلوری",
+      "vip": false,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Official Glory dubs (glorytoon.com), 480p–1080p MP4, free, no login",
+      "aboutFa": "دوبلهٔ گلوری از سایت رسمی گلوری‌تون، ۴۸۰p تا ۱۰۸۰p، رایگان و بدون ورود",
+      "catalogs": false,
+      "fields": [],
+      "serverDefault": false
+    },
+    {
+      "id": "bolboli",
+      "name": "Bolboli",
+      "nameFa": "بلبلی",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Dubbed and original files from bolboli.cc (MyMoviz library); free-account files under 1 GB (480p/720p)",
+      "aboutFa": "فایل‌های دوبله و زبان اصلی بلبلی (کتابخانهٔ مای‌موویز)؛ فایل‌های رایگان حساب معمولی زیر ۱ گیگ (۴۸۰p/۷۲۰p)",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "cookie",
+          "label": "Bolboli login cookie",
+          "labelFa": "کوکی ورود بلبلی",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
       "id": "film2movie",
       "name": "Film2Movie",
       "nameFa": "فیلم۲مووی",
