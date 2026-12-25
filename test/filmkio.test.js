@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {filmkioStreamsForTitle, isFilmkioEnabled, parseDownloadBox, pickRows} from '../src/providers/filmkio.js'
+import {filmkioStreamsForTitle, isFilmkioEnabled, parseDownloadBox, pickRows, toStream, toTorboxStream} from '../src/providers/filmkio.js'
+import {sortStreams} from '../src/core/streams.js'
+import {tidyStream} from '../src/core/format.js'
 
 const moviePage = `<!DOCTYPE html><html><head><link rel="canonical" href="https://filmkio.run/interstellar-2014/"></head><body>
 <a href="https://www.imdb.com/title/tt0816692/">IMDB</a>
@@ -135,4 +137,17 @@ test('FilmKio still gives direct links when TorBox is down, and FILMKIO_TORBOX_Q
     await flush()
     assert.equal(quiet.length, 2)
     assert.equal(http.posts.length, 0)
+})
+
+test('FilmKio links on the slow s2 server go below faster ones of the same audio and are marked', () => {
+    const row = (host, edition) => toStream({edition, quality: 'WEB-DL 1080p', url: `https://${host}/a/Movie.1080p.FilmKio.mkv?md5=a&expires=1`})
+    const slow = row('s2-dlserfes.filmcdn.site', 'dubbed')
+    const other = {name: 'x', title: 'Movie 480p dubbed', url: 'https://other.example/m.480p.mp4', audioType: 'dubbed'}
+    const list = sortStreams([slow, row('s1.dlserfes.info', 'hard'), other].map((s) => tidyStream(s, {name: 'FilmKio'})))
+    assert.deepEqual(list.map((s) => new URL(s.url).hostname), ['other.example', 's2-dlserfes.filmcdn.site', 's1.dlserfes.info'])
+    assert.match(list[1].title, /Slow server/)
+    assert.doesNotMatch(list[0].title + list[2].title, /Slow server/)
+    assert.ok(list.every((s) => !('slow' in s)))
+    // The TorBox copy of the same file does not come from the slow server.
+    assert.ok(!('slow' in toTorboxStream({edition: 'dubbed', quality: '1080p', url: slow.url}, 'https://torbox.example/f')))
 })

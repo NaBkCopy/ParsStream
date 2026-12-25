@@ -115,7 +115,7 @@ const fmtFps = (fps) => (fps ? `${fps} fps` : null)
  *   quality  '1080p' (else read from the texts)    size  '1.42 GB' or bytes (else read from the texts)
  *   label    the source's own wording (for "HLS"/"MP4")   note  an extra last line, e.g. direct link
  */
-export function buildStreamTitle({source = '', audioType = null, quality = '', size = '', texts = [], label = '', note = ''} = {}) {
+export function buildStreamTitle({source = '', audioType = null, quality = '', size = '', texts = [], label = '', note = '', slow = false} = {}) {
     const all = texts.flat().filter(Boolean).map(String)
     const joined = normalizeMediaText(all.join(' \n '))
     const q = qualityOf(quality) || qualityOf(joined)
@@ -131,6 +131,7 @@ export function buildStreamTitle({source = '', audioType = null, quality = '', s
         ['💾', [sizeText]],
         ['🎧', [...String(source || '').split('·'), audioName]],
         ['⚡', [note]],
+        ['🐢', [slow ? 'Slow server' : '']],
     ]
     return lines
         .map(([icon, parts]) => [icon, cleanLine(parts.filter(Boolean).join(' · '))])
@@ -156,6 +157,7 @@ export function tidyStream(stream, provider) {
         texts,
         label: ownText,
         note,
+        slow: out.slow,
     })
     if (out.description) delete out.description
     if (audioType && !out.audioType) out.audioType = audioType

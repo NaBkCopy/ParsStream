@@ -347,7 +347,8 @@ export function toStream(f) {
     const stream = {
         name: `${MOBOMOVIES_NAME}\n${f.resolution || ''}`.trim(),
         title: `${MOBOMOVIES_NAME} · ${dubbed ? 'دوبله فارسی + زیرنویس فارسی' : 'زیرنویس فارسی'}\n${facts}\n${filename}`,
-        url: f.file_url,
+        // The API gives some file names with raw spaces, which players refuse: encode them.
+        url: new URL(f.file_url).href,
         // No notWebReady: the plain link goes straight to Nuvio's player, which then lists the
         // MKV's own audio and subtitle tracks.
         behaviorHints: {

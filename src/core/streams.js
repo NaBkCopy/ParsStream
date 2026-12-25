@@ -11,8 +11,9 @@ const AUDIO_ORDER = {dubbed: 0, subtitled: 1}
 
 export function sortStreams(streams) {
     return streams
-        .map((s, i) => ({s, i, audio: AUDIO_ORDER[audioOf(s)] ?? 2, q: qualityRank(qualityOf(`${s.name} ${s.title} ${s.url}`)), size: Number(s.behaviorHints?.videoSize) || 0}))
-        .sort((a, b) => a.audio - b.audio || b.q - a.q || b.size - a.size || a.i - b.i)
+        // `slow` (set by a source for a file server known to be slow) goes last in its audio group.
+        .map(({slow, ...s}, i) => ({s, i, slow: slow ? 1 : 0, audio: AUDIO_ORDER[audioOf(s)] ?? 2, q: qualityRank(qualityOf(`${s.name} ${s.title} ${s.url}`)), size: Number(s.behaviorHints?.videoSize) || 0}))
+        .sort((a, b) => a.audio - b.audio || a.slow - b.slow || b.q - a.q || b.size - a.size || a.i - b.i)
         .map((x) => x.s)
 }
 

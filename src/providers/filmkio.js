@@ -122,6 +122,10 @@ export function pickRows(rows, {season = null, episode = null} = {}, env = {}) {
         .slice(0, 6)
 }
 
+// FilmKio's second file server (s2-dlserfes.filmcdn.site -> s2.dlserfes.info) is far too slow to
+// play from most of the time (10-25 KB/s on 2026-12-25), unlike s1.
+const isSlowHost = (url) => { try { return /^s2[.-]/i.test(new URL(url).hostname) } catch { return false } }
+
 export function toStream(row) {
     const edition = String(row.edition || '').toLowerCase()
     const dubbed = edition === 'dubbed'
@@ -138,6 +142,7 @@ export function toStream(row) {
         },
     }
     if (dubbed) stream.audioType = 'dubbed'
+    if (isSlowHost(row.url)) stream.slow = true
     return stream
 }
 
@@ -146,7 +151,7 @@ export const isFilmkioTorboxEnabled = (env = {}) => on(env.FILMKIO_TORBOX, false
 
 /** The same row played from TorBox's CDN. */
 export function toTorboxStream(row, link) {
-    const stream = toStream(row)
+    const {slow, ...stream} = toStream(row)
     const edition = String(row.edition || '').toLowerCase()
     return {
         ...stream,

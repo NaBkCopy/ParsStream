@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
     clearMobomoviesCache, flattenFiles, isMobomoviesEnabled, isMobomoviesStream, mobomoviesAccounts,
-    mobomoviesStreamsForTitle, pickFiles,
+    mobomoviesStreamsForTitle, pickFiles, toStream,
 } from '../src/providers/mobomovies.js'
 import {mergeTelegramStreams} from '../src/node/server.js'
 
@@ -145,4 +145,12 @@ test('MoboMovies header reads get their own longer wait', async () => {
     await mergeTelegramStreams(resp, Promise.resolve([]), {probe, probeWaitMs: 1500, moboProbeWaitMs: 5000})
     const moboOnly = budgets.find(([names, ms]) => names === 'MoboMovies' && ms > 4000)
     assert.ok(moboOnly, JSON.stringify(budgets))
+})
+
+test('MoboMovies encodes spaces in file names, and leaves encoded links alone', () => {
+    const f = (name) => toStream({file_type: 'Dubbed', resolution: '1080p', codec: 'x264', file_url: `${HOST}/dubbed/${name}`})
+    const s = f('We.Die.Young.1080p.DUBLE (1)(MoboMovies).mkv')
+    assert.equal(s.url, `${HOST}/dubbed/We.Die.Young.1080p.DUBLE%20(1)(MoboMovies).mkv`)
+    assert.equal(s.behaviorHints.filename, 'We.Die.Young.1080p.DUBLE (1)(MoboMovies).mkv')
+    assert.equal(f('A%20B.mkv').url, `${HOST}/dubbed/A%20B.mkv`)
 })
