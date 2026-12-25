@@ -162,7 +162,7 @@ export function augmentWithTorbox(streams, {titleId, base, env = {}, state = STA
                 behaviorHints: {bingeGroup: `torbox-${id}`, filename: meta.filename},
             })
         } else {
-            const busy = entry && !['done', 'error'].includes(entry.status)
+            const busy = entry && !['done', 'error', 'new'].includes(entry.status)
             const title = `${busy ? '⏳' : '🧲'} To TorBox · ${meta.source} ${meta.quality}\n${busy ? 'TorBox is getting this file — tap to see progress' : 'Tap to send this file to TorBox (then go back and refresh)'}\n${meta.filename}`
             out.push({
                 name: `🧲 TorBox\n${meta.quality}`,
@@ -290,14 +290,28 @@ function startJob(entry, env) {
     ;(async () => {
         try {
             set({status: 'hashing', progress: 0, message: ''})
-            const res = await fetch(entry.url, {headers: {'User-Agent': UA}})
-            if (!res.ok) throw new Error(`source HTTP ${res.status}`)
-            const total = Number(res.headers.get('content-length')) || 0
-            if (!total) throw new Error('no content-length')
-            let last = 0
-            const {pieces, size} = await hashStream(res.body, total, (done, tot) => {
-                if (Date.now() - last > 2000) { last = Date.now(); set({progress: tot ? done / tot : 0}) }
-            })
+            const ctrl = new AbortController()
+            let lastByteAt = Date.now()
+            const watchdog = setInterval(() => {
+                if (Date.now() - lastByteAt > 30000) ctrl.abort()
+            }, 5000)
+            let res
+            try {
+                res = await fetch(entry.url, {headers: {'User-Agent': UA}, signal: ctrl.signal})
+                if (!res.ok) throw new Error(`source HTTP ${res.status}`)
+                const total = Number(res.headers.get('content-length')) || 0
+                if (!total) throw new Error('no content-length')
+                let last = 0
+                const hashed = await hashStream(res.body, total, (done, tot) => {
+                    lastByteAt = Date.now()
+                    if (Date.now() - last > 2000) { last = Date.now(); set({progress: tot ? done / tot : 0}) }
+                }).finally(() => clearInterval(watchdog))
+                var {pieces, size} = hashed
+            } catch (e) {
+                clearInterval(watchdog)
+                if (ctrl.signal.aborted) throw new Error('source too slow from server — try another row')
+                throw e
+            }
             if (size !== total) throw new Error(`short read ${size}/${total}`)
             const {torrent, infoHash} = buildWebSeedTorrent({name: entry.filename || 'file', length: total, pieces, url: entry.url})
             set({status: 'uploading', progress: 0, infoHash})
