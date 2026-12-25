@@ -148,21 +148,25 @@ export function augmentWithTorbox(streams, {titleId, base, env = {}, state = STA
         const entry = state?.entries?.[id]
         added++
         if (entry?.status === 'done') {
+            const title = `✅ TorBox · ${meta.source} ${meta.quality}\nIn TorBox — plays from TorBox's fast CDN\n${meta.filename}`
             out.push({
                 name: `✅ TorBox\n${meta.quality}`,
-                title: `✅ TorBox · ${meta.source} ${meta.quality}\nIn TorBox — plays from TorBox's fast CDN\n${meta.filename}`,
+                title,
+                description: title,
                 url: `${base}/tb/play/${id}`,
                 audioType: 'dubbed',
                 behaviorHints: {bingeGroup: `torbox-${id}`, filename: meta.filename},
             })
         } else {
             const busy = entry && !['done', 'error'].includes(entry.status)
+            const title = `${busy ? '⏳' : '🧲'} To TorBox · ${meta.source} ${meta.quality}\n${busy ? 'TorBox is getting this file — tap to see progress' : 'Tap to send this file to TorBox (then go back and refresh)'}\n${meta.filename}`
             out.push({
                 name: `🧲 TorBox\n${meta.quality}`,
-                title: `${busy ? '⏳' : '🧲'} To TorBox · ${meta.source} ${meta.quality}\n${busy ? 'TorBox is getting this file — tap to see progress' : 'Tap to send this file to TorBox (then go back and refresh)'}\n${meta.filename}`,
+                title,
+                description: title,
                 url: `${base}/tb/send/${id}`,
                 behaviorHints: {bingeGroup: `torbox-send-${id}`, filename: meta.filename},
-                _torboxMeta: meta,
+                _torboxMeta: {id, ...meta},
             })
         }
     }
@@ -177,6 +181,20 @@ export async function addTorboxStreams(response, {titleId, base, env}) {
     if (!Array.isArray(data?.streams) || !data.streams.length) return response
     const state = loadState(env)
     const streams = augmentWithTorbox(data.streams, {titleId, base, env, state})
+    // remember the file behind every new twin so /tb/send/<id> can find it
+    let changed = false
+    for (const s of streams) {
+        const meta = s._torboxMeta
+        if (meta && !state.entries[meta.id]) {
+            state.entries[meta.id] = {
+                id: meta.id, url: meta.url, source: meta.source, quality: meta.quality,
+                filename: meta.filename, size: meta.size, titleId, status: 'new',
+                createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+            }
+            changed = true
+        }
+    }
+    if (changed) saveState(env)
     // keep private helper fields out of the JSON
     for (const s of streams) delete s._torboxMeta
     const headers = new Headers(response.headers)
