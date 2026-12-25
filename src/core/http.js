@@ -27,6 +27,8 @@ function bodyAndType(body) {
     if (body == null) return [undefined, null]
     if (typeof body === 'string') return [body, 'application/x-www-form-urlencoded']
     if (body instanceof URLSearchParams) return [body, 'application/x-www-form-urlencoded']
+    // fetch writes the multipart boundary itself
+    if (typeof FormData !== 'undefined' && body instanceof FormData) return [body, null]
     if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) return [body, 'application/octet-stream']
     return [JSON.stringify(body), 'application/json']
 }

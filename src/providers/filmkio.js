@@ -17,7 +17,12 @@
  *                             its best resolution instead
  *   FILMKIO_EDITIONS=dubbed,hard,soft,exclusive  edition preference order
  *   FILMKIO_BASEURL           site base, default https://filmkio.run
+ *   FILMKIO_TORBOX=1          TorBox speed-up (needs TORBOX_API_KEY): a file TorBox already holds
+ *                             gets an extra, faster TorBox link on top; a missing one is queued
+ *   FILMKIO_TORBOX_QUEUE=1    queue missing files (0 = only use what TorBox already has)
  */
+import {fileNameOf, findWebDownload, hasTorboxKey, torboxDownloadLink, torboxQueue, torboxWebList} from './lib/torbox.js'
+
 export const DEFAULT_FILMKIO_BASEURL = 'https://filmkio.run'
 export const FILMKIO_NAME = 'FilmKio'
 
@@ -136,6 +141,60 @@ export function toStream(row) {
     return stream
 }
 
+const on = (v, fallback) => { const t = String(v ?? '').trim().toLowerCase(); return t ? ['1', 'true', 'yes', 'on'].includes(t) : fallback }
+export const isFilmkioTorboxEnabled = (env = {}) => on(env.FILMKIO_TORBOX, false) && hasTorboxKey(env)
+
+/** The same row played from TorBox's CDN. */
+export function toTorboxStream(row, link) {
+    const stream = toStream(row)
+    const edition = String(row.edition || '').toLowerCase()
+    return {
+        ...stream,
+        name: `${FILMKIO_NAME} ⚡
+${resOf(row) || ''}`.trim(),
+        title: stream.title.replace(`${FILMKIO_NAME} · `, `${FILMKIO_NAME} · TorBox · `),
+        url: link,
+        behaviorHints: {...stream.behaviorHints, bingeGroup: `filmkio-torbox-${edition}-${resOf(row) || 'x'}`},
+    }
+}
+
+/** The row of the next episode with the same edition and quality (series only). */
+function nextEpisodeRow(rows, row) {
+    if (row?.season == null) return null
+    return rows.find((r) => r.edition === row.edition && r.quality === row.quality && Number(r.season) === Number(row.season) && Number(r.episode) === Number(row.episode) + 1) || null
+}
+
+/**
+ * TorBox links for the picked rows TorBox already holds (put before the direct links), and queue
+ * the first missing row plus the next episode so they are fast next time. Never throws.
+ */
+async function withTorbox(picked, rows, env, http) {
+    let list
+    try { list = await torboxWebList(env, http) } catch (e) { log('warn', 'torbox list failed', {error: String(e?.message || e)}); return picked.map(toStream) }
+    const fast = []
+    const missing = []
+    for (const row of picked) {
+        const hit = findWebDownload(list, fileNameOf(row.url))
+        if (!hit) { missing.push(row); continue }
+        if (!hit.ready) continue
+        try {
+            const link = await torboxDownloadLink(env, http, hit.item.id, hit.file?.id)
+            if (link) fast.push(toTorboxStream(row, link))
+        } catch (e) { log('warn', 'torbox link failed', {error: String(e?.message || e)}) }
+    }
+    if (on(env.FILMKIO_TORBOX_QUEUE, true)) {
+        const queue = [missing[0], nextEpisodeRow(rows, picked[0])]
+            .filter((r) => r && !findWebDownload(list, fileNameOf(r.url)))
+        for (const row of [...new Set(queue)]) {
+            const name = fileNameOf(row.url)
+            torboxQueue(env, http, row.url, name)
+                .then((id) => log('log', id ? 'torbox queued' : 'torbox refused', {file: name}))
+                .catch((e) => log('warn', 'torbox queue failed', {file: name, error: String(e?.message || e)}))
+        }
+    }
+    return [...fast, ...picked.map(toStream)]
+}
+
 export const isFilmkioStream = (s) => /^filmkio-/.test(String(s?.behaviorHints?.bingeGroup || ''))
 
 function titleSlugs(html, base) {
@@ -191,5 +250,7 @@ export async function filmkioStreamsForTitle({imdbId, title, type, season, episo
     if (type === 'series' && !/data-postType="series"/.test(pageHtml)) return []
     const rows = parseDownloadBox(pageHtml)
     if (!rows.length) { log('warn', 'no download rows (cookie expired or no subscription?)', {slug: slugUrl}); return [] }
-    return pickRows(rows, type === 'series' ? {season, episode} : {}, env).map(toStream)
+    const picked = pickRows(rows, type === 'series' ? {season, episode} : {}, env)
+    if (isFilmkioTorboxEnabled(env) && picked.length) return withTorbox(picked, rows, env, http)
+    return picked.map(toStream)
 }

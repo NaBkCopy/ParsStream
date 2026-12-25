@@ -71,3 +71,68 @@ test('FilmKio parse/pick keeps entities decoded and 1080p before 720p', () => {
     const picked = pickRows(rows, {}, env)
     assert.deepEqual(picked.map((r) => r.edition), ['dubbed', 'soft'])
 })
+
+// TorBox speed-up: a fake TorBox account next to the fake FilmKio site.
+function torboxHttp(list) {
+    const site = fakeHttp()
+    const posts = []
+    const get = async (url, config = {}) => {
+        if (url.includes('/webdl/mylist')) return {status: 200, data: {success: true, data: list}}
+        if (url.includes('/webdl/requestdl')) return {status: 200, data: {success: true, data: `https://cdn.torbox.test/${config.params.web_id}/${config.params.file_id}`}}
+        return site.get(url, config)
+    }
+    const post = async (url, body, config = {}) => {
+        posts.push({url, link: body.get('link'), name: body.get('name'), auth: config.headers?.authorization})
+        return {status: 200, data: {success: true, data: {webdownload_id: 99}}}
+    }
+    return {get, post, posts}
+}
+const tbEnv = {...env, FILMKIO_TORBOX: '1', TORBOX_API_KEY: 'tb-key'}
+const flush = () => new Promise((r) => setTimeout(r, 0))
+
+test('FilmKio TorBox needs the switch and the API key', async () => {
+    const {isFilmkioTorboxEnabled} = await import('../src/providers/filmkio.js')
+    assert.equal(isFilmkioTorboxEnabled({FILMKIO_TORBOX: '1'}), false)
+    assert.equal(isFilmkioTorboxEnabled({TORBOX_API_KEY: 'k'}), false)
+    assert.equal(isFilmkioTorboxEnabled(tbEnv), true)
+})
+
+test('FilmKio puts a TorBox link first when TorBox has the file ready', async () => {
+    const http = torboxHttp([
+        {id: 7, name: 'Interstellar.2014.1080p.BluRay.Dubbed.FilmKio.mkv', download_finished: true, download_present: true,
+            files: [{id: 0, short_name: 'Interstellar.2014.1080p.BluRay.Dubbed.FilmKio.mkv'}]},
+        {id: 8, name: 'Interstellar.2014.1080p.BluRay.x264.FilmKio.mkv', download_finished: false, files: []},
+    ])
+    const streams = await filmkioStreamsForTitle({imdbId: 'tt0816692', title: 'Interstellar', type: 'movie'}, tbEnv, http)
+    await flush()
+    assert.equal(streams.length, 3)
+    assert.equal(streams[0].url, 'https://cdn.torbox.test/7/0')
+    assert.equal(streams[0].behaviorHints.bingeGroup, 'filmkio-torbox-dubbed-1080p')
+    assert.match(streams[0].title, /TorBox/)
+    assert.match(streams[1].url, /dlserfes/)
+    // softsub row is still being fetched by TorBox, dubbed is ready: nothing new to queue
+    assert.equal(http.posts.length, 0)
+    assert.ok(streams.every((s) => !s.url.includes('tb-key')))
+})
+
+test('FilmKio queues a missing file and the next episode on TorBox', async () => {
+    const http = torboxHttp([])
+    const streams = await filmkioStreamsForTitle({imdbId: 'tt10946316', title: 'The Institute', type: 'series', season: 1, episode: 1}, tbEnv, http)
+    await flush()
+    assert.equal(streams.length, 1)
+    assert.match(streams[0].url, /S01E01.*md5=aaa/)
+    assert.deepEqual(http.posts.map((p) => p.name), ['The.Institute.S01E01.1080p.Dubbed.FilmKio.mkv', 'The.Institute.S01E02.1080p.Dubbed.FilmKio.mkv'])
+    assert.equal(http.posts[0].auth, 'Bearer tb-key')
+    assert.match(http.posts[1].link, /S01E02.*md5=bbb/)
+})
+
+test('FilmKio still gives direct links when TorBox is down, and FILMKIO_TORBOX_QUEUE=0 queues nothing', async () => {
+    const http = torboxHttp([])
+    const broken = {...http, get: async (url, config) => { if (url.includes('torbox')) throw new Error('HTTP 503 for api.torbox.app'); return http.get(url, config) }}
+    const streams = await filmkioStreamsForTitle({imdbId: 'tt0816692', title: 'Interstellar', type: 'movie'}, tbEnv, broken)
+    assert.equal(streams.length, 2)
+    const quiet = await filmkioStreamsForTitle({imdbId: 'tt0816692', title: 'Interstellar', type: 'movie'}, {...tbEnv, FILMKIO_TORBOX_QUEUE: '0'}, http)
+    await flush()
+    assert.equal(quiet.length, 2)
+    assert.equal(http.posts.length, 0)
+})
