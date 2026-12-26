@@ -1,39 +1,36 @@
 # Id list report
 
-Built 2026-12-25. 730 of 3643 catalog items have an IMDb/TMDB id.
+Built 2026-12-26. 734 of 3647 catalog items have an IMDb/TMDB id.
 
 Items below have no id yet and keep their own page in the catalogs. To fix one, add a line to
 `id-map/overrides.json`: `"<own id>": "tt1234567"` (or `"tmdb:12345"`; `null` stops a wrong match).
 
 ## Iranian Series (سریال ایرانی)
 
-48 of 362 matched.
+49 of 361 matched.
 
 | Source | Name | Own id |
 |---|---|---|
+| namakade | The Crow Girl | `namakade:series:L3Nlcmllcy90aGUtY3Jvdy1naXJs` |
+| namakade | Zirzameen | `namakade:series:L3Nlcmllcy96aXJ6YW1lZW4` |
+| namakade | Ashraf Tek | `namakade:series:L3Nlcmllcy9hc2hyYWYtdGVr` |
+| namakade | Sorkho Siyah | `namakade:series:L3Nlcmllcy9zb3JraG8tc2l5YWg` |
+| namakade | Detective Hole | `namakade:series:L3Nlcmllcy9kZXRlY3RpdmUtaG9sZQ` |
+| namakade | Bache Zerang Gorohe Nejate Jangal | `namakade:series:L3Nlcmllcy9iYWNoZS16ZXJhbmctZ29yb2hlLW5lamF0ZS1qYW5nYWw` |
+| namakade | Dar Barzakh | `namakade:series:L3Nlcmllcy9kYXItYmFyemFraA` |
 | namakade | Meymoone Mast | `namakade:series:L3Nlcmllcy9tZXltb29uZS1tYXN0` |
 | namakade | Paadeshahe Tulsa | `namakade:series:L3Nlcmllcy9wYWFkZXNoYWhlLXR1bHNh` |
 | namakade | Omur Usta | `namakade:series:L3Nlcmllcy9vbXVyLXVzdGE` |
-| namakade | Detective Hole | `namakade:series:L3Nlcmllcy9kZXRlY3RpdmUtaG9sZQ` |
 | namakade | Golhaa Va Gonahaan | `namakade:series:L3Nlcmllcy9nb2xoYWEtdmEtZ29uYWhhYW4` |
 | namakade | Ghanoone Tabeiat | `namakade:series:L3Nlcmllcy9naGFub29uZS10YWJlaWF0` |
 | namakade | Last Seen | `namakade:series:L3Nlcmllcy9sYXN0LXNlZW4` |
-| namakade | Roshanaee Shab | `namakade:series:L3Nlcmllcy9yb3NoYW5hZWUtc2hhYg` |
-| namakade | Zarafeh | `namakade:series:L3Nlcmllcy96YXJhZmVo` |
-| namakade | Mahe Asal | `namakade:series:L3Nlcmllcy9tYWhlLWFzYWw` |
-| namakade | Omidvarha | `namakade:series:L3Nlcmllcy9vbWlkdmFyaGE` |
-| namakade | Eshghe Ehtemali | `namakade:series:L3Nlcmllcy9lc2hnaGUtZWh0ZW1hbGk` |
-| namakade | Malakeh | `namakade:series:L3Nlcmllcy9tYWxha2Vo` |
-| namakade | Zesht | `namakade:series:L3Nlcmllcy96ZXNodA` |
-| namakade | Atre Eshgh | `namakade:series:L3Nlcmllcy9hdHJlLWVzaGdo` |
-| namakade | Ghaazi | `namakade:series:L3Nlcmllcy9naGFhemk` |
-| namakade | Hame Chiz Darbaareye Ezdevaaj | `namakade:series:L3Nlcmllcy9oYW1lLWNoaXotZGFyYmFhcmV5ZS1lemRldmFhag` |
-| namakade | Penhaan | `namakade:series:L3Nlcmllcy9wZW5oYWFu` |
-| namakade | Baazjooei | `namakade:series:L3Nlcmllcy9iYWF6am9vZWk` |
-| namakade | Yek Rooze Digar | `namakade:series:L3Nlcmllcy95ZWstcm9vemUtZGlnYXI` |
-| namakade | Golhaye Barfi | `namakade:series:L3Nlcmllcy9nb2xoYXllLWJhcmZp` |
+| namakade | Sedaye Ghalabe Man | `namakade:series:L3Nlcmllcy9zZWRheWUtZ2hhbGFiZS1tYW4` |
+| namakade | Motevalede Avril | `namakade:series:L3Nlcmllcy9tb3RldmFsZWRlLWF2cmls` |
+| namakade | Dar Bande Arvand | `namakade:series:L3Nlcmllcy9kYXItYmFuZGUtYXJ2YW5k` |
+| namakade | Range Shak | `namakade:series:L3Nlcmllcy9yYW5nZS1zaGFr` |
+| namakade | Niaz | `namakade:series:L3Nlcmllcy9uaWF6` |
+| namakade | Keshike Ghalb | `namakade:series:L3Nlcmllcy9rZXNoaWtlLWdoYWxi` |
 | namakade | TURKISH SERIES | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9UVVJLSVNIK1NFUklFUw` |
-| namakade | Ashraf Tek | `namakade:series:L3Nlcmllcy9hc2hyYWYtdGVr` |
 | namakade | Ghezaavat | `namakade:series:L3Nlcmllcy9naGV6YWF2YXQ` |
 | namakade | Istanbul Ansiklopedisi | `namakade:series:L3Nlcmllcy9pc3RhbmJ1bC1hbnNpa2xvcGVkaXNp` |
 | namakade | Ghahveh Shoor | `namakade:series:L3Nlcmllcy9naGFodmVoLXNob29y` |
@@ -48,12 +45,13 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | A Bona Fide Killer | `namakade:series:L3Nlcmllcy9hLWJvbmEtZmlkZS1raWxsZXI` |
 | namakade | Legends | `namakade:series:L3Nlcmllcy9sZWdlbmRz` |
 | namakade | DRAMA | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9EUkFNQQ` |
+| namakade | Zarafeh | `namakade:series:L3Nlcmllcy96YXJhZmVo` |
 | namakade | COMEDY | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9DT01FRFk` |
+| namakade | Mahe Asal | `namakade:series:L3Nlcmllcy9tYWhlLWFzYWw` |
+| namakade | Omidvarha | `namakade:series:L3Nlcmllcy9vbWlkdmFyaGE` |
 | namakade | Eshgh Va Feghdan | `namakade:series:L3Nlcmllcy9lc2hnaC12YS1mZWdoZGFu` |
 | namakade | Khanevadeh Hashtoom | `namakade:series:L3Nlcmllcy9raGFuZXZhZGVoLWhhc2h0b29t` |
-| namakade | Bache Zerang Gorohe Nejate Jangal | `namakade:series:L3Nlcmllcy9iYWNoZS16ZXJhbmctZ29yb2hlLW5lamF0ZS1qYW5nYWw` |
 | namakade | HISTORIC | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9ISVNUT1JJQw` |
-| namakade | Sorkho Siyah | `namakade:series:L3Nlcmllcy9zb3JraG8tc2l5YWg` |
 | namakade | Little House on the Prairie | `namakade:series:L3Nlcmllcy9saXR0bGUtaG91c2Utb24tdGhlLXByYWlyaWU` |
 | namakade | All the Light We Cannot See | `namakade:series:L3Nlcmllcy9hbGwtdGhlLWxpZ2h0LXdlLWNhbm5vdC1zZWU` |
 | namakade | Maah Peykar | `namakade:series:L3Nlcmllcy9tYWFoLXBleWthcg` |
@@ -64,7 +62,6 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Black Rabbit | `namakade:series:L3Nlcmllcy9ibGFjay1yYWJiaXQ` |
 | namakade | VisionQuest | `namakade:series:L3Nlcmllcy92aXNpb25xdWVzdA` |
 | namakade | Inside Man | `namakade:series:L3Nlcmllcy9pbnNpZGUtbWFu` |
-| namakade | MobLand | `namakade:series:L3Nlcmllcy9tb2JsYW5k` |
 | namakade | FOREIGN | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9GT1JFSUdO` |
 | namakade | Outlander: Blood of My Blood | `namakade:series:L3Nlcmllcy9vdXRsYW5kZXI6LWJsb29kLW9mLW15LWJsb29k` |
 | namakade | THEATER PLAYS | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9USEVBVEVSK1BMQVlT` |
@@ -215,6 +212,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | persianhive | Zakhme Kari 4 | `persianhive:series:zakhme-kari-4` |
 | persianhive | Zakhme Kari 3 | `persianhive:series:zakhme-kari-3` |
 | persianhive | Zirkhaki | `persianhive:series:zirkhaki` |
+| farsiplex | Takhmin Ba Eshgh | `farsiplex:s:takhmin-ba-eshgh` |
 | farsiplex | Gangester | `farsiplex:s:gangester` |
 | farsiplex | Spin Off | `farsiplex:s:spin-off` |
 | farsiplex | Zarrafeh | `farsiplex:s:zarrafeh` |
@@ -332,6 +330,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 
 | Source | Name | Own id |
 |---|---|---|
+| namakade | Way Of The Warrior Kid | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi93YXktb2YtdGhlLXdhcnJpb3Ita2lk` |
 | namakade | The Man with the Bag | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5LWRyYW1hLWZvcmVpZ24vdGhlLW1hbi13aXRoLXRoZS1iYWc` |
 | namakade | A Dogs Perfect Christmas | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9hLWRvZ3MtcGVyZmVjdC1jaHJpc3RtYXM` |
 | namakade | Your Mother Your Mother Your Mother | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZm9yZWlnbi10aHJpbGxlci95b3VyLW1vdGhlci15b3VyLW1vdGhlci15b3VyLW1vdGhlcg` |
@@ -371,17 +370,16 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Shaun The Sheep | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWNvbWVkeS1mb3JlaWduL3NoYXVuLXRoZS1zaGVlcC0` |
 | namakade | Sense And Sensibility | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9zZW5zZS1hbmQtc2Vuc2liaWxpdHk` |
 | namakade | Alice In Wonderland | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWZvcmVpZ24vYWxpY2UtaW4td29uZGVybGFuZA` |
-| namakade | Saghf | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5LWRyYW1hL3NhZ2hmMg` |
-| namakade | Do Khahar | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L2RvLWtoYWhhcg` |
-| namakade | Moones | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvbW9vbmVz` |
-| namakade | Barge Barandeh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvYmFyZ2UtYmFyYW5kZWg` |
-| namakade | Dooshizeh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvZG9vc2hpemVo` |
-| namakade | Pizza Makhloot | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L3BpenphLW1ha2hsb290` |
-| namakade | Aroos va Maloos | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L2Fyb29zLXZhLW1hbG9vcw` |
-| namakade | Biroon az Behesht | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvYmlyb29uLWF6LWJlaGVzaHQ` |
-| namakade | Ejareh Neshinha | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L2VqYXJlaC1uZXNoaW5oYQ` |
-| namakade | Do Fereshteh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvZG8tZmVyZXNodGVo` |
-| namakade | Safar Khosh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L3NhZmFyLWtob3No` |
+| namakade | Paaeize Ghabileye Cheyenne | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY2xhc3NpYy1mb3JlaWduLWhpc3RvcmljL3BhYWVpemUtZ2hhYmlsZXllLWNoZXllbm5l` |
+| namakade | Ghatar | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWNsYXNzaWMtZm9yZWlnbi9naGF0YXI` |
+| namakade | Irma Khoshgele | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY2xhc3NpYy1jb21lZHktZm9yZWlnbi9pcm1hLWtob3NoZ2VsZQ` |
+| namakade | Ghesehaaye Arvaah | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY2xhc3NpYy1mb3JlaWduLXRocmlsbGVyL2doZXNlaGFheWUtYXJ2YWFo` |
+| namakade | Hamsaayeha | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtL2hhbXNhYXllaGE` |
+| namakade | Paadeshaahi 4 | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi1oaXN0b3JpYy9wYWFkZXNoYWFoaS00` |
+| namakade | Emilia Perez | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5LWZvcmVpZ24vZW1pbGlhLXBlcmV6` |
+| namakade | Sing Sing | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9zaW5nLXNpbmc` |
+| namakade | Sar Dokht | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9zYXItZG9raHQ` |
+| namakade | Otaaghe Mojaaver | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9vdGFhZ2hlLW1vamFhdmVy` |
 | namakade | TV &amp; CINEMA | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvVFYrJTI2K0NJTkVNQQ` |
 | namakade | 17th Jashne Hafez | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtdHYmYW1wO2NpbmVtYS8xN3RoLWphc2huZS1oYWZleg` |
 | namakade | Safare Honarmandan 3 | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvdHYmYW1wO2NpbmVtYS9zYWZhcmUtaG9uYXJtYW5kYW4tMw` |
@@ -870,10 +868,11 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 
 ## Dubbed Series & Cartoons (سریال و کارتون دوبله)
 
-173 of 1233 matched.
+173 of 1236 matched.
 
 | Source | Name | Own id |
 |---|---|---|
+| namakade | MobLand | `namakade:series:L3Nlcmllcy9tb2JsYW5k` |
 | namakade | East Of Eden | `namakade:series:L3Nlcmllcy9lYXN0LW9mLWVkZW4` |
 | namakade | Karma | `namakade:series:L3Nlcmllcy9rYXJtYQ` |
 | namakade | Jaan Sakht | `namakade:series:L3Nlcmllcy9qYWFuLXNha2h0` |
@@ -895,9 +894,10 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Agatha Christie : Raz Haft Saat | `namakade:series:L3Nlcmllcy9hZ2F0aGEtY2hyaXN0aWUtOi1yYXotaGFmdC1zYWF0` |
 | namakade | Dar Kamine Khers | `namakade:series:L3Nlcmllcy9kYXIta2FtaW5lLWtoZXJz` |
 | namakade | Khizesh Ghaahreman | `namakade:series:L3Nlcmllcy9raGl6ZXNoLWdoYWFocmVtYW4` |
+| namakade | Zesht | `namakade:series:L3Nlcmllcy96ZXNodA` |
 | namakade | Anatomy Ashoob | `namakade:series:L3Nlcmllcy9hbmF0b215LWFzaG9vYg` |
 | namakade | Adaye Dein | `namakade:series:L3Nlcmllcy9hZGF5ZS1kZWlu` |
-| namakade | Dar Barzakh | `namakade:series:L3Nlcmllcy9kYXItYmFyemFraA` |
+| namakade | Eshghe Ehtemali | `namakade:series:L3Nlcmllcy9lc2hnaGUtZWh0ZW1hbGk` |
 | namakade | Mesle Ruya | `namakade:series:L3Nlcmllcy9tZXNsZS1ydXlh` |
 | namakade | Dastane Khakestar | `namakade:series:L3Nlcmllcy9kYXN0YW5lLWtoYWtlc3Rhcg` |
 | namakade | Man Leman Hastam | `namakade:series:L3Nlcmllcy9tYW4tbGVtYW4taGFzdGFt` |
@@ -911,7 +911,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Tapesh Ghalb | `namakade:series:L3Nlcmllcy90YXBlc2gtZ2hhbGI` |
 | namakade | Cheshmanash Daryaye Seeyah | `namakade:series:L3Nlcmllcy9jaGVzaG1hbmFzaC1kYXJ5YXllLXNlZXlhaA` |
 | namakade | Gharibehei Dar Ayeneh | `namakade:series:L3Nlcmllcy9naGFyaWJlaGVpLWRhci1heWVuZWg` |
-| namakade | Zirzameen | `namakade:series:L3Nlcmllcy96aXJ6YW1lZW4` |
+| namakade | Golhaye Barfi | `namakade:series:L3Nlcmllcy9nb2xoYXllLWJhcmZp` |
 | namakade | Valiahd | `namakade:series:L3Nlcmllcy92YWxpYWhk` |
 | namakade | Hesadat | `namakade:series:L3Nlcmllcy9oZXNhZGF0` |
 | namakade | Saltanate Orhan | `namakade:series:L3Nlcmllcy9zYWx0YW5hdGUtb3JoYW4y` |
@@ -921,9 +921,15 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Agar Paadeshah Bebaazad | `namakade:series:L3Nlcmllcy9hZ2FyLXBhYWRlc2hhaC1iZWJhYXphZA` |
 | namakade | Khanevadeye Shaker Pasha | `namakade:series:L3Nlcmllcy9raGFuZXZhZGV5ZS1zaGFrZXItcGFzaGE` |
 | namakade | Jaaele Eskenas | `namakade:series:L3Nlcmllcy9qYWFlbGUtZXNrZW5hcw` |
+| f2turkish | ازدواج زیباست Evlilik Güzeldir بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:evlilik-guzeldir` |
+| f2turkish | قهوه شور Tuzlu Kahve بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:tuzlu-kahve` |
+| f2turkish | تابستان بی آب Susuz Yaz بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:susuz-yaz` |
+| f2turkish | جایی که خورشید طلوع میکند Günesin Dogdugu Yer بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:gunesin-dogdugu-yer` |
+| f2turkish | اشرف تک Esref Tek | `f2turkish:esref-tek` |
+| f2turkish | نیمه مادر Anne Yarisi بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:anne-yarisi` |
+| f2turkish | خلیفه Halef/Halef: Koklerin Cagrisi بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:halef` |
 | f2turkish | ترکی زیرزمین Underground/Yeralti بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:yeralti` |
 | f2turkish | عشقت یک آتش است Sevdan Bir Ates بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:sevdan-bir-ates` |
-| f2turkish | اشرف تک Esref Tek | `f2turkish:esref-tek` |
 | f2turkish | بی رحم Gaddar/No Mercy بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:gaddar` |
 | f2turkish | بالا و پایین استانبول Alti Ustu Istanbul بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:alti-ustu-istanbul` |
 | f2turkish | شهر دور Uzak Sehir بدون سانسور | `f2turkish:uzak-sehir` |
@@ -935,16 +941,10 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | f2turkish | گل های رز و گناهان Guller ve Gunahlar بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:guller-ve-gunahlar` |
 | f2turkish | چاه سیاه/فردا Karakuyu | `f2turkish:karakuyu` |
 | f2turkish | ترکی عشق احتمالی Muhtemel Ask بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:muhtemel-ask-2026` |
-| f2turkish | تابستان بی آب Susuz Yaz بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:susuz-yaz` |
 | f2turkish | این دریا طغیان خواهد کرد Tasacak Bu Deniz بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:tasacak-bu-deniz` |
 | f2turkish | روزهای آفتابی Gunesli Gunler/Sunny Days | `f2turkish:gunesli-gunler-sunny-days` |
-| f2turkish | جایی که خورشید طلوع میکند Günesin Dogdugu Yer بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:gunesin-dogdugu-yer` |
-| f2turkish | نیمه مادر Anne Yarisi بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:anne-yarisi` |
-| f2turkish | قهوه شور Tuzlu Kahve بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:tuzlu-kahve` |
 | f2turkish | حیثیت Haysiyet بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:haysiyet` |
 | f2turkish | زندگی دیگران Baskalarinin Hayati بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:baskalarinin-hayati` |
-| f2turkish | ازدواج زیباست Evlilik Güzeldir بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:evlilik-guzeldir` |
-| f2turkish | خلیفه Halef/Halef: Koklerin Cagrisi بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:halef` |
 | f2turkish | عشق و تخت Ask ve Taht بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:ask-ve-taht` |
 | f2turkish | من لمان هستم Ben Leman بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:ben-leman` |
 | f2turkish | عمارت مرجان/مرجان کوشک/کوشک مرجان Mercan Kösk بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:mercan-kosk` |
@@ -995,6 +995,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | f2turkish | عشق رو به یاد بیار Aski Hatirla/Reminder بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:aski-hatirla` |
 | f2turkish | دایره المعارف استانبول Istanbul Encyclopedia بدون سانسور | `f2turkish:istanbul-encyclopedia` |
 | f2turkish | شهرزاد گریه نکن استانبول Shahrazad: Tears of İstanbul بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:shahrazad-tears-of-istanbul` |
+| cartoonflix | سریال هری پاتر | `cartoonflix:31343` |
 | cartoonflix | خانه سگ دوزی | `cartoonflix:31296` |
 | cartoonflix | جادو‌ درمانگرها و حیوانات جادویی | `cartoonflix:31290` |
 | cartoonflix | آکادمی اسب های تک شاخ: افشای رازها | `cartoonflix:31284` |
@@ -1937,10 +1938,11 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 
 ## Dubbed Movies & Animation (فیلم و انیمیشن دوبله)
 
-419 of 1456 matched.
+420 of 1458 matched.
 
 | Source | Name | Own id |
 |---|---|---|
+| cartoonflix | گربه کلاه‌ به‌ سر | `cartoonflix:31335` |
 | cartoonflix | خاطرات کریسمسی یک بچه چلمن: فرار | `cartoonflix:31317` |
 | cartoonflix | خواهران ناتنی – دوبله سورن | `cartoonflix:31312` |
 | cartoonflix | لگو جنگ ستارگان: ماندالورین | `cartoonflix:31302` |
