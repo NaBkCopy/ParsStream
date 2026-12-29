@@ -1,44 +1,47 @@
 # Id list report
 
-Built 2026-12-28. 735 of 3643 catalog items have an IMDb/TMDB id.
+Built 2026-12-29. 740 of 3649 catalog items have an IMDb/TMDB id.
 
 Items below have no id yet and keep their own page in the catalogs. To fix one, add a line to
 `id-map/overrides.json`: `"<own id>": "tt1234567"` (or `"tmdb:12345"`; `null` stops a wrong match).
 
 ## Iranian Series (سریال ایرانی)
 
-46 of 358 matched.
+47 of 362 matched.
 
 | Source | Name | Own id |
 |---|---|---|
-| namakade | Sharbate Zoghaalakhteh | `namakade:series:L3Nlcmllcy9zaGFyYmF0ZS16b2doYWFsYWtodGVo` |
-| namakade | Detective Hole | `namakade:series:L3Nlcmllcy9kZXRlY3RpdmUtaG9sZQ` |
-| namakade | Zire Derakhtane Shahr | `namakade:series:L3Nlcmllcy96aXJlLWRlcmFraHRhbmUtc2hhaHI` |
 | namakade | The Crow Girl | `namakade:series:L3Nlcmllcy90aGUtY3Jvdy1naXJs` |
+| namakade | Ashraf Tek | `namakade:series:L3Nlcmllcy9hc2hyYWYtdGVr` |
+| namakade | Detective Hole | `namakade:series:L3Nlcmllcy9kZXRlY3RpdmUtaG9sZQ` |
+| namakade | Mahe Asal | `namakade:series:L3Nlcmllcy9tYWhlLWFzYWw` |
+| namakade | Omur Usta | `namakade:series:L3Nlcmllcy9vbXVyLXVzdGE` |
+| namakade | Omidvarha | `namakade:series:L3Nlcmllcy9vbWlkdmFyaGE` |
+| namakade | Sharbate Zoghaalakhteh | `namakade:series:L3Nlcmllcy9zaGFyYmF0ZS16b2doYWFsYWtodGVo` |
+| namakade | Zire Derakhtane Shahr | `namakade:series:L3Nlcmllcy96aXJlLWRlcmFraHRhbmUtc2hhaHI` |
 | namakade | Hanooz 17 Saleshe | `namakade:series:L3Nlcmllcy9oYW5vb3otMTctc2FsZXNoZS0` |
 | namakade | Dar Barzakh | `namakade:series:L3Nlcmllcy9kYXItYmFyemFraA` |
 | namakade | Pezeshke Dehkadeh | `namakade:series:L3Nlcmllcy9wZXplc2hrZS1kZWhrYWRlaA` |
 | namakade | Roozhaaye Ziba | `namakade:series:L3Nlcmllcy9yb296aGFheWUtemliYQ` |
 | namakade | Istanbul Ansiklopedisi | `namakade:series:L3Nlcmllcy9pc3RhbmJ1bC1hbnNpa2xvcGVkaXNp` |
-| namakade | Shahre Door | `namakade:series:L3Nlcmllcy9zaGFocmUtZG9vcg` |
-| namakade | Kaaraagaah Alavi | `namakade:series:L3Nlcmllcy9rYWFyYWFnYWFoLWFsYXZp` |
-| namakade | Zirzameen | `namakade:series:L3Nlcmllcy96aXJ6YW1lZW4` |
-| namakade | Ashraf Tek | `namakade:series:L3Nlcmllcy9hc2hyYWYtdGVr` |
-| namakade | Sorkho Siyah | `namakade:series:L3Nlcmllcy9zb3JraG8tc2l5YWg` |
-| namakade | Noghteye Abi | `namakade:series:L3Nlcmllcy9ub2dodGV5ZS1hYmk` |
-| namakade | Naamhaa | `namakade:series:L3Nlcmllcy9uYWFtaGFh` |
-| namakade | Tamaame Noori Ke Nemitavaanim Bebinim | `namakade:series:L3Nlcmllcy90YW1hYW1lLW5vb3JpLWtlLW5lbWl0YXZhYW5pbS1iZWJpbmlt` |
-| namakade | All the Light We Cannot See | `namakade:series:L3Nlcmllcy9hbGwtdGhlLWxpZ2h0LXdlLWNhbm5vdC1zZWU` |
-| namakade | Shabhaye Mafia | `namakade:series:L3Nlcmllcy9zaGFiaGF5ZS1tYWZpYQ` |
-| namakade | Pedar Khaandeh | `namakade:series:L3Nlcmllcy9wZWRhci1raGFhbmRlaA` |
-| namakade | Shabhaaye Mafia (Zodiac) | `namakade:series:L3Nlcmllcy9zaGFiaGFheWUtbWFmaWEtKHpvZGlhYyk` |
-| namakade | Anjomane Ashbah | `namakade:series:L3Nlcmllcy9hbmpvbWFuZS1hc2hiYWg` |
-| namakade | Arteshe Serri | `namakade:series:L3Nlcmllcy9hcnRlc2hlLXNlcnJp` |
+| namakade | Avalin Entekhab | `namakade:series:L3Nlcmllcy9hdmFsaW4tZW50ZWtoYWI` |
+| namakade | Kolah Ghermezi | `namakade:series:L3Nlcmllcy9rb2xhaC1naGVybWV6aQ` |
+| namakade | Nissane Aabi | `namakade:series:L3Nlcmllcy9uaXNzYW5lLWFhYmk` |
+| namakade | Seh Dar Chahar | `namakade:series:L3Nlcmllcy9zZWgtZGFyLWNoYWhhcg` |
+| namakade | Hamsayeh Ha | `namakade:series:L3Nlcmllcy9oYW1zYXllaC1oYQ` |
+| namakade | Vaziate Zard | `namakade:series:L3Nlcmllcy92YXppYXRlLXphcmQ` |
+| namakade | Gav Sandogh | `namakade:series:L3Nlcmllcy9nYXYtc2FuZG9naA` |
 | namakade | TURKISH SERIES | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9UVVJLSVNIK1NFUklFUw` |
 | namakade | Ghezaavat | `namakade:series:L3Nlcmllcy9naGV6YWF2YXQ` |
 | namakade | Ghanoone Tabeiat | `namakade:series:L3Nlcmllcy9naGFub29uZS10YWJlaWF0` |
 | namakade | Ghahveh Shoor | `namakade:series:L3Nlcmllcy9naGFodmVoLXNob29y` |
 | namakade | Javanmard | `namakade:series:L3Nlcmllcy9qYXZhbm1hcmQ` |
+| namakade | COMEDY | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9DT01FRFk` |
+| namakade | Eshgh Va Feghdan | `namakade:series:L3Nlcmllcy9lc2hnaC12YS1mZWdoZGFu` |
+| namakade | Khanevadeh Hashtoom | `namakade:series:L3Nlcmllcy9raGFuZXZhZGVoLWhhc2h0b29t` |
+| namakade | Bache Zerang Gorohe Nejate Jangal | `namakade:series:L3Nlcmllcy9iYWNoZS16ZXJhbmctZ29yb2hlLW5lamF0ZS1qYW5nYWw` |
+| namakade | DRAMA | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9EUkFNQQ` |
+| namakade | Zarafeh | `namakade:series:L3Nlcmllcy96YXJhZmVo` |
 | namakade | ACTION | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9BQ1RJT04` |
 | namakade | Kill Jackie | `namakade:series:L3Nlcmllcy9raWxsLWphY2tpZQ` |
 | namakade | Prison Break | `namakade:series:L3Nlcmllcy9wcmlzb24tYnJlYWs` |
@@ -46,18 +49,11 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Baala Va Paeen Istanbul | `namakade:series:L3Nlcmllcy9iYWFsYS12YS1wYWVlbi1pc3RhbmJ1bA` |
 | namakade | A Bona Fide Killer | `namakade:series:L3Nlcmllcy9hLWJvbmEtZmlkZS1raWxsZXI` |
 | namakade | Legends | `namakade:series:L3Nlcmllcy9sZWdlbmRz` |
-| namakade | DRAMA | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9EUkFNQQ` |
-| namakade | Zarafeh | `namakade:series:L3Nlcmllcy96YXJhZmVo` |
-| namakade | COMEDY | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9DT01FRFk` |
-| namakade | Mahe Asal | `namakade:series:L3Nlcmllcy9tYWhlLWFzYWw` |
-| namakade | Omidvarha | `namakade:series:L3Nlcmllcy9vbWlkdmFyaGE` |
-| namakade | Eshgh Va Feghdan | `namakade:series:L3Nlcmllcy9lc2hnaC12YS1mZWdoZGFu` |
-| namakade | Khanevadeh Hashtoom | `namakade:series:L3Nlcmllcy9raGFuZXZhZGVoLWhhc2h0b29t` |
-| namakade | Omur Usta | `namakade:series:L3Nlcmllcy9vbXVyLXVzdGE` |
-| namakade | Bache Zerang Gorohe Nejate Jangal | `namakade:series:L3Nlcmllcy9iYWNoZS16ZXJhbmctZ29yb2hlLW5lamF0ZS1qYW5nYWw` |
 | namakade | HISTORIC | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9ISVNUT1JJQw` |
 | namakade | Eshgh Va Takhte Padeshahi | `namakade:series:L3Nlcmllcy9lc2hnaC12YS10YWtodGUtcGFkZXNoYWhp` |
+| namakade | Sorkho Siyah | `namakade:series:L3Nlcmllcy9zb3JraG8tc2l5YWg` |
 | namakade | Little House on the Prairie | `namakade:series:L3Nlcmllcy9saXR0bGUtaG91c2Utb24tdGhlLXByYWlyaWU` |
+| namakade | All the Light We Cannot See | `namakade:series:L3Nlcmllcy9hbGwtdGhlLWxpZ2h0LXdlLWNhbm5vdC1zZWU` |
 | namakade | Maah Peykar | `namakade:series:L3Nlcmllcy9tYWFoLXBleWthcg` |
 | namakade | Royaye Nimeh Shab | `namakade:series:L3Nlcmllcy9yb3lheWUtbmltZWgtc2hhYg` |
 | namakade | Madaram Ankara | `namakade:series:L3Nlcmllcy9tYWRhcmFtLWFua2FyYQ` |
@@ -88,7 +84,12 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Widows Bay | `namakade:series:L3Nlcmllcy93aWRvd3MtYmF5` |
 | namakade | An:Be Shahre Derry Khoosh Amadid | `namakade:series:L3Nlcmllcy9hbjpiZS1zaGFocmUtZGVycnkta2hvb3NoLWFtYWRpZA` |
 | namakade | GAME SHOWS | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9HQU1FK1NIT1dT` |
+| namakade | Anjomane Ashbah | `namakade:series:L3Nlcmllcy9hbmpvbWFuZS1hc2hiYWg` |
 | namakade | Don | `namakade:series:L3Nlcmllcy9kb24` |
+| namakade | Shabhaaye Mafia (Zodiac) | `namakade:series:L3Nlcmllcy9zaGFiaGFheWUtbWFmaWEtKHpvZGlhYyk` |
+| namakade | Arteshe Serri | `namakade:series:L3Nlcmllcy9hcnRlc2hlLXNlcnJp` |
+| namakade | Pedar Khaandeh | `namakade:series:L3Nlcmllcy9wZWRhci1raGFhbmRlaA` |
+| namakade | Shabhaye Mafia | `namakade:series:L3Nlcmllcy9zaGFiaGF5ZS1tYWZpYQ` |
 | namakade | DOCUMENTRY | `namakade:series:L3Nlcmllcy9jYXRlZ29yeS9ET0NVTUVOVFJZ` |
 | namakade | When They See Us | `namakade:series:L3Nlcmllcy93aGVuLXRoZXktc2VlLXVz` |
 | namakade | Hayaat Dar Sayaareye Ma | `namakade:series:L3Nlcmllcy9oYXlhYXQtZGFyLXNheWFhcmV5ZS1tYQ` |
@@ -212,6 +213,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | persianhive | Zakhme Kari 4 | `persianhive:series:zakhme-kari-4` |
 | persianhive | Zakhme Kari 3 | `persianhive:series:zakhme-kari-3` |
 | persianhive | Zirkhaki | `persianhive:series:zirkhaki` |
+| farsiplex | Dorehami Yt | `farsiplex:s:dorehami-yt` |
 | farsiplex | Takhmin Ba Eshgh | `farsiplex:s:takhmin-ba-eshgh` |
 | farsiplex | Gangester | `farsiplex:s:gangester` |
 | farsiplex | Spin Off | `farsiplex:s:spin-off` |
@@ -269,67 +271,69 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | farsiplex | Sarzamine Madari F02f8a90 | `farsiplex:s:sarzamine-madari-f02f8a90` |
 | farsiplex | Chandshanbeh Ba Sina 71d6b82b | `farsiplex:s:chandshanbeh-ba-sina-71d6b82b` |
 | namakade | TV &amp; CINEMA | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1RWKyUyNitDSU5FTUE` |
-| namakade | Haft | `namakade:series:L3Nob3dzL2hhZnQ` |
 | namakade | Aghayede Yek Actor Cinema | `namakade:series:L3Nob3dzL2FnaGF5ZWRlLXllay1hY3Rvci1jaW5lbWE` |
 | namakade | Mostanad Honarmandan | `namakade:series:L3Nob3dzL21vc3RhbmFkLWhvbmFybWFuZGFu` |
-| namakade | COMEDY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0NPTUVEWQ` |
-| namakade | Begoo Bekhand | `namakade:series:L3Nob3dzL2JlZ29vLWJla2hhbmQ` |
-| namakade | Chaarpaayeh | `namakade:series:L3Nob3dzL2NoYWFycGFheWVo` |
-| namakade | Shaame Irani 3 | `namakade:series:L3Nob3dzL3NoYWFtZS1pcmFuaS0z` |
-| namakade | Hezaro Yek | `namakade:series:L3Nob3dzL2hlemFyby15ZWs` |
-| namakade | Ringo | `namakade:series:L3Nob3dzL3Jpbmdv` |
-| namakade | Carnaval | `namakade:series:L3Nob3dzL2Nhcm5hdmFs` |
+| namakade | Haft | `namakade:series:L3Nob3dzL2hhZnQ` |
+| namakade | REALITY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1JFQUxJVFk` |
+| namakade | To Mano Nemishnasi | `namakade:series:L3Nob3dzL3RvLW1hbm8tbmVtaXNobmFzaQ` |
 | namakade | Nesfe Shab | `namakade:series:L3Nob3dzL25lc2ZlLXNoYWI` |
+| namakade | Shame Irani | `namakade:series:L3Nob3dzL3NoYW1lLWlyYW5p` |
+| namakade | Az Hashie Ta Shaye | `namakade:series:L3Nob3dzL2F6LWhhc2hpZS10YS1zaGF5ZQ` |
+| namakade | Sargije | `namakade:series:L3Nob3dzL3NhcmdpamU` |
+| namakade | Gol Ya Pooch | `namakade:series:L3Nob3dzL2dvbC15YS1wb29jaA` |
+| namakade | Sizdah Shomali | `namakade:series:L3Nob3dzL3NpemRhaC1zaG9tYWxp` |
+| namakade | COMEDY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0NPTUVEWQ` |
+| namakade | Shookhi Ba Setaregan (Shoma) | `namakade:series:L3Nob3dzL3Nob29raGktYmEtc2V0YXJlZ2FuLShzaG9tYSk` |
+| namakade | Carnaval | `namakade:series:L3Nob3dzL2Nhcm5hdmFs` |
+| namakade | Hezaro Yek | `namakade:series:L3Nob3dzL2hlemFyby15ZWs` |
+| namakade | Koocheh Morvarid | `namakade:series:L3Nob3dzL2tvb2NoZWgtbW9ydmFyaWQ` |
 | namakade | TALK SHOWS | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1RBTEsrU0hPV1M` |
-| namakade | Moulin Rouge | `namakade:series:L3Nob3dzL21vdWxpbi1yb3VnZQ` |
-| namakade | Nimeh Shab | `namakade:series:L3Nob3dzL25pbWVoLXNoYWIt` |
-| namakade | Chana Shanbeh Ba Sina | `namakade:series:L3Nob3dzL2NoYW5hLXNoYW5iZWgtYmEtc2luYQ` |
+| namakade | Saate Sefr | `namakade:series:L3Nob3dzL3NhYXRlLXNlZnI` |
+| namakade | Rok | `namakade:series:L3Nob3dzL3Jvaw` |
 | namakade | Roo Be Roo | `namakade:series:L3Nob3dzL3Jvby1iZS1yb28` |
+| namakade | Khandevaneh | `namakade:series:L3Nob3dzL2toYW5kZXZhbmVo` |
 | namakade | Tanaz | `namakade:series:L3Nob3dzL3RhbmF6` |
-| namakade | Shab Khosh | `namakade:series:L3Nob3dzL3NoYWIta2hvc2g` |
-| namakade | Eydi HD | `namakade:series:L3Nob3dzL2V5ZGktaGQ` |
+| namakade | Ham Kalaam | `namakade:series:L3Nob3dzL2hhbS1rYWxhYW0` |
 | namakade | DOCUMENTRY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0RPQ1VNRU5UUlk` |
 | namakade | Aghaye Khas - Firouz Karimi | `namakade:series:L3Nob3dzL2FnaGF5ZS1raGFzLS0tZmlyb3V6LWthcmltaQ` |
 | namakade | IranGard | `namakade:series:L3Nob3dzL2lyYW5nYXJk` |
 | namakade | Havadese Vaghei | `namakade:series:L3Nob3dzL2hhdmFkZXNlLXZhZ2hlaQ` |
-| namakade | REALITY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1JFQUxJVFk` |
-| namakade | To Mano Nemishnasi | `namakade:series:L3Nob3dzL3RvLW1hbm8tbmVtaXNobmFzaQ` |
-| namakade | Sargije | `namakade:series:L3Nob3dzL3NhcmdpamU` |
-| namakade | Gol Ya Pooch | `namakade:series:L3Nob3dzL2dvbC15YS1wb29jaA` |
-| namakade | Eshghe Abadi | `namakade:series:L3Nob3dzL2VzaGdoZS1hYmFkaQ` |
-| namakade | HEALTH &amp; BEAUTY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0hFQUxUSCslMjYrQkVBVVRZ` |
-| namakade | Melorin | `namakade:series:L3Nob3dzL21lbG9yaW4` |
-| namakade | Sexology | `namakade:series:L3Nob3dzL3NleG9sb2d5` |
+| namakade | TALENT SHOW | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1RBTEVOVCtTSE9X` |
+| namakade | Avaaye Jaadooei | `namakade:series:L3Nob3dzL2F2YWF5ZS1qYWFkb29laQ` |
+| namakade | The Voice | `namakade:series:L3Nob3dzL3RoZS12b2ljZQ` |
+| namakade | Band Baazi | `namakade:series:L3Nob3dzL2JhbmQtYmFhemk` |
+| namakade | Bermuda | `namakade:series:L3Nob3dzL2Jlcm11ZGE` |
 | namakade | GAME SHOWS | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0dBTUUrU0hPV1M` |
 | namakade | Sedaato | `namakade:series:L3Nob3dzL3NlZGFhdG8` |
-| namakade | Marekeh | `namakade:series:L3Nob3dzL21hcmVrZWg` |
-| namakade | Hamzaade Man | `namakade:series:L3Nob3dzL2hhbXphYWRlLW1hbg` |
+| namakade | Sad | `namakade:series:L3Nob3dzL3NhZA` |
+| namakade | Mandaniha | `namakade:series:L3Nob3dzL21hbmRhbmloYQ` |
+| namakade | Shahgol | `namakade:series:L3Nob3dzL3NoYWhnb2w` |
+| namakade | Emaarat | `namakade:series:L3Nob3dzL2VtYWFyYXQ` |
+| namakade | SPORTS | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1NQT1JUUw` |
+| namakade | Panjeree Roo Be Jaam | `namakade:series:L3Nob3dzL3BhbmplcmVlLXJvby1iZS1qYWFt` |
+| namakade | Robaate Salibi | `namakade:series:L3Nob3dzL3JvYmFhdGUtc2FsaWJp` |
+| namakade | Mardane Ahanin | `namakade:series:L3Nob3dzL21hcmRhbmUtYWhhbmlu` |
+| namakade | Football Baraye Hame | `namakade:series:L3Nob3dzL2Zvb3RiYWxsLWJhcmF5ZS1oYW1l` |
+| namakade | Jaame Arezooha | `namakade:series:L3Nob3dzL2phYW1lLWFyZXpvb2hh` |
+| namakade | Onside | `namakade:series:L3Nob3dzL29uc2lkZQ` |
+| namakade | Yazdah | `namakade:series:L3Nob3dzL3lhemRhaA` |
+| namakade | HEALTH &amp; BEAUTY | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0hFQUxUSCslMjYrQkVBVVRZ` |
+| namakade | Sexology | `namakade:series:L3Nob3dzL3NleG9sb2d5` |
+| namakade | Melorin | `namakade:series:L3Nob3dzL21lbG9yaW4` |
 | namakade | COOKING | `namakade:series:L3Nob3dzL2NhdGVnb3J5L0NPT0tJTkc` |
-| namakade | Lezate Ashpazi | `namakade:series:L3Nob3dzL2xlemF0ZS1hc2hwYXpp` |
 | namakade | Amu Roham Va Doostan | `namakade:series:L3Nob3dzL2FtdS1yb2hhbS12YS1kb29zdGFu` |
+| namakade | Lezate Ashpazi | `namakade:series:L3Nob3dzL2xlemF0ZS1hc2hwYXpp` |
 | namakade | MUSIC | `namakade:series:L3Nob3dzL2NhdGVnb3J5L01VU0lD` |
 | namakade | Vaghte Khaab | `namakade:series:L3Nob3dzL3ZhZ2h0ZS1raGFhYg` |
 | namakade | Replay | `namakade:series:L3Nob3dzL3JlcGxheQ` |
-| namakade | SPORTS | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1NQT1JUUw` |
-| namakade | Yazdah | `namakade:series:L3Nob3dzL3lhemRhaA` |
-| namakade | Football Baraye Hame | `namakade:series:L3Nob3dzL2Zvb3RiYWxsLWJhcmF5ZS1oYW1l` |
-| namakade | Onside | `namakade:series:L3Nob3dzL29uc2lkZQ` |
-| namakade | Jaame Arezooha | `namakade:series:L3Nob3dzL2phYW1lLWFyZXpvb2hh` |
-| namakade | Mardane Ahanin | `namakade:series:L3Nob3dzL21hcmRhbmUtYWhhbmlu` |
-| namakade | Robaate Salibi | `namakade:series:L3Nob3dzL3JvYmFhdGUtc2FsaWJp` |
-| namakade | Panjeree Roo Be Jaam | `namakade:series:L3Nob3dzL3BhbmplcmVlLXJvby1iZS1qYWFt` |
-| namakade | TALENT SHOW | `namakade:series:L3Nob3dzL2NhdGVnb3J5L1RBTEVOVCtTSE9X` |
-| namakade | Band Baazi | `namakade:series:L3Nob3dzL2JhbmQtYmFhemk` |
-| namakade | The Voice | `namakade:series:L3Nob3dzL3RoZS12b2ljZQ` |
-| namakade | Avaaye Jaadooei | `namakade:series:L3Nob3dzL2F2YWF5ZS1qYWFkb29laQ` |
-| namakade | Bermuda | `namakade:series:L3Nob3dzL2Jlcm11ZGE` |
 
 ## Iranian Movies (فیلم ایرانی)
 
-57 of 592 matched.
+59 of 593 matched.
 
 | Source | Name | Own id |
 |---|---|---|
+| namakade | I Play Rocky | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi9pLXBsYXktcm9ja3k` |
 | namakade | Khaneh Aroosak | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtdGhlYXRlcnBsYXlzL2toYW5laC1hcm9vc2Fr` |
 | namakade | Angel And The Badman | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWZvcmVpZ24vYW5nZWwtYW5kLXRoZS1iYWRtYW4` |
 | namakade | Way Of The Warrior Kid | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtZm9yZWlnbi93YXktb2YtdGhlLXdhcnJpb3Ita2lk` |
@@ -369,17 +373,14 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Alice In Wonderlan | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWNvbWVkeS1mb3JlaWduLWtpZHNjaGFubmVscy9hbGljZS1pbi13b25kZXJsYW4` |
 | namakade | Ayeh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtdGhyaWxsZXIvYXllaA` |
 | namakade | Bi Saro Seda | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvYmktc2Fyby1zZWRhMg` |
-| namakade | Shaun The Sheep | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWNvbWVkeS1mb3JlaWduL3NoYXVuLXRoZS1zaGVlcC0` |
-| namakade | Mitoone Akharish Bashe | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvdHYmYW1wO2NpbmVtYS9taXRvb25lLWFraGFyaXNoLWJhc2hl` |
-| namakade | Dar Hamin Nazdiki | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvdHYmYW1wO2NpbmVtYS9kYXItaGFtaW4tbmF6ZGlraQ` |
-| namakade | Marde Avazi | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L21hcmRlLWF2YXpp` |
-| namakade | Shahre Mooshha 1 | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L3NoYWhyZS1tb29zaGhhLTE` |
-| namakade | Mamooriate Aghaye Shadi | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L21hbW9vcmlhdGUtYWdoYXllLXNoYWRp` |
-| namakade | Makhmaseh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvbWFraG1hc2Vo` |
-| namakade | Nothing But Trouble | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY2xhc3NpYy9ub3RoaW5nLWJ1dC10cm91Ymxl` |
-| namakade | Moadeleh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L21vYWRlbGVo` |
-| namakade | Setareh Mishavad | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvc2V0YXJlaC1taXNoYXZhZA` |
-| namakade | Off Side | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvb2ZmLXNpZGU` |
+| namakade | Rooze Mabaadaa | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvcm9vemUtbWFiYWFkYWE` |
+| namakade | Aroosie Cinderella | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvYXJvb3NpZS1jaW5kZXJlbGxh` |
+| namakade | Havaei | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY29tZWR5L2hhdmFlaQ` |
+| namakade | Aammeh Pasand | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEvYWFtbWVoLXBhc2FuZA` |
+| namakade | Mantagheh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtL21hbnRhZ2hlaA` |
+| namakade | Gonaah | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtL2dvbmFhaA` |
+| namakade | Deshneh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtL2Rlc2huZWgy` |
+| namakade | Paalaayeshgaah | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWRyYW1hL3BhYWxhYXllc2hnYWFo` |
 | namakade | TV &amp; CINEMA | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvVFYrJTI2K0NJTkVNQQ` |
 | namakade | 17th Jashne Hafez | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtdHYmYW1wO2NpbmVtYS8xN3RoLWphc2huZS1oYWZleg` |
 | namakade | Safare Honarmandan 3 | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvdHYmYW1wO2NpbmVtYS9zYWZhcmUtaG9uYXJtYW5kYW4tMw` |
@@ -393,6 +394,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | FOREIGN | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvRk9SRUlHTg` |
 | namakade | TURKISH SERIES | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvVFVSS0lTSCtTRVJJRVM` |
 | namakade | Collision Course | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZm9yZWlnbi10dXJraXNoc2VyaWVzL2NvbGxpc2lvbi1jb3Vyc2U` |
+| namakade | THRILLER | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvVEhSSUxMRVI` |
 | namakade | ACTION | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvQUNUSU9O` |
 | namakade | Runner | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWZvcmVpZ24vcnVubmVy` |
 | namakade | Heart Of The Beast | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWZvcmVpZ24tdGhyaWxsZXIvaGVhcnQtb2YtdGhlLWJlYXN0` |
@@ -409,8 +411,8 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Royaahaa | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvY2xhc3NpYy1kcmFtYS1mb3JlaWduL3JveWFhaGFh` |
 | namakade | Yaadaavarie Kaamel | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYWN0aW9uLWNsYXNzaWMtZm9yZWlnbi95YWFkYWF2YXJpZS1rYWFtZWw` |
 | namakade | Divo Delbar | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWNsYXNzaWMtZm9yZWlnbi1raWRzY2hhbm5lbHMvZGl2by1kZWxiYXI` |
-| namakade | THRILLER | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvVEhSSUxMRVI` |
 | namakade | COMEDY | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvQ09NRURZ` |
+| namakade | Shaun The Sheep | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvYW5pbWF0aW9uLWNvbWVkeS1mb3JlaWduL3NoYXVuLXRoZS1zaGVlcC0` |
 | namakade | SHORT FILM | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvU0hPUlQrRklMTQ` |
 | namakade | Charkheh | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtLXRocmlsbGVyL2NoYXJraGVo` |
 | namakade | Gas | `namakade:movie:L2lyYW4tMS1tb3ZpZXMvZHJhbWEtc2hvcnRmaWxtL2dhcw` |
@@ -868,7 +870,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 
 ## Dubbed Series & Cartoons (سریال و کارتون دوبله)
 
-173 of 1235 matched.
+173 of 1236 matched.
 
 | Source | Name | Own id |
 |---|---|---|
@@ -912,6 +914,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Tapesh Ghalb | `namakade:series:L3Nlcmllcy90YXBlc2gtZ2hhbGI` |
 | namakade | Cheshmanash Daryaye Seeyah | `namakade:series:L3Nlcmllcy9jaGVzaG1hbmFzaC1kYXJ5YXllLXNlZXlhaA` |
 | namakade | Gharibehei Dar Ayeneh | `namakade:series:L3Nlcmllcy9naGFyaWJlaGVpLWRhci1heWVuZWg` |
+| namakade | Zirzameen | `namakade:series:L3Nlcmllcy96aXJ6YW1lZW4` |
 | namakade | Golhaye Barfi | `namakade:series:L3Nlcmllcy9nb2xoYXllLWJhcmZp` |
 | namakade | Valiahd | `namakade:series:L3Nlcmllcy92YWxpYWhk` |
 | namakade | Hesadat | `namakade:series:L3Nlcmllcy9oZXNhZGF0` |
@@ -920,6 +923,8 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | namakade | Ghalbe Siah | `namakade:series:L3Nlcmllcy9naGFsYmUtc2lhaA` |
 | namakade | In Darya Toghyan Khaahad Kard | `namakade:series:L3Nlcmllcy9pbi1kYXJ5YS10b2doeWFuLWtoYWFoYWQta2FyZA` |
 | namakade | Agar Paadeshah Bebaazad | `namakade:series:L3Nlcmllcy9hZ2FyLXBhYWRlc2hhaC1iZWJhYXphZA` |
+| f2turkish | Omur Usta بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:omur-usta` |
+| f2turkish | هنوز هفده سالشه Daha17 بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:daha17` |
 | f2turkish | کسی که دوستش دارم تویی You Are the One I Love/Sevdigim sensin بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:sevdigim-sensin` |
 | f2turkish | گل های رز و گناهان Guller ve Gunahlar بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:guller-ve-gunahlar` |
 | f2turkish | شهر دور Uzak Sehir بدون سانسور | `f2turkish:uzak-sehir` |
@@ -937,9 +942,7 @@ Items below have no id yet and keep their own page in the catalogs. To fix one, 
 | f2turkish | ترکی زیرزمین Underground/Yeralti بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:yeralti` |
 | f2turkish | عشقت یک آتش است Sevdan Bir Ates بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:sevdan-bir-ates` |
 | f2turkish | بی رحم Gaddar/No Mercy بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:gaddar` |
-| f2turkish | Omur Usta بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:omur-usta` |
 | f2turkish | تشکیلات Teskilat/The Shadow Team بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:teskilat` |
-| f2turkish | هنوز هفده سالشه Daha17 بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:daha17` |
 | f2turkish | ترکی عشق احتمالی Muhtemel Ask بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:muhtemel-ask-2026` |
 | f2turkish | روزهای آفتابی Gunesli Gunler/Sunny Days | `f2turkish:gunesli-gunler-sunny-days` |
 | f2turkish | حیثیت Haysiyet بدون سانسور با زیرنویس فارسی چسبیده | `f2turkish:haysiyet` |
