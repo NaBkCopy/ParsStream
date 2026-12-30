@@ -33,6 +33,74 @@ const apiKey = (env = {}) => String(env.TORBOX_API_KEY || '').trim()
 const stateFile = (env = {}) => env.TORBOX_STATE_FILE || nodePath.join(process.cwd(), 'data', 'torbox-state.json')
 const workDir = (env = {}) => env.TORBOX_WORK_DIR || nodePath.join(nodePath.dirname(stateFile(env)), 'torbox')
 const maxTwins = (env = {}) => Math.max(0, Number(env.TORBOX_MAX_TWINS ?? 3) || 0)
+// Slow source hosts (Iranian CDNs) are unreadable from the Oracle VM (10-16 KB/s) but fine from
+// the Vercel relay (TORBOX_RELAY_URL, e.g. https://parsstream-relay.vercel.app/api/relay). When
+// the relay is set, files on those hosts are hashed through it with parallel ranged reads and the
+// torrent's web seed is the relay URL too (TorBox then downloads through it as well).
+const relayHosts = (env = {}) => String(env.TORBOX_RELAY_HOSTS ?? 'soledana.com,dlserfes.info,filmcdn.site').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+export function relayUrlFor(url, env = {}) {
+    const base = String(env.TORBOX_RELAY_URL || '').trim()
+    if (!base) return ''
+    try {
+        const u = new URL(url)
+        if (!relayHosts(env).some((h) => u.hostname === h || u.hostname.endsWith(`.${h}`))) return ''
+    } catch { return '' }
+    const sep = base.includes('?') ? '&' : '?'
+    return `${base}${sep}key=${encodeURIComponent(String(env.TORBOX_RELAY_KEY || ''))}&u=${encodeURIComponent(url)}`
+}
+
+async function relayTotal(relay) {
+    const r = await fetch(relay, {headers: {'User-Agent': UA, Range: 'bytes=0-0'}, signal: AbortSignal.timeout(30_000)})
+    const m = (r.headers.get('content-range') || '').match(/\/(\d+)\s*$/)
+    if (m) return Number(m[1])
+    return Number(r.headers.get('content-length')) || 0
+}
+
+async function fetchChunk(relay, start, end, attempts = 3) {
+    for (let a = 1; a <= attempts; a++) {
+        try {
+            const r = await fetch(relay, {headers: {'User-Agent': UA, Range: `bytes=${start}-${end}`}, signal: AbortSignal.timeout(120_000)})
+            if (r.status !== 206 && r.status !== 200) throw new Error(`relay HTTP ${r.status}`)
+            const buf = Buffer.from(await r.arrayBuffer())
+            if (buf.length !== end - start + 1) throw new Error(`short chunk ${buf.length}/${end - start + 1}`)
+            return buf
+        } catch (e) {
+            if (a === attempts) throw e
+            await new Promise((r) => setTimeout(r, 1500 * a))
+        }
+    }
+}
+
+/** SHA-1 pieces of a file read through the relay in parallel ranged chunks (chunk = whole pieces). */
+export async function hashViaRelay(relay, env, onProgress) {
+    const total = await relayTotal(relay)
+    if (!total) throw new Error('relay: no size')
+    const chunkBytes = Math.max(1, Number(env.TORBOX_RELAY_CHUNK_MB) || 8) * PIECE
+    const concurrency = Math.max(1, Math.min(12, Number(env.TORBOX_RELAY_CONCURRENCY) || 4))
+    const chunks = []
+    for (let start = 0; start < total; start += chunkBytes) chunks.push({start, end: Math.min(total - 1, start + chunkBytes - 1)})
+    const pieces = new Array(Math.ceil(total / PIECE))
+    let next = 0
+    let done = 0
+    let lastReport = 0
+    const worker = async () => {
+        for (;;) {
+            const i = next++
+            if (i >= chunks.length) return
+            const c = chunks[i]
+            const buf = await fetchChunk(relay, c.start, c.end)
+            const base = Math.floor(c.start / PIECE)
+            for (let off = 0, p = 0; off < buf.length; off += PIECE, p++) {
+                pieces[base + p] = crypto.createHash('sha1').update(buf.subarray(off, Math.min(buf.length, off + PIECE))).digest()
+            }
+            done += buf.length
+            if (onProgress && Date.now() - lastReport > 1500) { lastReport = Date.now(); onProgress(done, total) }
+        }
+    }
+    await Promise.all(Array.from({length: Math.min(concurrency, chunks.length)}, () => worker()))
+    return {pieces: Buffer.concat(pieces), size: total}
+}
+
 const log = (level, message, extra = {}) => {
     try { console[level === 'error' ? 'error' : 'log'](JSON.stringify({level, source: 'torbox', message, ...extra})) } catch { /* ignore */ }
 }
@@ -291,31 +359,33 @@ function startJob(entry, env) {
     ;(async () => {
         try {
             set({status: 'hashing', progress: 0, message: ''})
-            const ctrl = new AbortController()
-            let lastByteAt = Date.now()
-            const watchdog = setInterval(() => {
-                if (Date.now() - lastByteAt > 30000) ctrl.abort()
-            }, 5000)
-            let res
-            let total = 0
-            try {
-                res = await fetch(entry.url, {headers: {'User-Agent': UA}, signal: ctrl.signal})
-                if (!res.ok) throw new Error(`source HTTP ${res.status}`)
-                total = Number(res.headers.get('content-length')) || 0
-                if (!total) throw new Error('no content-length')
-                let last = 0
-                const hashed = await hashStream(res.body, total, (done, tot) => {
-                    lastByteAt = Date.now()
-                    if (Date.now() - last > 2000) { last = Date.now(); set({progress: tot ? done / tot : 0}) }
-                }).finally(() => clearInterval(watchdog))
-                var {pieces, size} = hashed
-            } catch (e) {
-                clearInterval(watchdog)
-                if (ctrl.signal.aborted) throw new Error('source too slow from server — try another row')
-                throw e
+            const relay = relayUrlFor(entry.url, env)
+            let pieces, size, total = 0
+            let lastProgress = 0
+            const report = (done, tot) => { if (Date.now() - lastProgress > 2000) { lastProgress = Date.now(); set({progress: tot ? done / tot : 0}) } }
+            if (relay) {
+                const hashed = await hashViaRelay(relay, env, report)
+                pieces = hashed.pieces; size = hashed.size; total = hashed.size
+            } else {
+                const ctrl = new AbortController()
+                let lastByteAt = Date.now()
+                const watchdog = setInterval(() => { if (Date.now() - lastByteAt > 30000) ctrl.abort() }, 5000)
+                try {
+                    const res = await fetch(entry.url, {headers: {'User-Agent': UA}, signal: ctrl.signal})
+                    if (!res.ok) throw new Error(`source HTTP ${res.status}`)
+                    total = Number(res.headers.get('content-length')) || 0
+                    if (!total) throw new Error('no content-length')
+                    const hashed = await hashStream(res.body, total, (done, tot) => { lastByteAt = Date.now(); report(done, tot) }).finally(() => clearInterval(watchdog))
+                    pieces = hashed.pieces; size = hashed.size
+                } catch (e) {
+                    clearInterval(watchdog)
+                    if (ctrl.signal.aborted) throw new Error('source too slow from server — try another row')
+                    throw e
+                }
             }
             if (size !== total) throw new Error(`short read ${size}/${total}`)
-            const {torrent, infoHash} = buildWebSeedTorrent({name: entry.filename || 'file', length: total, pieces, url: entry.url})
+            const webSeed = relay || entry.url
+            const {torrent, infoHash} = buildWebSeedTorrent({name: entry.filename || 'file', length: total, pieces, url: webSeed})
             set({status: 'uploading', progress: 0, infoHash})
 
             const fd = new FormData()

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
-import {bencode, buildWebSeedTorrent, hashStream, torboxEntryId, streamMeta, augmentWithTorbox} from '../src/node/torbox.js'
+import {bencode, buildWebSeedTorrent, hashStream, torboxEntryId, streamMeta, augmentWithTorbox, relayUrlFor} from '../src/node/torbox.js'
 
 test('bencode: ints, strings, lists, sorted dict keys', () => {
     assert.equal(bencode(42).toString(), 'i42e')
@@ -69,4 +69,14 @@ test('augmentWithTorbox is a no-op when disabled and skips subtitled rows', () =
     assert.equal(augmentWithTorbox(streams, {titleId: 'tt1', base: 'x', env: {ENABLE_TORBOX: '0'}, state: {entries: {}}}).length, 1)
     const sub = {title: '🎞️ 1080p\n🎧 FilmKio · Persian Subtitles', audioType: 'subtitled', url: 'https://f/s.mkv', behaviorHints: {filename: 's.mkv'}}
     assert.equal(augmentWithTorbox([sub], {titleId: 'tt1', base: 'x', env: ENV, state: {entries: {}}}).length, 1)
+})
+
+test('relayUrlFor only wraps the slow source hosts and only when the relay is set', () => {
+    const env = {TORBOX_RELAY_URL: 'https://parsstream-relay.vercel.app/api/relay', TORBOX_RELAY_KEY: 'k1'}
+    const u = 'https://s4.soledana.com/serve/x/a.mkv?q=1'
+    assert.equal(relayUrlFor(u, env), 'https://parsstream-relay.vercel.app/api/relay?key=k1&u=' + encodeURIComponent(u))
+    assert.equal(relayUrlFor('https://s1.dlserfes.info/dl1/a.mkv', env), 'https://parsstream-relay.vercel.app/api/relay?key=k1&u=' + encodeURIComponent('https://s1.dlserfes.info/dl1/a.mkv'))
+    assert.equal(relayUrlFor('https://dl.glorycartoon.com/a.mp4', env), '')
+    assert.equal(relayUrlFor(u, {}), '')
+    assert.equal(relayUrlFor(u, {...env, TORBOX_RELAY_HOSTS: 'other.com'}), '')
 })

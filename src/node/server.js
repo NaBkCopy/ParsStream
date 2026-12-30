@@ -26,6 +26,7 @@ import {createMediaProbe} from './media-probe.js'
 import {isMobomoviesStream} from '../providers/mobomovies.js'
 import {startMobomoviesSession} from './mobomovies-session.js'
 import {addTorboxStreams, handleTorboxRequest, initTorbox, torboxEnabled} from './torbox.js'
+import {startLookapoSession} from './lookapo-session.js'
 
 export function loadServerEnv(processEnv = process.env) {
     return Object.fromEntries(Object.entries(processEnv).filter(([, v]) => typeof v === 'string'))
@@ -224,6 +225,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const telegram = createTelegramFromEnv(env)
     // MoboMovies e-mail sign-in (MOBOMOVIES_EMAIL/PASSWORD): saved session + VIP check every 12 h.
     startMobomoviesSession(env)
+    startLookapoSession(env)
     initTorbox(env)
     const server = createServer(env, {telegram})
     server.listen(port, host, () => console.log(`ParsStream on http://${host}:${port}/manifest.json`))

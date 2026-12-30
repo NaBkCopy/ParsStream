@@ -18,6 +18,7 @@ import {mobomoviesStreamsForTitle, isMobomoviesEnabled} from './mobomovies.js'
 import {filmkioStreamsForTitle, isFilmkioEnabled} from './filmkio.js'
 import {glorytoonStreamsForTitle, isGlorytoonEnabled} from './glorytoon.js'
 import {bolboliStreamsForTitle, isBolboliEnabled} from './bolboli.js'
+import {lookapoStreamsForTitle, isLookapoEnabled} from './lookapo.js'
 import {film2movieStreamsForTitle, isFilm2movieEnabled} from './film2movie.js'
 import {
     CARTOONFLIX_PREFIX, isCartoonflixEnabled, cartoonflixManifestCatalogs, cartoonflixListCatalog,
@@ -101,6 +102,22 @@ export const PROVIDERS = [
         fields: [{name: 'cookie', env: 'BOLBOLI_COOKIE', label: 'Bolboli login cookie', labelFa: 'کوکی ورود بلبلی', secret: true}],
         enabled: (env) => isBolboliEnabled(env),
         streams: (t, ctx) => bolboliStreamsForTitle(t, ctx.env, ctx.http),
+    }),
+    source({
+        id: 'lookapo',
+        name: 'Lookapo',
+        nameFa: 'لوکاپو',
+        vip: true,
+        about: 'Persian-dubbed movies and series (lookapo.com), direct MKV links; needs a Lookapo account',
+        aboutFa: 'فیلم و سریال دوبله فارسی لوکاپو، لینک مستقیم MKV؛ نیاز به حساب لوکاپو',
+        switchKey: 'ENABLE_LOOKAPO',
+        fields: [
+            {name: 'user', env: 'LOOKAPO_USER', label: 'Lookapo mobile number', labelFa: 'شماره موبایل لوکاپو'},
+            {name: 'password', env: 'LOOKAPO_PASSWORD', label: 'Lookapo password', labelFa: 'رمز لوکاپو', secret: true},
+        ],
+        serverLoginEnv: ['LOOKAPO_USER', 'LOOKAPO_PASSWORD'],
+        enabled: (env) => isLookapoEnabled(env),
+        streams: (t, ctx) => lookapoStreamsForTitle(t, ctx.env, ctx.http),
     }),
     source({
         id: 'film2movie',

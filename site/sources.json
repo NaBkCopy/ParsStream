@@ -86,6 +86,35 @@
       "serverDefault": false
     },
     {
+      "id": "lookapo",
+      "name": "Lookapo",
+      "nameFa": "لوکاپو",
+      "vip": true,
+      "serverOnly": false,
+      "kinds": [
+        "movie",
+        "series"
+      ],
+      "about": "Persian-dubbed movies and series (lookapo.com), direct MKV links; needs a Lookapo account",
+      "aboutFa": "فیلم و سریال دوبله فارسی لوکاپو، لینک مستقیم MKV؛ نیاز به حساب لوکاپو",
+      "catalogs": false,
+      "fields": [
+        {
+          "name": "user",
+          "label": "Lookapo mobile number",
+          "labelFa": "شماره موبایل لوکاپو",
+          "secret": false
+        },
+        {
+          "name": "password",
+          "label": "Lookapo password",
+          "labelFa": "رمز لوکاپو",
+          "secret": true
+        }
+      ],
+      "serverDefault": false
+    },
+    {
       "id": "film2movie",
       "name": "Film2Movie",
       "nameFa": "فیلم۲مووی",
