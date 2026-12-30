@@ -83,8 +83,17 @@ const apiHeaders = (env, auth = true) => {
     return h
 }
 
+// The site's API answers slowly from the Oracle VM (the CDN stalls after ~150 KB); the Vercel
+// relay (LOOKAPO_RELAY_URL) is fast, so API calls go through it when it is configured.
+function relayTarget(url, env) {
+    const base = String(env.LOOKAPO_RELAY_URL || '').trim()
+    if (!base) return url
+    const sep = base.includes('?') ? '&' : '?'
+    return `${base}${sep}key=${encodeURIComponent(String(env.LOOKAPO_RELAY_KEY || ''))}&u=${encodeURIComponent(url)}`
+}
+
 async function apiCall(http, env, method, path, {body, auth = true, timeout = 25_000, tries = 2} = {}) {
-    const url = `${baseOf(env)}${path}`
+    const url = relayTarget(`${baseOf(env)}${path}`, env)
     const config = {timeout, responseType: 'json', headers: apiHeaders(env, auth), okStatus: () => true}
     for (let attempt = 1; ; attempt++) {
         try {
