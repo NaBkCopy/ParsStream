@@ -332,6 +332,27 @@ async function torrentStatus(env, torrentId) {
     return d || null
 }
 
+async function pollTorrent(entry, env, set) {
+    const torrentId = entry.torrentId
+    let missing = 0
+    for (;;) {
+        await new Promise((r) => setTimeout(r, 6000))
+        const d = await torrentStatus(env, torrentId)
+        if (!d) { if (++missing > 20) throw new Error('TorBox torrent not found'); continue }
+        missing = 0
+        const p = Number(d.progress) || 0
+        const st = String(d.download_state || '')
+        const files = d.files || []
+        if ((st === 'completed' || (d.download_finished && files.length)) && files.length) {
+            set({status: 'done', progress: 1, fileId: files[0].id, size: files[0].size || 0, stateText: ''})
+            return
+        }
+        if (d.download_finished && !files.length) set({status: 'torrent', progress: 1, stateText: 'TorBox processing…'})
+        else if (/download/i.test(st)) set({status: 'torrent', progress: p, stateText: `TorBox downloading ${Math.round(p * 100)}%`})
+        else set({status: 'torrent', progress: p, stateText: `TorBox: ${st.slice(0, 24)}`})
+    }
+}
+
 function startJob(entry, env) {
     const id = entry.id
     const dir = nodePath.join(workDir(env), id)
@@ -358,6 +379,12 @@ function startJob(entry, env) {
 
     ;(async () => {
         try {
+            if (entry.torrentId && !entry.fileId) {
+                // a torrent was already sent to TorBox (e.g. before a restart): keep waiting for it
+                set({status: 'torrent', message: '', stateText: entry.stateText || 'TorBox downloading…'})
+                await pollTorrent(entry, env, set)
+                return
+            }
             set({status: 'hashing', progress: 0, message: ''})
             const relay = relayUrlFor(entry.url, env)
             let pieces, size, total = 0
@@ -397,22 +424,7 @@ function startJob(entry, env) {
             if (!up.json?.success) throw new Error(`TorBox add failed: ${up.json?.error || up.status} ${up.json?.detail || ''}`.slice(0, 120))
             const torrentId = up.json?.data?.torrent_id
             set({status: 'torrent', torrentId, progress: 0, stateText: 'TorBox downloading…'})
-
-            for (;;) {
-                await new Promise((r) => setTimeout(r, 6000))
-                const d = await torrentStatus(env, torrentId)
-                if (!d) continue
-                const p = Number(d.progress) || 0
-                const st = String(d.download_state || '')
-                const files = d.files || []
-                if ((st === 'completed' || (d.download_finished && files.length)) && files.length) {
-                    set({status: 'done', progress: 1, fileId: files[0].id, size: files[0].size || total, stateText: ''})
-                    break
-                }
-                if (d.download_finished && !files.length) set({status: 'torrent', progress: 1, stateText: 'TorBox processing…'})
-                else if (/download/i.test(st)) set({status: 'torrent', progress: p, stateText: `TorBox downloading ${Math.round(p * 100)}%`})
-                else set({status: 'torrent', progress: p, stateText: `TorBox: ${st.slice(0, 24)}`})
-            }
+            await pollTorrent(entry, env, set)
         } catch (e) {
             log('error', 'job failed', {id: entry.id, error: String(e?.message || e).slice(0, 200)})
             set({status: 'error', message: String(e?.message || e).slice(0, 120)})
