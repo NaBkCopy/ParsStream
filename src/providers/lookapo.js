@@ -83,11 +83,20 @@ const apiHeaders = (env, auth = true) => {
     return h
 }
 
-async function apiCall(http, env, method, path, {body, auth = true} = {}) {
+async function apiCall(http, env, method, path, {body, auth = true, timeout = 25_000, tries = 2} = {}) {
     const url = `${baseOf(env)}${path}`
-    const config = {timeout: 12_000, responseType: 'json', headers: apiHeaders(env, auth), okStatus: () => true}
-    const res = method === 'POST' ? await http.post(url, body ?? {}, config) : await http.get(url, config)
-    return {status: res.status, data: res.data}
+    const config = {timeout, responseType: 'json', headers: apiHeaders(env, auth), okStatus: () => true}
+    for (let attempt = 1; ; attempt++) {
+        try {
+            const res = method === 'POST' ? await http.post(url, body ?? {}, config) : await http.get(url, config)
+            return {status: res.status, data: res.data}
+        } catch (e) {
+            // the site's CDN sometimes stalls a connection: start a fresh one and try again
+            const isTimeout = e?.name === 'TimeoutError' || e?.name === 'AbortError' || /aborted|timeout/i.test(String(e?.message || e))
+            if (!isTimeout || attempt >= tries) throw e
+            await sleep(1500)
+        }
+    }
 }
 
 /** Sign in with the account from the settings and keep the new token. Never logs the password. */
@@ -131,7 +140,7 @@ export async function ensureLookapoSession(env = {}, http) {
     }
     let answer
     try {
-        answer = await apiCall(http, env, 'GET', '/api/app/account/profile')
+        answer = await apiCall(http, env, 'GET', '/api/app/account/profile', {timeout: 15_000})
     } catch (e) {
         log('error', 'login check failed', {error: String(e?.message || e).slice(0, 120)})
         return {ok: false, status: 0}
@@ -159,9 +168,12 @@ const caches = {search: new Map(), title: new Map(), streams: new Map()}
 const TTL = 10 * 60_000
 function cached(map, key, fn) {
     const hit = map.get(key)
-    if (hit && Date.now() - hit.at < TTL) return hit.value
+    if (hit && Date.now() - hit.at < hit.ttl) return hit.value
     return fn().then((value) => {
-        if (value !== undefined && value !== null) map.set(key, {value, at: Date.now()})
+        if (value !== undefined && value !== null) {
+            const empty = Array.isArray(value) && value.length === 0
+            map.set(key, {value, at: Date.now(), ttl: empty ? 2 * 60_000 : TTL})
+        }
         return value
     })
 }
@@ -183,13 +195,13 @@ const heightOf = (row) => Number(lookapoQuality(row).replace(/\D/g, '')) || 0
 async function getTitle(http, env, id) {
     return cached(caches.title, String(id), async () => {
         let answer
-        try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`) } catch (e) { log('warn', 'title failed', {id, error: String(e?.message || e).slice(0, 100)}); return null }
+        try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`, {timeout: 30_000}) } catch (e) { log('warn', 'title failed', {id, error: String(e?.message || e).slice(0, 100)}); return null }
         if (answer.status === 401) {
             const r = await signInOnce(env, http)
             if (!r.ok) return null
-            try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`) } catch { return null }
+            try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`, {timeout: 30_000}) } catch { return null }
         }
-        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`) } catch { return null } }
+        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/titles/${encodeURIComponent(id)}`, {timeout: 30_000}) } catch { return null } }
         if (answer.status !== 200 || !answer.data?.data) return null
         return {data: answer.data.data, links: Array.isArray(answer.data.links) ? answer.data.links : []}
     })
@@ -198,8 +210,8 @@ async function getTitle(http, env, id) {
 async function searchTitles(http, env, q) {
     return cached(caches.search, norm(q), async () => {
         let answer
-        try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`) } catch (e) { log('warn', 'search failed', {error: String(e?.message || e).slice(0, 100)}); return [] }
-        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`) } catch { return [] } }
+        try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`, {timeout: 25_000}) } catch (e) { log('warn', 'search failed', {error: String(e?.message || e).slice(0, 100)}); return [] }
+        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`, {timeout: 25_000}) } catch { return [] } }
         if (answer.status !== 200 || !Array.isArray(answer.data?.data)) return []
         return answer.data.data
     })
