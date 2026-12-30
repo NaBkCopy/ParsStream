@@ -219,8 +219,8 @@ async function getTitle(http, env, id) {
 async function searchTitles(http, env, q) {
     return cached(caches.search, norm(q), async () => {
         let answer
-        try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`, {timeout: 25_000}) } catch (e) { log('warn', 'search failed', {error: String(e?.message || e).slice(0, 100)}); return [] }
-        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?q=${encodeURIComponent(q)}`, {timeout: 25_000}) } catch { return [] } }
+        try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?search=${encodeURIComponent(q)}&page=1`, {timeout: 25_000}) } catch (e) { log('warn', 'search failed', {error: String(e?.message || e).slice(0, 100)}); return [] }
+        if (answer.status === 429) { await sleep(4000); try { answer = await apiCall(http, env, 'GET', `/api/app/explore/search?search=${encodeURIComponent(q)}&page=1`, {timeout: 25_000}) } catch { return [] } }
         if (answer.status !== 200 || !Array.isArray(answer.data?.data)) return []
         return answer.data.data
     })

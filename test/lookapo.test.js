@@ -79,9 +79,13 @@ test('lookapoStreamsForTitle matches the IMDb id and returns dubbed rows', async
         async get(url, cfg) {
             assert.match(cfg.headers?.token || '', /./)
             if (url.endsWith('/api/app/account/profile')) return ok({data: {subscription_remaining_days: 100}})
-            if (url.includes('/api/app/explore/search')) return ok({data: [
+            if (url.includes('/api/app/explore/search')) {
+                assert.match(url, /[?&]search=Oppenheimer/)
+                assert.ok(!/[?&]q=/.test(url), 'the site reads the query from the \'search\' parameter')
+                return ok({data: [
                 {id: 54848, title_type_id: 1, title_english: 'Oppenheimer', year: '2023', has_dubbed: true},
-            ]})
+                ]})
+            }
             if (url.endsWith('/api/app/titles/54848')) return ok({links: [
                 row(317733, 'BluRay 1080p'),
                 row(317730, 'BluRay 1080p', {is_dubbed: false}),
